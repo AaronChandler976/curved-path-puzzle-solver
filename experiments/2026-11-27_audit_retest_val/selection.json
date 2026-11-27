@@ -1,0 +1,5096 @@
+{
+ "solved": {
+  "available": 95,
+  "chosen": [
+   {
+    "assembly_id": "00342",
+    "state_key": "0-1-2-3-4-5-6-7-8-9",
+    "part_id": 7,
+    "removed": [],
+    "p": 0.7961149215698242,
+    "c": 7.721319675445557,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 24.03302001953125,
+    "n_parts": 10,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00342",
+    "state_key": "1-2-3-4-5-6-7-8",
+    "part_id": 7,
+    "removed": [
+     0,
+     9
+    ],
+    "p": 0.7555477023124695,
+    "c": 8.608914375305176,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 10.991720199584961,
+    "n_parts": 10,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00342",
+    "state_key": "1-2-3-4-5-6-7-8-9",
+    "part_id": 7,
+    "removed": [
+     0
+    ],
+    "p": 0.7792600989341736,
+    "c": 8.074117660522461,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 6.233589172363281,
+    "n_parts": 10,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00409",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 5,
+    "removed": [],
+    "p": 0.5482547283172607,
+    "c": 14.837100982666016,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 24.164116859436035,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-2": 0.025930243020983474,
+     "2-6": 0.020768037288125794
+    }
+   },
+   {
+    "assembly_id": "00515",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.9992768168449402,
+    "c": 0.08001111447811127,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 3.0450050830841064,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00515",
+    "state_key": "0-1-2-4-5",
+    "part_id": 0,
+    "removed": [
+     3
+    ],
+    "p": 0.9993089437484741,
+    "c": 0.07901531457901001,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 22.366374015808105,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00515",
+    "state_key": "0-1-2-5",
+    "part_id": 0,
+    "removed": [
+     3,
+     4
+    ],
+    "p": 0.9985750317573547,
+    "c": 0.10896570235490799,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 14.04714298248291,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00655",
+    "state_key": "0-1-2-3-4",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.9197635650634766,
+    "c": 3.4622349739074707,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 14.448555946350098,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00655",
+    "state_key": "0-1-2-4",
+    "part_id": 4,
+    "removed": [
+     3
+    ],
+    "p": 0.8759720921516418,
+    "c": 5.103802680969238,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 7.916978120803833,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00658",
+    "state_key": "1-3-5-8",
+    "part_id": 3,
+    "removed": [
+     4,
+     7,
+     6,
+     2,
+     0
+    ],
+    "p": 0.36353135108947754,
+    "c": 19.803104400634766,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 18.33526039123535,
+    "n_parts": 9,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00658",
+    "state_key": "1-3-8",
+    "part_id": 3,
+    "removed": [
+     4,
+     7,
+     6,
+     2,
+     0,
+     5
+    ],
+    "p": 0.33260565996170044,
+    "c": 20.68932342529297,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 27.116082668304443,
+    "n_parts": 9,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00889",
+    "state_key": "0-1",
+    "part_id": 0,
+    "removed": [
+     2
+    ],
+    "p": 0.934216320514679,
+    "c": 2.736542224884033,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 0.4244880676269531,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00889",
+    "state_key": "0-1",
+    "part_id": 1,
+    "removed": [
+     2
+    ],
+    "p": 0.95484459400177,
+    "c": 2.193366527557373,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 12.44651174545288,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00889",
+    "state_key": "0-1-2",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.9185639023780823,
+    "c": 3.345578193664551,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 0.8398799896240234,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00889",
+    "state_key": "0-1-2",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.8892258405685425,
+    "c": 4.3496503829956055,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 22.667983293533325,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00927",
+    "state_key": "0-1-2-3",
+    "part_id": 0,
+    "removed": [
+     4,
+     5
+    ],
+    "p": 0.8701940774917603,
+    "c": 4.3242363929748535,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 7.835352182388306,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00927",
+    "state_key": "0-1-2-3",
+    "part_id": 2,
+    "removed": [
+     4,
+     5
+    ],
+    "p": 0.959284782409668,
+    "c": 1.5517810583114624,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 28.51875066757202,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00927",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.8777663111686707,
+    "c": 4.4982099533081055,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 7.56121039390564,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00992",
+    "state_key": "0-2-4",
+    "part_id": 2,
+    "removed": [
+     5,
+     3,
+     1
+    ],
+    "p": 0.9936138391494751,
+    "c": 0.3355739712715149,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 0.3076610565185547,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01070",
+    "state_key": "0-2",
+    "part_id": 0,
+    "removed": [
+     1
+    ],
+    "p": 0.7991999387741089,
+    "c": 7.5347394943237305,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 17.103094339370728,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10-11",
+    "part_id": 6,
+    "removed": [],
+    "p": 0.9174274802207947,
+    "c": 3.3160147666931152,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 5.212639331817627,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "0-1-2-3-4-6-7-8-9-10",
+    "part_id": 6,
+    "removed": [
+     5,
+     11
+    ],
+    "p": 0.9302954077720642,
+    "c": 2.7377781867980957,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 27.127737283706665,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "0-1-2-3-4-6-7-8-9-10-11",
+    "part_id": 6,
+    "removed": [
+     5
+    ],
+    "p": 0.9429380893707275,
+    "c": 2.4144697189331055,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 6.168593645095825,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01740",
+    "state_key": "0-2-3-4-5",
+    "part_id": 4,
+    "removed": [
+     1
+    ],
+    "p": 0.993154764175415,
+    "c": 0.3564668297767639,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 31.754964113235474,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01871",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10-11",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.5162306427955627,
+    "c": 16.245086669921875,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 26.518890619277954,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-9": 0.01609259000000007
+    }
+   },
+   {
+    "assembly_id": "01871",
+    "state_key": "0-1-2-4-9",
+    "part_id": 0,
+    "removed": [
+     7,
+     5,
+     11,
+     10,
+     6,
+     3,
+     8
+    ],
+    "p": 0.8267157673835754,
+    "c": 5.744134902954102,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 27.02850842475891,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-9": 0.01609259000000007
+    }
+   },
+   {
+    "assembly_id": "02051",
+    "state_key": "0-1-3",
+    "part_id": 1,
+    "removed": [
+     2
+    ],
+    "p": 0.8671537637710571,
+    "c": 4.896942138671875,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 4.998725414276123,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02077",
+    "state_key": "0-1-2-3",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.6068714261054993,
+    "c": 12.588790893554688,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 17.669874668121338,
+    "n_parts": 4,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.028805291067845927,
+     "0-2": 0.02868307290339903,
+     "0-3": 0.028650342286887707
+    }
+   },
+   {
+    "assembly_id": "02213",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 3,
+    "removed": [],
+    "p": 0.3631005883216858,
+    "c": 19.617961883544922,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 28.472177267074585,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02213",
+    "state_key": "1-2-3-4",
+    "part_id": 3,
+    "removed": [
+     0,
+     5
+    ],
+    "p": 0.7965518832206726,
+    "c": 6.6908464431762695,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 27.799580574035645,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02213",
+    "state_key": "1-2-3-4",
+    "part_id": 4,
+    "removed": [
+     0,
+     5
+    ],
+    "p": 0.957180380821228,
+    "c": 1.6884739398956299,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 38.23794484138489,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02491",
+    "state_key": "0-1-3-4",
+    "part_id": 0,
+    "removed": [
+     5,
+     6,
+     2
+    ],
+    "p": 0.5696531534194946,
+    "c": 14.159311294555664,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 7.27782130241394,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02499",
+    "state_key": "0-1-2",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.7252088785171509,
+    "c": 9.191269874572754,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 8.942036867141724,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02573",
+    "state_key": "0-1-2",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.998202383518219,
+    "c": 0.13336066901683807,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 12.01073408126831,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02573",
+    "state_key": "0-1-2",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.9922896027565002,
+    "c": 0.4292786717414856,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 10.95801854133606,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02573",
+    "state_key": "0-2",
+    "part_id": 0,
+    "removed": [
+     1
+    ],
+    "p": 0.8594933152198792,
+    "c": 5.188992977142334,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 0.40386009216308594,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02573",
+    "state_key": "0-2",
+    "part_id": 2,
+    "removed": [
+     1
+    ],
+    "p": 0.9967179894447327,
+    "c": 0.21744480729103088,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 9.342082500457764,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02719",
+    "state_key": "0-1-2-3-4",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.8000091314315796,
+    "c": 7.571476936340332,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 19.389074563980103,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02719",
+    "state_key": "0-1-3-4",
+    "part_id": 0,
+    "removed": [
+     2
+    ],
+    "p": 0.8101176023483276,
+    "c": 7.1315717697143555,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 14.404323816299438,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02790",
+    "state_key": "0-1",
+    "part_id": 0,
+    "removed": [
+     2,
+     3
+    ],
+    "p": 0.7100580930709839,
+    "c": 9.779393196105957,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 7.724157094955444,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02790",
+    "state_key": "0-1-2-3",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.4077136516571045,
+    "c": 18.823644638061523,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 5.274572849273682,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02790",
+    "state_key": "0-1-3",
+    "part_id": 0,
+    "removed": [
+     2
+    ],
+    "p": 0.39880800247192383,
+    "c": 18.97006607055664,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 4.0641701221466064,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "03429",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.5874264240264893,
+    "c": 13.23863410949707,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 0.8144092559814453,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-3": 0.016571748815350586,
+     "0-4": 0.020978031571315746,
+     "0-5": 0.014619839950221078
+    }
+   },
+   {
+    "assembly_id": "03739",
+    "state_key": "0-1-2-3",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.8530137538909912,
+    "c": 5.247180938720703,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 7.634300947189331,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04117",
+    "state_key": "0-1-2",
+    "part_id": 0,
+    "removed": [
+     4,
+     3
+    ],
+    "p": 0.9498255848884583,
+    "c": 2.0866641998291016,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 2.5418715476989746,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04117",
+    "state_key": "0-1-2",
+    "part_id": 1,
+    "removed": [
+     4,
+     3
+    ],
+    "p": 0.9195806980133057,
+    "c": 3.5219674110412598,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 4.120373249053955,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04117",
+    "state_key": "0-1-2",
+    "part_id": 2,
+    "removed": [
+     4,
+     3
+    ],
+    "p": 0.8434965014457703,
+    "c": 5.474153518676758,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 0.4366016387939453,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04117",
+    "state_key": "0-1-2-3",
+    "part_id": 2,
+    "removed": [
+     4
+    ],
+    "p": 0.7035800218582153,
+    "c": 9.87982177734375,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 2.9689781665802,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04117",
+    "state_key": "0-1-2-3-4",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.5954083800315857,
+    "c": 13.316366195678711,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 4.804226398468018,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04396",
+    "state_key": "0-1-2-3-4",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.9835249185562134,
+    "c": 0.6381748914718628,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 0.34527063369750977,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04396",
+    "state_key": "0-1-3-4",
+    "part_id": 0,
+    "removed": [
+     2
+    ],
+    "p": 0.9738665819168091,
+    "c": 0.9438285827636719,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 0.15724658966064453,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04396",
+    "state_key": "0-1-3-4",
+    "part_id": 3,
+    "removed": [
+     2
+    ],
+    "p": 0.9674197435379028,
+    "c": 1.3795372247695923,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 20.085335731506348,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04396",
+    "state_key": "0-3",
+    "part_id": 0,
+    "removed": [
+     2,
+     1,
+     4
+    ],
+    "p": 0.9749229550361633,
+    "c": 0.9198768138885498,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 0.25937366485595703,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04396",
+    "state_key": "0-3-4",
+    "part_id": 0,
+    "removed": [
+     2,
+     1
+    ],
+    "p": 0.9777228832244873,
+    "c": 0.8205608129501343,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 0.3498373031616211,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04402",
+    "state_key": "0-1-2-4-5-6",
+    "part_id": 0,
+    "removed": [
+     3
+    ],
+    "p": 0.23058956861495972,
+    "c": 23.65827178955078,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 20.98236584663391,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04402",
+    "state_key": "0-1-2-5-6",
+    "part_id": 0,
+    "removed": [
+     3,
+     4
+    ],
+    "p": 0.23489904403686523,
+    "c": 23.519657135009766,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 21.955819368362427,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04489",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.29338568449020386,
+    "c": 22.173616409301758,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 3.9351837635040283,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04489",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 6,
+    "removed": [],
+    "p": 0.9702075123786926,
+    "c": 1.2101186513900757,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 20.880532026290894,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04489",
+    "state_key": "0-2-3-4-5",
+    "part_id": 0,
+    "removed": [
+     1,
+     6
+    ],
+    "p": 0.3358631730079651,
+    "c": 20.653526306152344,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 13.58279013633728,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04489",
+    "state_key": "0-2-3-4-5-6",
+    "part_id": 0,
+    "removed": [
+     1
+    ],
+    "p": 0.2524968981742859,
+    "c": 23.228275299072266,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 7.743257284164429,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04489",
+    "state_key": "0-2-3-4-5-6",
+    "part_id": 6,
+    "removed": [
+     1
+    ],
+    "p": 0.9800584316253662,
+    "c": 0.8228623270988464,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 9.467334270477295,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04731",
+    "state_key": "0-1-2-3-4",
+    "part_id": 0,
+    "removed": [
+     5
+    ],
+    "p": 0.3538206219673157,
+    "c": 20.50082015991211,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 9.156631708145142,
+    "n_parts": 6,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.017890304384923852,
+     "0-4": 0.010040161194774917
+    }
+   },
+   {
+    "assembly_id": "04731",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.3169577717781067,
+    "c": 21.580215454101562,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 4.271287441253662,
+    "n_parts": 6,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.017890304384923852,
+     "0-4": 0.010040161194774917
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10",
+    "part_id": 7,
+    "removed": [],
+    "p": 0.6474038362503052,
+    "c": 11.54078483581543,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 9.406236171722412,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10",
+    "part_id": 8,
+    "removed": [],
+    "p": 0.6239919662475586,
+    "c": 12.205840110778809,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 22.633370637893677,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-2-3-4-5-6-8-9-10",
+    "part_id": 8,
+    "removed": [
+     7
+    ],
+    "p": 0.5779557228088379,
+    "c": 13.614733695983887,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 9.1780104637146,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-2-4-5-6-8-9",
+    "part_id": 8,
+    "removed": [
+     7,
+     3,
+     10
+    ],
+    "p": 0.5419907569885254,
+    "c": 14.652373313903809,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 4.418740272521973,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-2-4-5-6-8-9-10",
+    "part_id": 8,
+    "removed": [
+     7,
+     3
+    ],
+    "p": 0.5817867517471313,
+    "c": 13.495113372802734,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 4.987605810165405,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-4-5-6-8-9",
+    "part_id": 8,
+    "removed": [
+     7,
+     3,
+     10,
+     2
+    ],
+    "p": 0.5467026829719543,
+    "c": 14.459041595458984,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 9.14676308631897,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-4-6-8",
+    "part_id": 8,
+    "removed": [
+     7,
+     3,
+     10,
+     2,
+     5,
+     9
+    ],
+    "p": 0.5288270711898804,
+    "c": 14.933164596557617,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 4.845982074737549,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-4-6-8-9",
+    "part_id": 8,
+    "removed": [
+     7,
+     3,
+     10,
+     2,
+     5
+    ],
+    "p": 0.5343728065490723,
+    "c": 14.779428482055664,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 24.34903860092163,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05177",
+    "state_key": "0-1-2-3-4-5-6-7",
+    "part_id": 5,
+    "removed": [],
+    "p": 0.9847721457481384,
+    "c": 0.759080171585083,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 23.68616557121277,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05177",
+    "state_key": "0-1-2-3-4-6-7",
+    "part_id": 4,
+    "removed": [
+     5
+    ],
+    "p": 0.6589569449424744,
+    "c": 11.591273307800293,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 13.845787286758423,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05296",
+    "state_key": "0-1-2-3",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.9188652038574219,
+    "c": 2.992281436920166,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 3.793788433074951,
+    "n_parts": 4,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.027475882367616035,
+     "1-2": 0.01597150034278113
+    }
+   },
+   {
+    "assembly_id": "05296",
+    "state_key": "0-1-2-3",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.9963526725769043,
+    "c": 0.19299167394638062,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 2.3821194171905518,
+    "n_parts": 4,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.027475882367616035,
+     "1-2": 0.01597150034278113
+    }
+   },
+   {
+    "assembly_id": "05296",
+    "state_key": "0-2-3",
+    "part_id": 0,
+    "removed": [
+     1
+    ],
+    "p": 0.9964982867240906,
+    "c": 0.19126905500888824,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 32.08669352531433,
+    "n_parts": 4,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.027475882367616035,
+     "1-2": 0.01597150034278113
+    }
+   },
+   {
+    "assembly_id": "05301",
+    "state_key": "0-1-2-3-4",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.9779415726661682,
+    "c": 0.924765944480896,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 7.596866607666016,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05482",
+    "state_key": "0-1-2-3",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.22788435220718384,
+    "c": 23.758161544799805,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 1.0503616333007812,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05838",
+    "state_key": "0-1-2-4-5-7-8-10",
+    "part_id": 4,
+    "removed": [
+     11,
+     6,
+     3,
+     9
+    ],
+    "p": 0.37775129079818726,
+    "c": 19.728086471557617,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 18.89891481399536,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05941",
+    "state_key": "0-1-2-3",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.24538660049438477,
+    "c": 23.36856460571289,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 1.3717589378356934,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06073",
+    "state_key": "0-1-2",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.9981204271316528,
+    "c": 0.1583024263381958,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 1.9816710948944092,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06280",
+    "state_key": "0-1-2",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.9122871160507202,
+    "c": 3.2027924060821533,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 3.6205103397369385,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06394",
+    "state_key": "0-3",
+    "part_id": 3,
+    "removed": [
+     1,
+     6,
+     5,
+     2,
+     4
+    ],
+    "p": 0.9719708561897278,
+    "c": 1.2422536611557007,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 9.205913305282593,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06637",
+    "state_key": "0-1-2",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.5105709433555603,
+    "c": 15.903166770935059,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 4.512528657913208,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07122",
+    "state_key": "0-1-3-6",
+    "part_id": 1,
+    "removed": [
+     4,
+     2,
+     7,
+     5
+    ],
+    "p": 0.578325092792511,
+    "c": 13.408697128295898,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 8.453289270401001,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07122",
+    "state_key": "0-3",
+    "part_id": 0,
+    "removed": [
+     4,
+     2,
+     7,
+     5,
+     1,
+     6
+    ],
+    "p": 0.9852007031440735,
+    "c": 0.7168877720832825,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 21.284254789352417,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07122",
+    "state_key": "0-3-6",
+    "part_id": 0,
+    "removed": [
+     4,
+     2,
+     7,
+     5,
+     1
+    ],
+    "p": 0.9804850220680237,
+    "c": 0.9275444149971008,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 1.9825899600982666,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07257",
+    "state_key": "0-2",
+    "part_id": 0,
+    "removed": [
+     1
+    ],
+    "p": 0.7512990236282349,
+    "c": 8.161345481872559,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 8.54249906539917,
+    "n_parts": 3,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.01098213231057047
+    }
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10",
+    "part_id": 3,
+    "removed": [],
+    "p": 0.7909377813339233,
+    "c": 6.699230194091797,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 20.752026796340942,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-5-7-8",
+    "part_id": 3,
+    "removed": [
+     10,
+     9,
+     6,
+     4
+    ],
+    "p": 0.7351155877113342,
+    "c": 8.510528564453125,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 1.1666474342346191,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "1-5-7-8",
+    "part_id": 1,
+    "removed": [
+     10,
+     9,
+     6,
+     4,
+     3,
+     2,
+     0
+    ],
+    "p": 0.9541716575622559,
+    "c": 1.8380825519561768,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 1.6332504749298096,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07860",
+    "state_key": "0-1-2-3-4-5-6-7",
+    "part_id": 3,
+    "removed": [],
+    "p": 0.9702178835868835,
+    "c": 1.265416145324707,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 9.638191938400269,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "08008",
+    "state_key": "0-2-3-4",
+    "part_id": 0,
+    "removed": [
+     1
+    ],
+    "p": 0.4312538504600525,
+    "c": 17.934648513793945,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 43.90774345397949,
+    "n_parts": 5,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-3": 0.028203847597352078
+    }
+   },
+   {
+    "assembly_id": "08008",
+    "state_key": "0-2-4",
+    "part_id": 0,
+    "removed": [
+     1,
+     3
+    ],
+    "p": 0.7163671255111694,
+    "c": 9.899435043334961,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 9.291020154953003,
+    "n_parts": 5,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-3": 0.028203847597352078
+    }
+   },
+   {
+    "assembly_id": "08197",
+    "state_key": "0-1-2",
+    "part_id": 2,
+    "removed": [
+     3
+    ],
+    "p": 0.46422451734542847,
+    "c": 17.05929946899414,
+    "logged_cmgrrt": "success",
+    "logged_cmgrrt_time_s": 4.262779235839844,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   }
+  ]
+ },
+ "lo_p_unsolved": {
+  "available": 292,
+  "chosen": [
+   {
+    "assembly_id": "00409",
+    "state_key": "0-1-2",
+    "part_id": 1,
+    "removed": [
+     5,
+     4,
+     3,
+     6
+    ],
+    "p": 0.3440561294555664,
+    "c": 20.304048538208008,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.325557947158813,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-2": 0.025930243020983474,
+     "2-6": 0.020768037288125794
+    }
+   },
+   {
+    "assembly_id": "00409",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.21903759241104126,
+    "c": 23.966461181640625,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.079651594161987,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-2": 0.025930243020983474,
+     "2-6": 0.020768037288125794
+    }
+   },
+   {
+    "assembly_id": "00409",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.11542320251464844,
+    "c": 26.996601104736328,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.12597131729126,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-2": 0.025930243020983474,
+     "2-6": 0.020768037288125794
+    }
+   },
+   {
+    "assembly_id": "00409",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.3811938166618347,
+    "c": 19.700416564941406,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 35.63036370277405,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-2": 0.025930243020983474,
+     "2-6": 0.020768037288125794
+    }
+   },
+   {
+    "assembly_id": "00409",
+    "state_key": "0-1-2-3-4-6",
+    "part_id": 2,
+    "removed": [
+     5
+    ],
+    "p": 0.11569339036941528,
+    "c": 26.946460723876953,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.28191375732422,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-2": 0.025930243020983474,
+     "2-6": 0.020768037288125794
+    }
+   },
+   {
+    "assembly_id": "00409",
+    "state_key": "0-1-2-3-4-6",
+    "part_id": 3,
+    "removed": [
+     5
+    ],
+    "p": 0.42074811458587646,
+    "c": 18.35089683532715,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.63895559310913,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-2": 0.025930243020983474,
+     "2-6": 0.020768037288125794
+    }
+   },
+   {
+    "assembly_id": "00498",
+    "state_key": "0-1-2-3",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.22619599103927612,
+    "c": 23.922653198242188,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.657843589782715,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00567",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 5,
+    "removed": [],
+    "p": 0.38184744119644165,
+    "c": 20.124008178710938,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.204505681991577,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00655",
+    "state_key": "0-1-2-3-4",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.2168775200843811,
+    "c": 24.071178436279297,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.10338258743286,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00658",
+    "state_key": "0-1-2-3-4-5-6-7-8",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.27419066429138184,
+    "c": 22.60448455810547,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.04190707206726,
+    "n_parts": 9,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00658",
+    "state_key": "0-1-2-3-5-6-7-8",
+    "part_id": 3,
+    "removed": [
+     4
+    ],
+    "p": 0.3772186040878296,
+    "c": 19.580984115600586,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 35.45478367805481,
+    "n_parts": 9,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00658",
+    "state_key": "0-1-2-3-5-8",
+    "part_id": 3,
+    "removed": [
+     4,
+     7,
+     6
+    ],
+    "p": 0.29479897022247314,
+    "c": 21.900470733642578,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.672004461288452,
+    "n_parts": 9,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00861",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.23863208293914795,
+    "c": 23.599714279174805,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.048298835754395,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00861",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 3,
+    "removed": [],
+    "p": 0.32492154836654663,
+    "c": 20.943145751953125,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.522090435028076,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00861",
+    "state_key": "0-2-3-4-5-6",
+    "part_id": 5,
+    "removed": [
+     1
+    ],
+    "p": 0.496456503868103,
+    "c": 16.052288055419922,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.60615158081055,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "0-1-2-3-4-6-7-8-9-10",
+    "part_id": 0,
+    "removed": [
+     5,
+     11
+    ],
+    "p": 0.23265743255615234,
+    "c": 23.987457275390625,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.365909576416016,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "0-1-2-3-4-6-7-8-9-10-11",
+    "part_id": 2,
+    "removed": [
+     5
+    ],
+    "p": 0.4973401427268982,
+    "c": 16.19134521484375,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.540754795074463,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "0-1-2-3-7-8-9",
+    "part_id": 0,
+    "removed": [
+     5,
+     11,
+     4,
+     6,
+     10
+    ],
+    "p": 0.3010197877883911,
+    "c": 21.943883895874023,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.409454107284546,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "0-1-2-3-7-8-9",
+    "part_id": 2,
+    "removed": [
+     5,
+     11,
+     4,
+     6,
+     10
+    ],
+    "p": 0.2726043462753296,
+    "c": 22.458820343017578,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.624361276626587,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "0-1-2-3-7-8-9",
+    "part_id": 8,
+    "removed": [
+     5,
+     11,
+     4,
+     6,
+     10
+    ],
+    "p": 0.42393428087234497,
+    "c": 18.109874725341797,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 34.75684189796448,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "0-1-2-3-7-8-9-10",
+    "part_id": 8,
+    "removed": [
+     5,
+     11,
+     4,
+     6
+    ],
+    "p": 0.4667196273803711,
+    "c": 16.926910400390625,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 33.1753089427948,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "0-2-3-7-8",
+    "part_id": 8,
+    "removed": [
+     5,
+     11,
+     4,
+     6,
+     10,
+     1,
+     9
+    ],
+    "p": 0.47783684730529785,
+    "c": 16.392501831054688,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.30362343788147,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "0-2-3-7-8-9",
+    "part_id": 2,
+    "removed": [
+     5,
+     11,
+     4,
+     6,
+     10,
+     1
+    ],
+    "p": 0.32805728912353516,
+    "c": 20.815391540527344,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.64650797843933,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01289",
+    "state_key": "0-1-2-3-4-5-6-7-8",
+    "part_id": 6,
+    "removed": [],
+    "p": 0.45321840047836304,
+    "c": 17.512107849121094,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.199663639068604,
+    "n_parts": 9,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01289",
+    "state_key": "0-1-2-3-4-6-7-8",
+    "part_id": 7,
+    "removed": [
+     5
+    ],
+    "p": 0.43222010135650635,
+    "c": 18.095809936523438,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.928186893463135,
+    "n_parts": 9,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01599",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.20679640769958496,
+    "c": 24.653099060058594,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.065877437591553,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01599",
+    "state_key": "0-1-2-4-5-6",
+    "part_id": 1,
+    "removed": [
+     3
+    ],
+    "p": 0.16045939922332764,
+    "c": 25.739524841308594,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.59840965270996,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01599",
+    "state_key": "0-1-2-5-6",
+    "part_id": 2,
+    "removed": [
+     3,
+     4
+    ],
+    "p": 0.23970121145248413,
+    "c": 23.489856719970703,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.05283522605896,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01871",
+    "state_key": "0-1-2-3-4-6-8-9",
+    "part_id": 1,
+    "removed": [
+     7,
+     5,
+     11,
+     10
+    ],
+    "p": 0.4385802149772644,
+    "c": 17.8255672454834,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.605535984039307,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-9": 0.01609259000000007
+    }
+   },
+   {
+    "assembly_id": "01871",
+    "state_key": "0-1-2-3-4-6-8-9-10",
+    "part_id": 1,
+    "removed": [
+     7,
+     5,
+     11
+    ],
+    "p": 0.30990660190582275,
+    "c": 21.97146987915039,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.65443515777588,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-9": 0.01609259000000007
+    }
+   },
+   {
+    "assembly_id": "01871",
+    "state_key": "0-1-2-3-4-6-8-9-10-11",
+    "part_id": 1,
+    "removed": [
+     7,
+     5
+    ],
+    "p": 0.33697056770324707,
+    "c": 21.284587860107422,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.677639722824097,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-9": 0.01609259000000007
+    }
+   },
+   {
+    "assembly_id": "01871",
+    "state_key": "0-1-2-4-8-9",
+    "part_id": 1,
+    "removed": [
+     7,
+     5,
+     11,
+     10,
+     6,
+     3
+    ],
+    "p": 0.4153684973716736,
+    "c": 18.283161163330078,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.26520276069641,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-9": 0.01609259000000007
+    }
+   },
+   {
+    "assembly_id": "01927",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.1894105076789856,
+    "c": 24.845260620117188,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.741199731826782,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.014239545968056967,
+     "4-5": 0.011552981328276878
+    }
+   },
+   {
+    "assembly_id": "01997",
+    "state_key": "0-1-2-3",
+    "part_id": 1,
+    "removed": [
+     4
+    ],
+    "p": 0.3757137060165405,
+    "c": 19.820585250854492,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.006874322891235,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02013",
+    "state_key": "0-1-2-3",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.3930165767669678,
+    "c": 19.030839920043945,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.5861918926239,
+    "n_parts": 4,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.01516780792895028
+    }
+   },
+   {
+    "assembly_id": "02213",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.46365904808044434,
+    "c": 16.658411026000977,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.171563386917114,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02731",
+    "state_key": "0-1-3-4-5-6-7-8-9-10",
+    "part_id": 3,
+    "removed": [
+     2
+    ],
+    "p": 0.4027813673019409,
+    "c": 18.958444595336914,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.115626573562622,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02731",
+    "state_key": "0-1-3-4-6-7-8-10",
+    "part_id": 3,
+    "removed": [
+     2,
+     5,
+     9
+    ],
+    "p": 0.26535022258758545,
+    "c": 22.762027740478516,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.11633276939392,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02731",
+    "state_key": "0-1-3-4-6-7-8-9-10",
+    "part_id": 3,
+    "removed": [
+     2,
+     5
+    ],
+    "p": 0.2949346899986267,
+    "c": 21.95892333984375,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.017961740493774,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "03454",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.3212645649909973,
+    "c": 21.059635162353516,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.44208335876465,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "03454",
+    "state_key": "0-1-2-3-5",
+    "part_id": 1,
+    "removed": [
+     4
+    ],
+    "p": 0.1912969946861267,
+    "c": 24.929916381835938,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 41.53052568435669,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "03454",
+    "state_key": "0-1-2-3-5",
+    "part_id": 2,
+    "removed": [
+     4
+    ],
+    "p": 0.2842768430709839,
+    "c": 22.083663940429688,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 34.19765543937683,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "03454",
+    "state_key": "1-2-3",
+    "part_id": 2,
+    "removed": [
+     4,
+     0,
+     5
+    ],
+    "p": 0.4220125675201416,
+    "c": 18.086576461791992,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.059045553207397,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "03650",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 5,
+    "removed": [],
+    "p": 0.3440593481063843,
+    "c": 20.635009765625,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.054194688796997,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "03741",
+    "state_key": "0-1-2-3-4",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.44471389055252075,
+    "c": 17.271800994873047,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 34.29854726791382,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "03848",
+    "state_key": "0-1-2-3-4",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.2525850534439087,
+    "c": 22.954029083251953,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.67084789276123,
+    "n_parts": 5,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.029419495892697378,
+     "1-3": 0.01243596
+    }
+   },
+   {
+    "assembly_id": "04402",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.18613284826278687,
+    "c": 25.041671752929688,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.725034475326538,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04402",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 5,
+    "removed": [],
+    "p": 0.22324073314666748,
+    "c": 23.867721557617188,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 36.9649612903595,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04402",
+    "state_key": "0-1-2-5-6",
+    "part_id": 5,
+    "removed": [
+     3,
+     4
+    ],
+    "p": 0.342244029045105,
+    "c": 20.542156219482422,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.88906693458557,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04489",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 5,
+    "removed": [],
+    "p": 0.3431534171104431,
+    "c": 20.239341735839844,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.695775985717773,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04489",
+    "state_key": "0-2-3-4-5-6",
+    "part_id": 3,
+    "removed": [
+     1
+    ],
+    "p": 0.42806708812713623,
+    "c": 18.0277099609375,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.419002771377563,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04489",
+    "state_key": "0-2-3-4-5-6",
+    "part_id": 4,
+    "removed": [
+     1
+    ],
+    "p": 0.3423877954483032,
+    "c": 20.332258224487305,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.249924659729004,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04489",
+    "state_key": "0-2-3-4-5-6",
+    "part_id": 5,
+    "removed": [
+     1
+    ],
+    "p": 0.30896538496017456,
+    "c": 21.210731506347656,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.389164686203003,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04901",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 5,
+    "removed": [
+     6
+    ],
+    "p": 0.47490906715393066,
+    "c": 16.34496307373047,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.64456534385681,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.21927034854888916,
+    "c": 24.20686912536621,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.175710916519165,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.4205496311187744,
+    "c": 18.09307861328125,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.40623950958252,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-2-3-4-5-6-8-9-10",
+    "part_id": 0,
+    "removed": [
+     7
+    ],
+    "p": 0.21244782209396362,
+    "c": 24.350984573364258,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.00771450996399,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-2-3-4-5-6-8-9-10",
+    "part_id": 1,
+    "removed": [
+     7
+    ],
+    "p": 0.20529192686080933,
+    "c": 24.57538414001465,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.088736057281494,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-2-4-5-6-8-9",
+    "part_id": 0,
+    "removed": [
+     7,
+     3,
+     10
+    ],
+    "p": 0.1776895523071289,
+    "c": 25.265888214111328,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.07647967338562,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-2-4-5-6-8-9-10",
+    "part_id": 0,
+    "removed": [
+     7,
+     3
+    ],
+    "p": 0.20352613925933838,
+    "c": 24.540977478027344,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.043625593185425,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-4-5-6-8-9",
+    "part_id": 0,
+    "removed": [
+     7,
+     3,
+     10,
+     2
+    ],
+    "p": 0.18574011325836182,
+    "c": 25.028236389160156,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.054043531417847,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-4-5-6-8-9",
+    "part_id": 1,
+    "removed": [
+     7,
+     3,
+     10,
+     2
+    ],
+    "p": 0.15682357549667358,
+    "c": 25.780414581298828,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.20245361328125,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-4-6",
+    "part_id": 1,
+    "removed": [
+     7,
+     3,
+     10,
+     2,
+     5,
+     9,
+     8
+    ],
+    "p": 0.21136415004730225,
+    "c": 24.19751739501953,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.976990461349487,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-4-6",
+    "part_id": 4,
+    "removed": [
+     7,
+     3,
+     10,
+     2,
+     5,
+     9,
+     8
+    ],
+    "p": 0.47939497232437134,
+    "c": 16.313186645507812,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.17665958404541,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-4-6-8",
+    "part_id": 4,
+    "removed": [
+     7,
+     3,
+     10,
+     2,
+     5,
+     9
+    ],
+    "p": 0.2527909278869629,
+    "c": 22.905780792236328,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 33.47862362861633,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05014",
+    "state_key": "0-1-4-6-8-9",
+    "part_id": 1,
+    "removed": [
+     7,
+     3,
+     10,
+     2,
+     5
+    ],
+    "p": 0.149425208568573,
+    "c": 25.909164428710938,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.033769845962524,
+    "n_parts": 11,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-2": 0.012689525223971012,
+     "1-2": 0.01268894584891233,
+     "2-6": 0.010485889171323343
+    }
+   },
+   {
+    "assembly_id": "05126",
+    "state_key": "0-1-2-3",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.4768579602241516,
+    "c": 16.801992416381836,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.588026762008667,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05129",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.2820585370063782,
+    "c": 22.249101638793945,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.45974326133728,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05129",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.3047581911087036,
+    "c": 21.396968841552734,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.061338663101196,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05129",
+    "state_key": "1-2-3-4-5",
+    "part_id": 4,
+    "removed": [
+     0
+    ],
+    "p": 0.35253584384918213,
+    "c": 19.974456787109375,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.011619091033936,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05207",
+    "state_key": "0-1-2-3-4",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.14482086896896362,
+    "c": 26.16090202331543,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.010087728500366,
+    "n_parts": 5,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.012849032532763524,
+     "0-2": 0.017757196353066995,
+     "0-3": 0.0179563931547684,
+     "0-4": 0.012849033143915712
+    }
+   },
+   {
+    "assembly_id": "05207",
+    "state_key": "0-1-4",
+    "part_id": 0,
+    "removed": [
+     2,
+     3
+    ],
+    "p": 0.4702606201171875,
+    "c": 16.878768920898438,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.144949197769165,
+    "n_parts": 5,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.012849032532763524,
+     "0-2": 0.017757196353066995,
+     "0-3": 0.0179563931547684,
+     "0-4": 0.012849033143915712
+    }
+   },
+   {
+    "assembly_id": "05380",
+    "state_key": "0-1-2-3",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.2964131236076355,
+    "c": 21.72740936279297,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.508280038833618,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05482",
+    "state_key": "0-1-2-3",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.23497706651687622,
+    "c": 23.56970977783203,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.316471815109253,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05493",
+    "state_key": "0-1-2-3",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.17059165239334106,
+    "c": 25.408235549926758,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.156187057495117,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05544",
+    "state_key": "0-1-2",
+    "part_id": 2,
+    "removed": [
+     3
+    ],
+    "p": 0.4142645597457886,
+    "c": 18.730056762695312,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.05460476875305,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05544",
+    "state_key": "0-1-2-3",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.20438820123672485,
+    "c": 24.78139877319336,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.083919763565063,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05838",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10",
+    "part_id": 10,
+    "removed": [
+     11
+    ],
+    "p": 0.36611950397491455,
+    "c": 20.161514282226562,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.502928495407104,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05838",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10-11",
+    "part_id": 8,
+    "removed": [],
+    "p": 0.38521498441696167,
+    "c": 19.611173629760742,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.548527240753174,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05838",
+    "state_key": "0-1-2-3-4-5-7-8-9-10",
+    "part_id": 4,
+    "removed": [
+     11,
+     6
+    ],
+    "p": 0.3870921730995178,
+    "c": 19.41753387451172,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.278053760528564,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05838",
+    "state_key": "0-1-2-3-4-5-7-8-9-10",
+    "part_id": 10,
+    "removed": [
+     11,
+     6
+    ],
+    "p": 0.4074234366416931,
+    "c": 19.288898468017578,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.080920457839966,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05838",
+    "state_key": "0-1-2-4-5-7-8-9-10",
+    "part_id": 4,
+    "removed": [
+     11,
+     6,
+     3
+    ],
+    "p": 0.4170214533805847,
+    "c": 18.571937561035156,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.12085199356079,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05838",
+    "state_key": "0-1-2-7-8-10",
+    "part_id": 0,
+    "removed": [
+     11,
+     6,
+     3,
+     9,
+     4,
+     5
+    ],
+    "p": 0.2219148874282837,
+    "c": 23.961605072021484,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.681547164916992,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05941",
+    "state_key": "0-1-2-3",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.1761314868927002,
+    "c": 25.298351287841797,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.03411340713501,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06596",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 0,
+    "removed": [
+     6
+    ],
+    "p": 0.1924656629562378,
+    "c": 24.7645263671875,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.166500568389893,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06596",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 2,
+    "removed": [
+     6
+    ],
+    "p": 0.4159811735153198,
+    "c": 18.274024963378906,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.609127283096313,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06596",
+    "state_key": "0-1-2-4-5",
+    "part_id": 0,
+    "removed": [
+     6,
+     3
+    ],
+    "p": 0.34125858545303345,
+    "c": 20.529193878173828,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.162843704223633,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06650",
+    "state_key": "0-1-2-3",
+    "part_id": 0,
+    "removed": [
+     4
+    ],
+    "p": 0.46241438388824463,
+    "c": 17.32693099975586,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.59560537338257,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06785",
+    "state_key": "0-1-2-3-4-5-6-7-8-9",
+    "part_id": 7,
+    "removed": [],
+    "p": 0.13637936115264893,
+    "c": 26.396560668945312,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.214905500411987,
+    "n_parts": 10,
+    "source": "fresh-allowance",
+    "allowance": {
+     "4-7": 0.012988586
+    }
+   },
+   {
+    "assembly_id": "06785",
+    "state_key": "1-2-3-4-5-6-7-8-9",
+    "part_id": 4,
+    "removed": [
+     0
+    ],
+    "p": 0.4280269145965576,
+    "c": 18.060640335083008,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.088518142700195,
+    "n_parts": 10,
+    "source": "fresh-allowance",
+    "allowance": {
+     "4-7": 0.012988586
+    }
+   },
+   {
+    "assembly_id": "06785",
+    "state_key": "1-2-3-4-5-6-7-8-9",
+    "part_id": 7,
+    "removed": [
+     0
+    ],
+    "p": 0.16703027486801147,
+    "c": 25.488115310668945,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.160654544830322,
+    "n_parts": 10,
+    "source": "fresh-allowance",
+    "allowance": {
+     "4-7": 0.012988586
+    }
+   },
+   {
+    "assembly_id": "06785",
+    "state_key": "1-2-3-4-6-7-8-9",
+    "part_id": 7,
+    "removed": [
+     0,
+     5
+    ],
+    "p": 0.22549515962600708,
+    "c": 23.76412010192871,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.38988494873047,
+    "n_parts": 10,
+    "source": "fresh-allowance",
+    "allowance": {
+     "4-7": 0.012988586
+    }
+   },
+   {
+    "assembly_id": "06785",
+    "state_key": "2-3-4-6-7-8-9",
+    "part_id": 7,
+    "removed": [
+     0,
+     5,
+     1
+    ],
+    "p": 0.3478403687477112,
+    "c": 20.239459991455078,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.025063037872314,
+    "n_parts": 10,
+    "source": "fresh-allowance",
+    "allowance": {
+     "4-7": 0.012988586
+    }
+   },
+   {
+    "assembly_id": "06817",
+    "state_key": "0-1-2-3-4",
+    "part_id": 3,
+    "removed": [
+     5
+    ],
+    "p": 0.46609199047088623,
+    "c": 16.78006935119629,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.139421701431274,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06945",
+    "state_key": "0-1-2-3-4-5-7-8",
+    "part_id": 2,
+    "removed": [
+     6
+    ],
+    "p": 0.2659485340118408,
+    "c": 22.380313873291016,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 34.74350929260254,
+    "n_parts": 9,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.023851970552611356,
+     "0-5": 0.023851970154921468,
+     "0-6": 0.023851970552611356,
+     "0-7": 0.023851970154921468
+    }
+   },
+   {
+    "assembly_id": "06945",
+    "state_key": "0-2-3-4-5-7-8",
+    "part_id": 2,
+    "removed": [
+     6,
+     1
+    ],
+    "p": 0.16896545886993408,
+    "c": 25.21751594543457,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 34.97130107879639,
+    "n_parts": 9,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.023851970552611356,
+     "0-5": 0.023851970154921468,
+     "0-6": 0.023851970552611356,
+     "0-7": 0.023851970154921468
+    }
+   },
+   {
+    "assembly_id": "06945",
+    "state_key": "0-2-3-4-5-7-8",
+    "part_id": 8,
+    "removed": [
+     6,
+     1
+    ],
+    "p": 0.3257080316543579,
+    "c": 20.865402221679688,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.09656596183777,
+    "n_parts": 9,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.023851970552611356,
+     "0-5": 0.023851970154921468,
+     "0-6": 0.023851970552611356,
+     "0-7": 0.023851970154921468
+    }
+   },
+   {
+    "assembly_id": "07122",
+    "state_key": "0-1-2-3-4-5-6-7",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.20209574699401855,
+    "c": 24.774246215820312,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.01390767097473,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07122",
+    "state_key": "0-1-2-3-4-5-6-7",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.15595227479934692,
+    "c": 25.83050537109375,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.12915587425232,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07122",
+    "state_key": "0-1-2-3-5-6-7",
+    "part_id": 0,
+    "removed": [
+     4
+    ],
+    "p": 0.22450315952301025,
+    "c": 24.202922821044922,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.067744255065918,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07122",
+    "state_key": "0-1-2-3-5-6-7",
+    "part_id": 1,
+    "removed": [
+     4
+    ],
+    "p": 0.170335590839386,
+    "c": 25.42438507080078,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.077270030975342,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07122",
+    "state_key": "0-1-3-5-6",
+    "part_id": 1,
+    "removed": [
+     4,
+     2,
+     7
+    ],
+    "p": 0.264798104763031,
+    "c": 22.65964126586914,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.195806980133057,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07122",
+    "state_key": "0-1-3-5-6-7",
+    "part_id": 1,
+    "removed": [
+     4,
+     2
+    ],
+    "p": 0.20926082134246826,
+    "c": 24.321975708007812,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.128795862197876,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07417",
+    "state_key": "0-1-2-3-4",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.1184583306312561,
+    "c": 26.910709381103516,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.52271318435669,
+    "n_parts": 5,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-4": 0.014383997342302807,
+     "2-4": 0.01220151957742753
+    }
+   },
+   {
+    "assembly_id": "07459",
+    "state_key": "0-1-2-3-4",
+    "part_id": 1,
+    "removed": [
+     5
+    ],
+    "p": 0.30157291889190674,
+    "c": 21.905399322509766,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.174795866012573,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07459",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.28756386041641235,
+    "c": 22.41938018798828,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.254257917404175,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07459",
+    "state_key": "0-1-3-4",
+    "part_id": 1,
+    "removed": [
+     5,
+     2
+    ],
+    "p": 0.4899677038192749,
+    "c": 16.40497398376465,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.161500453948975,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07474",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.19902431964874268,
+    "c": 24.606678009033203,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.674222230911255,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07554",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10-11",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.25268232822418213,
+    "c": 23.180885314941406,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.787500858306885,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07554",
+    "state_key": "0-1-2-4-6-8-9-10",
+    "part_id": 0,
+    "removed": [
+     3,
+     5,
+     7,
+     11
+    ],
+    "p": 0.29728400707244873,
+    "c": 21.82959747314453,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.030991315841675,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07554",
+    "state_key": "0-1-2-4-6-8-9-10",
+    "part_id": 1,
+    "removed": [
+     3,
+     5,
+     7,
+     11
+    ],
+    "p": 0.32874155044555664,
+    "c": 21.015602111816406,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.25819182395935,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07554",
+    "state_key": "0-1-2-4-6-8-9-10-11",
+    "part_id": 1,
+    "removed": [
+     3,
+     5,
+     7
+    ],
+    "p": 0.3373744487762451,
+    "c": 20.77403450012207,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.345149993896484,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07554",
+    "state_key": "0-1-2-4-6-9-10",
+    "part_id": 1,
+    "removed": [
+     3,
+     5,
+     7,
+     11,
+     8
+    ],
+    "p": 0.323586642742157,
+    "c": 21.147621154785156,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.121913194656372,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07554",
+    "state_key": "0-1-4-6-9",
+    "part_id": 0,
+    "removed": [
+     3,
+     5,
+     7,
+     11,
+     8,
+     10,
+     2
+    ],
+    "p": 0.23293977975845337,
+    "c": 23.657840728759766,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.2047176361084,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-4-5-7-8",
+    "part_id": 0,
+    "removed": [
+     10,
+     9,
+     6
+    ],
+    "p": 0.4322846531867981,
+    "c": 18.085418701171875,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.579736709594727,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-5-7-8",
+    "part_id": 0,
+    "removed": [
+     10,
+     9,
+     6,
+     4
+    ],
+    "p": 0.3412209749221802,
+    "c": 20.652374267578125,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.045711278915405,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07736",
+    "state_key": "0-1-2-3-4-5-6-7",
+    "part_id": 6,
+    "removed": [],
+    "p": 0.15864074230194092,
+    "c": 25.772056579589844,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.327261209487915,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "08008",
+    "state_key": "0-1-2-3-4",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.31269556283950806,
+    "c": 21.32392120361328,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.81405806541443,
+    "n_parts": 5,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-3": 0.028203847597352078
+    }
+   },
+   {
+    "assembly_id": "08008",
+    "state_key": "0-2-3-4",
+    "part_id": 2,
+    "removed": [
+     1
+    ],
+    "p": 0.4119378924369812,
+    "c": 18.322175979614258,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.21413588523865,
+    "n_parts": 5,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-3": 0.028203847597352078
+    }
+   },
+   {
+    "assembly_id": "08033",
+    "state_key": "0-1-2",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.3232642412185669,
+    "c": 21.24710464477539,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.083449125289917,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   }
+  ]
+ },
+ "hi_p_unsolved": {
+  "available": 96,
+  "chosen": [
+   {
+    "assembly_id": "00515",
+    "state_key": "0-2-5",
+    "part_id": 0,
+    "removed": [
+     3,
+     4,
+     1
+    ],
+    "p": 0.999268651008606,
+    "c": 0.08348474651575089,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.042327404022217,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00652",
+    "state_key": "0-1-2-3-4",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.9175791144371033,
+    "c": 3.076869010925293,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.114341020584106,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "00716",
+    "state_key": "0-1-2-5-6-8",
+    "part_id": 0,
+    "removed": [
+     3,
+     7,
+     4
+    ],
+    "p": 0.9456874132156372,
+    "c": 2.5591421127319336,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.55027198791504,
+    "n_parts": 9,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-7": 0.01094701194466195
+    }
+   },
+   {
+    "assembly_id": "00716",
+    "state_key": "0-1-5-6-8",
+    "part_id": 0,
+    "removed": [
+     3,
+     7,
+     4,
+     2
+    ],
+    "p": 0.9415571689605713,
+    "c": 2.6761202812194824,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.347727060317993,
+    "n_parts": 9,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-7": 0.01094701194466195
+    }
+   },
+   {
+    "assembly_id": "00716",
+    "state_key": "0-5-6-8",
+    "part_id": 0,
+    "removed": [
+     3,
+     7,
+     4,
+     2,
+     1
+    ],
+    "p": 0.9405478239059448,
+    "c": 2.6577067375183105,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.707781553268433,
+    "n_parts": 9,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-7": 0.01094701194466195
+    }
+   },
+   {
+    "assembly_id": "00716",
+    "state_key": "0-5-8",
+    "part_id": 0,
+    "removed": [
+     3,
+     7,
+     4,
+     2,
+     1,
+     6
+    ],
+    "p": 0.9035916328430176,
+    "c": 4.066123008728027,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.098894357681274,
+    "n_parts": 9,
+    "source": "fresh-allowance",
+    "allowance": {
+     "1-7": 0.01094701194466195
+    }
+   },
+   {
+    "assembly_id": "00927",
+    "state_key": "0-1-2-3",
+    "part_id": 1,
+    "removed": [
+     4,
+     5
+    ],
+    "p": 0.9116228818893433,
+    "c": 3.1847140789031982,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.195032358169556,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01254",
+    "state_key": "2-3-8",
+    "part_id": 2,
+    "removed": [
+     5,
+     11,
+     4,
+     6,
+     10,
+     1,
+     9,
+     0,
+     7
+    ],
+    "p": 0.9509444236755371,
+    "c": 1.8651576042175293,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.437854766845703,
+    "n_parts": 12,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.013365402287714104,
+     "1-7": 0.016068933294020118,
+     "1-11": 0.012174045812746177,
+     "4-6": 0.012392160348332602,
+     "7-10": 0.022415748675170603
+    }
+   },
+   {
+    "assembly_id": "01289",
+    "state_key": "0-1-2-3-4-5-6-7-8",
+    "part_id": 8,
+    "removed": [],
+    "p": 0.9720803499221802,
+    "c": 1.1701266765594482,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.109424114227295,
+    "n_parts": 9,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01684",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.9456850290298462,
+    "c": 2.1432573795318604,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.1294686794281,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01684",
+    "state_key": "0-1-3-4-5-6",
+    "part_id": 4,
+    "removed": [
+     2
+    ],
+    "p": 0.9330228567123413,
+    "c": 2.5329082012176514,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.99434471130371,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01684",
+    "state_key": "0-3-4-5-6",
+    "part_id": 3,
+    "removed": [
+     2,
+     1
+    ],
+    "p": 0.9308733344078064,
+    "c": 2.841371774673462,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.003296375274658,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01684",
+    "state_key": "0-3-4-5-6",
+    "part_id": 4,
+    "removed": [
+     2,
+     1
+    ],
+    "p": 0.9239510297775269,
+    "c": 2.7982382774353027,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.922953605651855,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01684",
+    "state_key": "0-3-4-6",
+    "part_id": 3,
+    "removed": [
+     2,
+     1,
+     5
+    ],
+    "p": 0.985069990158081,
+    "c": 0.7246261835098267,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.248783588409424,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01740",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.993060290813446,
+    "c": 0.3240247070789337,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.278655529022217,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01740",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 5,
+    "removed": [],
+    "p": 0.9796023368835449,
+    "c": 1.0101521015167236,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.084909915924072,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01740",
+    "state_key": "0-2-3-4-5",
+    "part_id": 5,
+    "removed": [
+     1
+    ],
+    "p": 0.9797009825706482,
+    "c": 0.9511308670043945,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.819754362106323,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01844",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10-11",
+    "part_id": 7,
+    "removed": [],
+    "p": 0.9893916845321655,
+    "c": 0.7077422738075256,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.18081045150757,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01844",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10-11",
+    "part_id": 10,
+    "removed": [],
+    "p": 0.9454649686813354,
+    "c": 2.2642581462860107,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.556137800216675,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01844",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10-11",
+    "part_id": 11,
+    "removed": [],
+    "p": 0.9591569304466248,
+    "c": 2.0341572761535645,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 38.20687794685364,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01844",
+    "state_key": "0-3-4-5-6-8-9",
+    "part_id": 8,
+    "removed": [
+     1,
+     7,
+     10,
+     11,
+     2
+    ],
+    "p": 0.9806217551231384,
+    "c": 1.2667523622512817,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.97386384010315,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01844",
+    "state_key": "3-4-5-6-8-9",
+    "part_id": 8,
+    "removed": [
+     1,
+     7,
+     10,
+     11,
+     2,
+     0
+    ],
+    "p": 0.978724479675293,
+    "c": 1.2901921272277832,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.48973989486694,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "01927",
+    "state_key": "1-3-4",
+    "part_id": 4,
+    "removed": [
+     5,
+     2,
+     6,
+     0
+    ],
+    "p": 0.9819376468658447,
+    "c": 0.7644221782684326,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.0608229637146,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-4": 0.014239545968056967,
+     "4-5": 0.011552981328276878
+    }
+   },
+   {
+    "assembly_id": "01997",
+    "state_key": "2-3",
+    "part_id": 2,
+    "removed": [
+     4,
+     0,
+     1
+    ],
+    "p": 0.9191115498542786,
+    "c": 3.3172202110290527,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.543061017990112,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02072",
+    "state_key": "0-1-2",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.9021368622779846,
+    "c": 3.7068212032318115,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 33.45086741447449,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02213",
+    "state_key": "1-2-3-4",
+    "part_id": 2,
+    "removed": [
+     0,
+     5
+    ],
+    "p": 0.9045636057853699,
+    "c": 3.4741034507751465,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.029099702835083,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02350",
+    "state_key": "0-1-2-3",
+    "part_id": 3,
+    "removed": [],
+    "p": 0.9936354160308838,
+    "c": 0.3265392780303955,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.14643907546997,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02350",
+    "state_key": "0-1-3",
+    "part_id": 3,
+    "removed": [
+     2
+    ],
+    "p": 0.9920535087585449,
+    "c": 0.3760824203491211,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.436034440994263,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02350",
+    "state_key": "0-3",
+    "part_id": 3,
+    "removed": [
+     2,
+     1
+    ],
+    "p": 0.971362829208374,
+    "c": 1.2239749431610107,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.27387022972107,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02987",
+    "state_key": "0-1-2-4-5-6-7-8-9",
+    "part_id": 1,
+    "removed": [
+     3
+    ],
+    "p": 0.9202715754508972,
+    "c": 3.305553674697876,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.154953718185425,
+    "n_parts": 10,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02987",
+    "state_key": "0-1-2-4-6-7-9",
+    "part_id": 1,
+    "removed": [
+     3,
+     8,
+     5
+    ],
+    "p": 0.9287819862365723,
+    "c": 2.8367459774017334,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.078031063079834,
+    "n_parts": 10,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "02987",
+    "state_key": "0-1-2-4-7-9",
+    "part_id": 1,
+    "removed": [
+     3,
+     8,
+     5,
+     6
+    ],
+    "p": 0.9133702516555786,
+    "c": 3.4748125076293945,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.085776805877686,
+    "n_parts": 10,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "03226",
+    "state_key": "0-1-2",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.9987611770629883,
+    "c": 0.10791407525539398,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.007547616958618,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04064",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 4,
+    "removed": [
+     6
+    ],
+    "p": 0.970180869102478,
+    "c": 1.4958350658416748,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 35.809001207351685,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.016921402303078033
+    }
+   },
+   {
+    "assembly_id": "04064",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.9709545969963074,
+    "c": 1.484121561050415,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 34.12550354003906,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.016921402303078033
+    }
+   },
+   {
+    "assembly_id": "04064",
+    "state_key": "0-1-2-4",
+    "part_id": 1,
+    "removed": [
+     6,
+     3,
+     5
+    ],
+    "p": 0.9729774594306946,
+    "c": 1.2083735466003418,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.551189661026,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.016921402303078033
+    }
+   },
+   {
+    "assembly_id": "04064",
+    "state_key": "0-1-2-4-5",
+    "part_id": 4,
+    "removed": [
+     6,
+     3
+    ],
+    "p": 0.9730069637298584,
+    "c": 1.3398065567016602,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.12926173210144,
+    "n_parts": 7,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.016921402303078033
+    }
+   },
+   {
+    "assembly_id": "04396",
+    "state_key": "0-1-2-3-4",
+    "part_id": 3,
+    "removed": [],
+    "p": 0.9814580082893372,
+    "c": 0.8356093168258667,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.85537815093994,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04396",
+    "state_key": "0-3",
+    "part_id": 3,
+    "removed": [
+     2,
+     1,
+     4
+    ],
+    "p": 0.9557243585586548,
+    "c": 1.901977300643921,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 33.830748081207275,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04396",
+    "state_key": "0-3-4",
+    "part_id": 3,
+    "removed": [
+     2,
+     1
+    ],
+    "p": 0.947501003742218,
+    "c": 2.163038492202759,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 33.13557243347168,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04414",
+    "state_key": "0-2-3-5",
+    "part_id": 0,
+    "removed": [
+     4,
+     1
+    ],
+    "p": 0.9908691048622131,
+    "c": 0.39103376865386963,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.5303316116333,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04414",
+    "state_key": "0-3",
+    "part_id": 0,
+    "removed": [
+     4,
+     1,
+     2,
+     5
+    ],
+    "p": 0.9962102770805359,
+    "c": 0.2175118625164032,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.27392077445984,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04414",
+    "state_key": "0-3-5",
+    "part_id": 0,
+    "removed": [
+     4,
+     1,
+     2
+    ],
+    "p": 0.9978931546211243,
+    "c": 0.1379593312740326,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.00158190727234,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04489",
+    "state_key": "2-3-4-5",
+    "part_id": 4,
+    "removed": [
+     1,
+     6,
+     0
+    ],
+    "p": 0.9023138880729675,
+    "c": 3.748422622680664,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.2343647480011,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04489",
+    "state_key": "3-4-5",
+    "part_id": 4,
+    "removed": [
+     1,
+     6,
+     0,
+     2
+    ],
+    "p": 0.9261147975921631,
+    "c": 2.875525951385498,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.00752329826355,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04878",
+    "state_key": "1-2",
+    "part_id": 1,
+    "removed": [
+     0
+    ],
+    "p": 0.9252545237541199,
+    "c": 2.8405888080596924,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.055500030517578,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "04901",
+    "state_key": "0-1-2-3-4-5-6",
+    "part_id": 3,
+    "removed": [],
+    "p": 0.9642894864082336,
+    "c": 1.4389601945877075,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.946787357330322,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05129",
+    "state_key": "2-4",
+    "part_id": 2,
+    "removed": [
+     0,
+     3,
+     1,
+     5
+    ],
+    "p": 0.9317489862442017,
+    "c": 2.450075626373291,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.785170316696167,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05177",
+    "state_key": "0-1-2-3-4-5-6-7",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.9565691351890564,
+    "c": 1.7632498741149902,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.121105909347534,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05296",
+    "state_key": "0-1-2-3",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.9153255224227905,
+    "c": 2.883376359939575,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.750835180282593,
+    "n_parts": 4,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.027475882367616035,
+     "1-2": 0.01597150034278113
+    }
+   },
+   {
+    "assembly_id": "05296",
+    "state_key": "0-1-2-3",
+    "part_id": 3,
+    "removed": [],
+    "p": 0.9744818806648254,
+    "c": 1.0790504217147827,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.851165533065796,
+    "n_parts": 4,
+    "source": "fresh-allowance",
+    "allowance": {
+     "0-1": 0.027475882367616035,
+     "1-2": 0.01597150034278113
+    }
+   },
+   {
+    "assembly_id": "05380",
+    "state_key": "0-1-2-3",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.9005608558654785,
+    "c": 3.7009806632995605,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.408470392227173,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05705",
+    "state_key": "0-1-2",
+    "part_id": 1,
+    "removed": [
+     3
+    ],
+    "p": 0.9821252822875977,
+    "c": 0.8089343309402466,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.50575542449951,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05705",
+    "state_key": "0-1-2-3",
+    "part_id": 1,
+    "removed": [],
+    "p": 0.9746200442314148,
+    "c": 1.1042299270629883,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.009265422821045,
+    "n_parts": 4,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05803",
+    "state_key": "0-1-2",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.9985548853874207,
+    "c": 0.13599716126918793,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.080503225326538,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "05939",
+    "state_key": "0-2-4",
+    "part_id": 0,
+    "removed": [
+     1,
+     3
+    ],
+    "p": 0.9499333500862122,
+    "c": 1.7940764427185059,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.128774642944336,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06596",
+    "state_key": "0-2",
+    "part_id": 0,
+    "removed": [
+     6,
+     3,
+     4,
+     1,
+     5
+    ],
+    "p": 0.9937913417816162,
+    "c": 0.32306936383247375,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.009445190429688,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06596",
+    "state_key": "0-2",
+    "part_id": 2,
+    "removed": [
+     6,
+     3,
+     4,
+     1,
+     5
+    ],
+    "p": 0.9658485054969788,
+    "c": 1.4627265930175781,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.170252561569214,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06596",
+    "state_key": "0-2-5",
+    "part_id": 0,
+    "removed": [
+     6,
+     3,
+     4,
+     1
+    ],
+    "p": 0.9749287366867065,
+    "c": 1.0505659580230713,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.124202251434326,
+    "n_parts": 7,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06785",
+    "state_key": "0-1-2-3-4-5-6-7-8-9",
+    "part_id": 9,
+    "removed": [],
+    "p": 0.9486769437789917,
+    "c": 2.1680688858032227,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.672439336776733,
+    "n_parts": 10,
+    "source": "fresh-allowance",
+    "allowance": {
+     "4-7": 0.012988586
+    }
+   },
+   {
+    "assembly_id": "06785",
+    "state_key": "1-2-3-4-5-6-7-8-9",
+    "part_id": 9,
+    "removed": [
+     0
+    ],
+    "p": 0.9528618454933167,
+    "c": 1.9699795246124268,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.650243997573853,
+    "n_parts": 10,
+    "source": "fresh-allowance",
+    "allowance": {
+     "4-7": 0.012988586
+    }
+   },
+   {
+    "assembly_id": "06785",
+    "state_key": "1-2-3-4-6-7-8-9",
+    "part_id": 9,
+    "removed": [
+     0,
+     5
+    ],
+    "p": 0.9565461874008179,
+    "c": 1.7860077619552612,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.460489988327026,
+    "n_parts": 10,
+    "source": "fresh-allowance",
+    "allowance": {
+     "4-7": 0.012988586
+    }
+   },
+   {
+    "assembly_id": "06785",
+    "state_key": "2-3-4-6-7-8-9",
+    "part_id": 9,
+    "removed": [
+     0,
+     5,
+     1
+    ],
+    "p": 0.9650325179100037,
+    "c": 1.4370484352111816,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.511072158813477,
+    "n_parts": 10,
+    "source": "fresh-allowance",
+    "allowance": {
+     "4-7": 0.012988586
+    }
+   },
+   {
+    "assembly_id": "06815",
+    "state_key": "0-1-2-3-4",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.9301260709762573,
+    "c": 2.651744842529297,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.049883365631104,
+    "n_parts": 5,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06959",
+    "state_key": "0-1",
+    "part_id": 0,
+    "removed": [
+     2
+    ],
+    "p": 0.988768994808197,
+    "c": 0.473491907119751,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.013221263885498,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06959",
+    "state_key": "0-1-2",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.969538688659668,
+    "c": 1.1280083656311035,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.119060277938843,
+    "n_parts": 3,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "06967",
+    "state_key": "0-1-2-3-4-5-6-7-8-9",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.9521799087524414,
+    "c": 2.2423224449157715,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 33.05812096595764,
+    "n_parts": 10,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07474",
+    "state_key": "0-1-4-5",
+    "part_id": 0,
+    "removed": [
+     3,
+     2
+    ],
+    "p": 0.9881654977798462,
+    "c": 0.5204266309738159,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.266132593154907,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07474",
+    "state_key": "0-1-5",
+    "part_id": 0,
+    "removed": [
+     3,
+     2,
+     4
+    ],
+    "p": 0.9957270622253418,
+    "c": 0.2275853455066681,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.039998769760132,
+    "n_parts": 6,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 3,
+    "removed": [
+     7,
+     10,
+     6,
+     8,
+     9,
+     11
+    ],
+    "p": 0.9773072004318237,
+    "c": 0.9534794092178345,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.152896642684937,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5",
+    "part_id": 4,
+    "removed": [
+     7,
+     10,
+     6,
+     8,
+     9,
+     11
+    ],
+    "p": 0.9726551175117493,
+    "c": 1.0861573219299316,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.039549350738525,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-11",
+    "part_id": 3,
+    "removed": [
+     7,
+     10,
+     6,
+     8,
+     9
+    ],
+    "p": 0.9914476871490479,
+    "c": 0.3751866817474365,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.182173013687134,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-11",
+    "part_id": 4,
+    "removed": [
+     7,
+     10,
+     6,
+     8,
+     9
+    ],
+    "p": 0.9861234426498413,
+    "c": 0.5543936491012573,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.234283924102783,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10-11",
+    "part_id": 3,
+    "removed": [],
+    "p": 0.9982086420059204,
+    "c": 0.12016817182302475,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.244740962982178,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10-11",
+    "part_id": 4,
+    "removed": [],
+    "p": 0.9982584118843079,
+    "c": 0.11694036424160004,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.022177934646606,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-6-8-9-10-11",
+    "part_id": 3,
+    "removed": [
+     7
+    ],
+    "p": 0.9988406896591187,
+    "c": 0.09641270339488983,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.293208599090576,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-6-8-9-10-11",
+    "part_id": 4,
+    "removed": [
+     7
+    ],
+    "p": 0.9988217949867249,
+    "c": 0.09608933329582214,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.34371328353882,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-6-8-9-11",
+    "part_id": 3,
+    "removed": [
+     7,
+     10
+    ],
+    "p": 0.9972636699676514,
+    "c": 0.1567021757364273,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.016661167144775,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-6-8-9-11",
+    "part_id": 4,
+    "removed": [
+     7,
+     10
+    ],
+    "p": 0.9966458082199097,
+    "c": 0.1748937964439392,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.019466400146484,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-8-9-11",
+    "part_id": 3,
+    "removed": [
+     7,
+     10,
+     6
+    ],
+    "p": 0.9980342984199524,
+    "c": 0.127346009016037,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.06439471244812,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-8-9-11",
+    "part_id": 4,
+    "removed": [
+     7,
+     10,
+     6
+    ],
+    "p": 0.9975083470344543,
+    "c": 0.14360344409942627,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.035436630249023,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-9-11",
+    "part_id": 3,
+    "removed": [
+     7,
+     10,
+     6,
+     8
+    ],
+    "p": 0.996799886226654,
+    "c": 0.1721412092447281,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.093501091003418,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07493",
+    "state_key": "0-1-2-3-4-5-9-11",
+    "part_id": 4,
+    "removed": [
+     7,
+     10,
+     6,
+     8
+    ],
+    "p": 0.9960207939147949,
+    "c": 0.19724495708942413,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.299707174301147,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07554",
+    "state_key": "0-4-6",
+    "part_id": 4,
+    "removed": [
+     3,
+     5,
+     7,
+     11,
+     8,
+     10,
+     2,
+     9,
+     1
+    ],
+    "p": 0.9246864914894104,
+    "c": 3.0516371726989746,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.24799871444702,
+    "n_parts": 12,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-4-5-6-7-8",
+    "part_id": 8,
+    "removed": [
+     10,
+     9
+    ],
+    "p": 0.9052979946136475,
+    "c": 3.7042789459228516,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 40.69067692756653,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-4-5-6-7-8-9",
+    "part_id": 2,
+    "removed": [
+     10
+    ],
+    "p": 0.9142504930496216,
+    "c": 3.2232320308685303,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 35.52934432029724,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-4-5-6-7-8-9",
+    "part_id": 3,
+    "removed": [
+     10
+    ],
+    "p": 0.9010661244392395,
+    "c": 3.2123217582702637,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.17768621444702,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-4-5-6-7-8-9",
+    "part_id": 8,
+    "removed": [
+     10
+    ],
+    "p": 0.9134215116500854,
+    "c": 3.444218158721924,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 31.18131923675537,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.9065694212913513,
+    "c": 3.4699554443359375,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 35.13240385055542,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-4-5-6-7-8-9-10",
+    "part_id": 8,
+    "removed": [],
+    "p": 0.9222999215126038,
+    "c": 3.187051773071289,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 36.52780628204346,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-4-5-7-8",
+    "part_id": 2,
+    "removed": [
+     10,
+     9,
+     6
+    ],
+    "p": 0.9022541642189026,
+    "c": 3.641045093536377,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.133247137069702,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-4-5-7-8",
+    "part_id": 7,
+    "removed": [
+     10,
+     9,
+     6
+    ],
+    "p": 0.9088192582130432,
+    "c": 3.5525074005126953,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 35.719890832901,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07677",
+    "state_key": "0-1-2-3-4-5-7-8",
+    "part_id": 8,
+    "removed": [
+     10,
+     9,
+     6
+    ],
+    "p": 0.9164261221885681,
+    "c": 3.329270362854004,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.88182258605957,
+    "n_parts": 11,
+    "source": "fresh-9to12",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07860",
+    "state_key": "0-1-2-3-4-5-6-7",
+    "part_id": 0,
+    "removed": [],
+    "p": 0.9316762685775757,
+    "c": 2.6945793628692627,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.343443870544434,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07860",
+    "state_key": "0-1-2-3-4-5-6-7",
+    "part_id": 2,
+    "removed": [],
+    "p": 0.9128341674804688,
+    "c": 3.212470769882202,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 30.066819429397583,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   },
+   {
+    "assembly_id": "07860",
+    "state_key": "0-1-2-4-5-6-7",
+    "part_id": 2,
+    "removed": [
+     3
+    ],
+    "p": 0.9152742624282837,
+    "c": 3.1214230060577393,
+    "logged_cmgrrt": "unsolved",
+    "logged_cmgrrt_time_s": 32.67199182510376,
+    "n_parts": 8,
+    "source": "v1",
+    "allowance": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "hi_p_unsolved": {
+  "n_queries": 375,
+  "rerun_success_rate": 0.056,
+  "ci95": [
+   0.03911111111111111,
+   0.07466666666666666
+  ],
+  "frac_queries_any_success": 0.112,
+  "frac_queries_all_success": 0.013333333333333334,
+  "median_success_time_s": 12.75752305984497,
+  "errors": 0,
+  "still_confounded": 0,
+  "available": 375
+ },
+ "lo_p_unsolved": {
+  "n_queries": 120,
+  "rerun_success_rate": 0.008333333333333333,
+  "ci95": [
+   0.0,
+   0.02222222222222222
+  ],
+  "frac_queries_any_success": 0.016666666666666666,
+  "frac_queries_all_success": 0.0,
+  "median_success_time_s": 20.07005739212036,
+  "errors": 0,
+  "still_confounded": 0,
+  "available": 1179
+ },
+ "solved": {
+  "n_queries": 120,
+  "rerun_success_rate": 0.761111111111111,
+  "ci95": [
+   0.7,
+   0.8166666666666667
+  ],
+  "frac_queries_any_success": 0.9,
+  "frac_queries_all_success": 0.5666666666666667,
+  "median_success_time_s": 7.811178922653198,
+  "errors": 0,
+  "still_confounded": 0,
+  "available": 286
+ }
+}

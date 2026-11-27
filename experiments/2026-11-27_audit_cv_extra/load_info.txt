@@ -1,0 +1,20 @@
+=== start ===
+time: 2026-11-27T04:30:00-08:00
+uptime: 04:30:00 up  6:32,  1 user,  load average: 1.03, 4.16, 6.46
+nvidia_smi: utilization.gpu [%], memory.used [MiB]
+0 %, 1512 MiB
+power_profile: performance
+git_hash: 1e56ec548f7558922a6697c0d89d62fa32366603
+git_dirty: True
+cmd: scripts/audit_cv_extra.py --outdir experiments/2026-11-27_audit_cv_extra --parts gbdt,leak,cm --seeds 100,101,102
+pid: 95436
+=== end ===
+time: 2026-11-27T04:40:46-08:00
+uptime: 04:40:46 up  6:43,  1 user,  load average: 2.02, 3.01, 4.74
+nvidia_smi: utilization.gpu [%], memory.used [MiB]
+20 %, 1826 MiB
+power_profile: performance
+git_hash: 1e56ec548f7558922a6697c0d89d62fa32366603
+git_dirty: True
+cmd: scripts/audit_cv_extra.py --outdir experiments/2026-11-27_audit_cv_extra --parts gbdt,leak,cm --seeds 100,101,102
+pid: 95436

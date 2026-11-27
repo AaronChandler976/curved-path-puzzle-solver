@@ -1,0 +1,20 @@
+=== start ===
+time: 2026-11-27T03:56:29-08:00
+uptime: 03:56:29 up  5:59,  1 user,  load average: 3.80, 6.83, 7.00
+nvidia_smi: utilization.gpu [%], memory.used [MiB]
+0 %, 1514 MiB
+power_profile: performance
+git_hash: 1e56ec548f7558922a6697c0d89d62fa32366603
+git_dirty: True
+cmd: scripts/live_abd.py --assemblies experiments/2026-11-27_audit_battery_ids.json --raw-dir data/raw/battery_modules --outdir experiments/2026-11-27_audit_battery_live --methods 'random,outside_in,fewest_contacts,fewest_contacts@pf,gnn_survival#s100,gnn_survival#s101,gnn_survival#s102,gnn_survival#s103,gnn_survival#s104,gnn_survival#s101@pf' --model-spec experiments/2026-11-24_final_eval_live/model_spec.json --oracle v2 --seed-prefix audit-battery --workers 10 --T 30 --idle-wait 300 --max-reruns 2 --save-paths
+pid: 89308
+=== end ===
+time: 2026-11-27T04:29:59-08:00
+uptime: 04:29:59 up  6:32,  1 user,  load average: 1.03, 4.16, 6.46
+nvidia_smi: utilization.gpu [%], memory.used [MiB]
+0 %, 1512 MiB
+power_profile: performance
+git_hash: 1e56ec548f7558922a6697c0d89d62fa32366603
+git_dirty: True
+cmd: scripts/live_abd.py --assemblies experiments/2026-11-27_audit_battery_ids.json --raw-dir data/raw/battery_modules --outdir experiments/2026-11-27_audit_battery_live --methods 'random,outside_in,fewest_contacts,fewest_contacts@pf,gnn_survival#s100,gnn_survival#s101,gnn_survival#s102,gnn_survival#s103,gnn_survival#s104,gnn_survival#s101@pf' --model-spec experiments/2026-11-24_final_eval_live/model_spec.json --oracle v2 --seed-prefix audit-battery --workers 10 --T 30 --idle-wait 300 --max-reruns 2 --save-paths
+pid: 89308
