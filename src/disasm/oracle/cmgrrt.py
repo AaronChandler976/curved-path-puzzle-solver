@@ -350,7 +350,7 @@ def query(assembly: Assembly, removed: set, part: int, timeout_s: float, seed: i
           sdf_device: str = "cuda", save_path: bool = True, detector: str = "learned",
           eps: float | None = None, seeded_samples: bool = True, precheck: bool = False,
           cmgrrt_if_free: bool = True, fix: tuple = (), allowance: dict | None = None,
-          margin: float = 0.0, grad_dx: float | None = None) -> dict:
+          margin: float = 0.0, grad_dx: float | None = None, precheck_only: bool = False) -> dict:
     """Can ``part`` leave the sub-assembly (all parts minus ``removed``)? One CMG-RRT query.
 
     Run 04 options (exact detector only; default = the v1 adapter, unchanged):
@@ -467,7 +467,8 @@ def query(assembly: Assembly, removed: set, part: int, timeout_s: float, seed: i
                 pf = os.path.join(workdir, f"path_{asm.id}_{obstacle_key(obst)}__{part}_s{seed}_pre.json")
                 json.dump({"scale": asm.scale, "path": [SE3().to_numpy().tolist(), g], "stage": "precheck"}, open(pf, "w"))
                 out["path_file_precheck"] = pf
-            if first is not None and not cmgrrt_if_free:
+            if (first is not None and not cmgrrt_if_free) or precheck_only:
+                # precheck_only (final audit, live "pull-first" dispatch): stop after the straight-pull test
                 out["cmgrrt_ran"] = False
                 out["start_min_sdf"] = float(check_union.eval_np(S).min())
                 out["start_valid"] = bool(out["start_min_sdf"] >= params.threshold)

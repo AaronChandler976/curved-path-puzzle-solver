@@ -57,9 +57,11 @@ def combine(r: dict, always_cmgrrt: bool) -> dict:
 
 
 def query_v2(asm, removed, part, T, seed, workdir, eps=0.005, always_cmgrrt=True, save_path=True,
-             max_iterations=None, fix=FIX_V2, allowance=None, margin=MARGIN_V2, grad_dx=GRAD_DX_V2) -> dict:
+             max_iterations=None, fix=FIX_V2, allowance=None, margin=MARGIN_V2, grad_dx=GRAD_DX_V2,
+             precheck_only=False) -> dict:
     from disasm.oracle.cmgrrt import query
     r = query(asm, set(removed), part, T, seed, workdir, device="cpu", detector="exact", eps=eps,
               precheck=True, cmgrrt_if_free=always_cmgrrt, fix=tuple(fix), save_path=save_path,
-              max_iterations=max_iterations, allowance=allowance, margin=margin, grad_dx=grad_dx)
+              max_iterations=max_iterations, allowance=allowance, margin=margin, grad_dx=grad_dx,
+              precheck_only=precheck_only)
     return combine(r, always_cmgrrt)

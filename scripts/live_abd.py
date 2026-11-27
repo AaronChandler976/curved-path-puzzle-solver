@@ -180,13 +180,14 @@ def order_parts(method, asm, present, aid, skey, cache):
     raise ValueError(method)
 
 
-def _query(job, asm, removed, p, seed, T=None):
+def _query(job, asm, removed, p, seed, T=None, precheck_only=False):
     from disasm.oracle.cmgrrt import query
     T = job["T"] if T is None else T
     if job.get("oracle", "v1") == "v2":
         from disasm.oracle.oracle_v2 import query_v2
         return query_v2(asm, set(removed), p, T, seed, job["workdir"], eps=job["eps"], always_cmgrrt=False,
-                        save_path=job.get("save_paths", False), allowance=job.get("allowance"))
+                        save_path=job.get("save_paths", False), allowance=job.get("allowance"),
+                        precheck_only=precheck_only)
     return query(asm, set(removed), p, T, seed, job["workdir"], device="cpu",
                  detector="exact", eps=job["eps"], save_path=job.get("save_paths", False),
                  allowance=job.get("allowance"))
@@ -202,13 +203,20 @@ def run_abd(job):
     # pre-check always runs first), then, if no part succeeded, pass 2 over the same order at the full budget T
     # (same seeds: the planner restarts)
     budgets = [None]
+    # final audit (2026-11-27), exploratory: "<method>@pf" = pull-first dispatch. Pass A runs only the straight-pull
+    # pre-check on every part in the method's order and stops at the first free pull; if none is free, pass B runs
+    # CMG-RRT in the same order. Pass B's query repeats the (deterministic, same-seed) pre-check internally, so only its
+    # CMG-RRT time is charged; the pre-check time is charged once, in pass A.
+    pull_first = method.endswith("@pf")
+    if pull_first:
+        method = method[:-3]
     if "@b" in method:
         method, tp = method.split("@b")
         budgets = [float(tp), None]
     t_wall0 = time.time()
     out = {"assembly_id": aid, "method": job["method"], "states": [], "error": None}
     try:
-        asm = load_assembly(os.path.join(RAW, aid))
+        asm = load_assembly(os.path.join(job.get("raw_dir") or RAW, aid))
         cache, removed = {}, []
         planner_s = prep_s = order_s = busy_wait_s = 0.0
         calls = 0
@@ -224,15 +232,21 @@ def run_abd(job):
             order_s += o_s
             st = {"state_key": skey, "order": order, "order_s": o_s, "queries": [], **info}
             chosen = None
-            for p, Tq, pas in [(p, Tq, k) for k, Tq in enumerate(budgets) for p in order]:
+            plan = ([(p, None, "A") for p in order] + [(p, None, "B") for p in order]) if pull_first else \
+                [(p, Tq, k) for k, Tq in enumerate(budgets) for p in order]
+            for p, Tq, pas in plan:
                 if chosen is not None:
                     break
                 w = client.wait_not_busy() if client else 0.0
                 busy_wait_s += w
                 tq0 = time.time()
-                r = _query(job, asm, removed, p, qseed(aid, skey, p, job.get("seed_prefix", "run03-live")), Tq)
+                r = _query(job, asm, removed, p, qseed(aid, skey, p, job.get("seed_prefix", "run03-live")), Tq,
+                           precheck_only=(pas == "A"))
                 tq1 = time.time()
                 calls += 1
+                if pas == "B":       # pull-first pass B: the pre-check was already paid for in pass A
+                    r = dict(r, time_s=r.get("cmgrrt_time_s") or 0.0,
+                             outcome="success" if r.get("cmgrrt_outcome") == "success" else "unsolved")
                 planner_s += r["time_s"] or 0.0
                 prep_s += r.get("prep_s") or 0.0
                 st["queries"].append({"part": p, "outcome": r["outcome"], "time_s": r["time_s"], "iterations": r["iterations"],
@@ -290,6 +304,7 @@ def main():
     ap.add_argument("--idle-wait", type=float, default=300.0, help="s of non-busy before the first query (0 = none)")
     ap.add_argument("--max-reruns", type=int, default=2)
     ap.add_argument("--no-guard", action="store_true", help="DEV ONLY: no idle guard")
+    ap.add_argument("--raw-dir", default="", help="assembly folder root (default: the ATA multi_assembly data)")
     ap.add_argument("--allowance-file", default="", help="json {assembly_id: {pair: allowance}} (run 04 T6)")
     args = ap.parse_args()
     from disasm.oracle import pool as P
@@ -317,7 +332,7 @@ def main():
     aids = json.load(open(args.assemblies))
     methods = args.methods.split(",")
     base = {"T": args.T, "eps": args.eps, "workdir": os.path.join(args.outdir, "work"), "save_paths": args.save_paths,
-            "oracle": args.oracle, "seed_prefix": args.seed_prefix,
+            "oracle": args.oracle, "seed_prefix": args.seed_prefix, "raw_dir": args.raw_dir or None,
             "guard_dir": None if args.no_guard else os.path.abspath(args.outdir)}
     allow = json.load(open(args.allowance_file)) if args.allowance_file else {}
     # per-method work dirs: the same query (same seed) under two methods must not overwrite each other's path file
