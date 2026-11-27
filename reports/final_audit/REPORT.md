@@ -281,5 +281,19 @@ rendered demo strip). New figures: `scripts/talk_figures.py` (from saved outputs
 (renders from the logged CMG-RRT path). Exploratory results carry an orange "EXPLORATORY, post-hoc" tag.
 `talk/speaker_notes.md` is rewritten slide by slide with target times and likely questions.
 
-## 8. Final check
-See the bottom of this file once complete.
+## 8. Final check (2026-11-27, 05:00 PT)
+- **Registered result unchanged.** `reports/final_eval/` and the test marker were not touched; every new test number
+  is tagged exploratory in the report, paper (§IV "Post-hoc audit") and slides.
+- **Every new number traces to a run folder** listed above; the slides' footers and the paper cite them.
+- **Builds.** `talk/main.pdf` (22 slides) and `paper/main.pdf` (7 pages) compile with tectonic without errors; the
+  remaining warnings are under/overfull boxes of a few points.
+- **Tests.** 39 passed.
+- **Provenance note.** The audit runs record `git_hash.txt` = 1e56ec5 with a dirty tree (`load_info.txt` has
+  `git_dirty`); the code they ran is exactly what commits 52e14b2 and 9f928b1 added (no later code change).
+- **Branch.** All work is on the local branch `audit/final-review` (6 commits on top of `main`); nothing is pushed.
+
+### Still open (Aaron)
+1. Approve pushing `audit/final-review` and merging it into `main` (normal merge, as in the campaign).
+2. Video: rework, upload, and put the link in `paper/main.tex` (`\videourl`) and `README.md` (out of scope here).
+3. Rehearse with `talk/speaker_notes.md` (≈ 9 min with the video) and upload `talk/main.pdf` to Canvas after the talk.
+4. Optional: add a one-line GitHub repository description.
