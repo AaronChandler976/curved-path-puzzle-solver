@@ -1,0 +1,101 @@
+waiting for 300 s non-busy ...
+[idle_guard] waiting; idle streak 0/300 s; last={"outside_cores_30s": null, "load1": null, "our_load": null, "busy": null}
+[idle_guard] waiting; idle streak 0/300 s; last={"outside_cores_30s": 0.056, "load1": 1.52, "our_load": 0.001, "busy": true}
+[idle_guard] waiting; idle streak 60/300 s; last={"outside_cores_30s": 0.0707, "load1": 0.68, "our_load": 0.001, "busy": false}
+[idle_guard] waiting; idle streak 120/300 s; last={"outside_cores_30s": 0.0592, "load1": 0.33, "our_load": 0.001, "busy": false}
+[idle_guard] waiting; idle streak 180/300 s; last={"outside_cores_30s": 0.0508, "load1": 0.32, "our_load": 0.001, "busy": false}
+[idle_guard] waiting; idle streak 240/300 s; last={"outside_cores_30s": 0.0488, "load1": 0.15, "our_load": 0.001, "busy": false}
+[idle_guard] non-busy for 300 s -> go
+80 (assembly, method) runs to do, 0 done; workers 10
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+[   0.1 min] main 1 bm00 fewest_contacts@pf complete planner=0.8s calls=7 wall=7.9s conf=False busy_frac=0.0 err=None
+[   0.1 min] main 2 bm00 fewest_contacts  complete planner=0.8s calls=7 wall=7.9s conf=False busy_frac=0.0 err=None
+[   0.2 min] main 3 bm00 gnn_survival#s100 complete planner=1.4s calls=7 wall=9.1s conf=False busy_frac=0.0 err=None
+[   0.2 min] main 4 bm00 gnn_survival#s104 complete planner=1.4s calls=7 wall=9.1s conf=False busy_frac=0.0 err=None
+[   0.2 min] main 5 bm00 gnn_survival#s103 complete planner=1.5s calls=7 wall=9.2s conf=False busy_frac=0.0 err=None
+[   0.2 min] main 6 bm00 gnn_survival#s102 complete planner=1.6s calls=7 wall=9.3s conf=False busy_frac=0.0 err=None
+[   0.2 min] main 7 bm00 gnn_survival#s101@pf complete planner=3.7s calls=8 wall=11.4s conf=False busy_frac=0.0 err=None
+[   0.3 min] main 8 bm01 fewest_contacts@pf complete planner=3.4s calls=14 wall=9.8s conf=False busy_frac=0.0 err=None
+[   0.4 min] main 9 bm01 gnn_survival#s102 complete planner=7.3s calls=8 wall=13.5s conf=False busy_frac=0.0 err=None
+[   0.8 min] main 10 bm00 gnn_survival#s101 complete planner=37.5s calls=8 wall=45.3s conf=False busy_frac=0.0 err=None
+[   0.9 min] main 11 bm01 gnn_survival#s103 complete planner=27.3s calls=8 wall=33.6s conf=False busy_frac=0.0 err=None
+[   0.9 min] main 12 bm01 gnn_survival#s100 complete planner=38.6s calls=9 wall=44.9s conf=False busy_frac=0.0 err=None
+[   1.0 min] main 13 bm01 gnn_survival#s104 complete planner=26.7s calls=8 wall=32.9s conf=False busy_frac=0.0 err=None
+[   1.0 min] main 14 bm01 gnn_survival#s101@pf complete planner=6.7s calls=13 wall=13.1s conf=False busy_frac=0.0 err=None
+[   1.2 min] main 15 bm02 fewest_contacts@pf complete planner=9.2s calls=19 wall=15.8s conf=False busy_frac=0.0 err=None
+[   1.3 min] main 16 bm00 random           complete planner=70.2s calls=9 wall=77.4s conf=False busy_frac=0.0 err=None
+[   1.8 min] main 17 bm01 gnn_survival#s101 complete planner=93.9s calls=10 wall=100.2s conf=False busy_frac=0.0 err=None
+[   3.0 min] main 18 bm02 gnn_survival#s100 complete planner=97.4s calls=12 wall=103.8s conf=False busy_frac=0.0 err=None
+[   3.1 min] main 19 bm02 gnn_survival#s102 complete planner=67.8s calls=11 wall=74.2s conf=False busy_frac=0.0 err=None
+[   3.5 min] main 20 bm01 fewest_contacts  complete planner=195.1s calls=14 wall=201.6s conf=False busy_frac=0.0 err=None
+[   3.8 min] main 21 bm02 gnn_survival#s101@pf complete planner=11.9s calls=20 wall=18.6s conf=False busy_frac=0.0 err=None
+[   5.3 min] main 22 bm00 outside_in       complete planner=310.0s calls=15 wall=317.4s conf=False busy_frac=0.0 err=None
+[   6.1 min] main 23 bm02 gnn_survival#s103 complete planner=183.3s calls=14 wall=189.8s conf=False busy_frac=0.0 err=None
+[   6.6 min] main 24 bm01 outside_in       complete planner=381.8s calls=18 wall=388.8s conf=False busy_frac=0.0 err=None
+[   6.7 min] main 25 bm02 fewest_contacts  complete planner=334.7s calls=19 wall=341.4s conf=False busy_frac=0.0 err=None
+[   6.7 min] main 26 bm02 outside_in       complete planner=341.4s calls=18 wall=348.1s conf=False busy_frac=0.0 err=None
+[   6.8 min] main 27 bm03 fewest_contacts@pf complete planner=4.6s calls=16 wall=11.1s conf=False busy_frac=0.0 err=None
+[   7.2 min] main 28 bm01 random           complete planner=416.3s calls=21 wall=423.5s conf=False busy_frac=0.0 err=None
+[   7.7 min] main 29 bm02 gnn_survival#s101 complete planner=374.5s calls=20 wall=381.8s conf=False busy_frac=0.0 err=None
+[   7.8 min] main 30 bm02 gnn_survival#s104 complete planner=277.9s calls=16 wall=284.4s conf=False busy_frac=0.0 err=None
+[   8.2 min] main 31 bm03 gnn_survival#s101@pf complete planner=16.8s calls=25 wall=23.6s conf=False busy_frac=0.0 err=None
+[   8.4 min] main 32 bm03 gnn_survival#s103 complete planner=67.5s calls=11 wall=74.5s conf=False busy_frac=0.0 err=None
+[   9.3 min] main 33 bm03 gnn_survival#s100 complete planner=149.2s calls=14 wall=155.7s conf=False busy_frac=0.0 err=None
+[   9.4 min] main 34 bm03 random           complete planner=325.6s calls=19 wall=333.2s conf=False busy_frac=0.0 err=None
+[   9.5 min] main 35 bm03 fewest_contacts  complete planner=195.3s calls=16 wall=201.8s conf=False busy_frac=0.0 err=None
+[   9.5 min] main 36 bm04 fewest_contacts@pf complete planner=1.6s calls=10 wall=7.9s conf=False busy_frac=0.0 err=None
+[   9.6 min] main 37 bm04 gnn_survival#s100 complete planner=1.5s calls=9 wall=7.8s conf=False busy_frac=0.0 err=None
+[   9.8 min] main 38 bm04 gnn_survival#s102 complete planner=1.5s calls=9 wall=7.8s conf=False busy_frac=0.0 err=None
+[   9.9 min] main 39 bm04 fewest_contacts  complete planner=32.5s calls=10 wall=38.8s conf=False busy_frac=0.0 err=None
+[  10.0 min] main 40 bm02 random           complete planner=539.5s calls=25 wall=547.1s conf=False busy_frac=0.0 err=None
+[  10.0 min] main 41 bm04 gnn_survival#s104 complete planner=1.5s calls=9 wall=7.8s conf=False busy_frac=0.0 err=None
+[  10.2 min] main 42 bm04 gnn_survival#s101@pf complete planner=3.7s calls=13 wall=10.1s conf=False busy_frac=0.0 err=None
+[  10.9 min] main 43 bm04 random           complete planner=152.8s calls=13 wall=159.7s conf=False busy_frac=0.0 err=None
+[  10.9 min] main 44 bm03 gnn_survival#s102 complete planner=238.8s calls=16 wall=245.9s conf=False busy_frac=0.0 err=None
+[  11.1 min] main 45 bm03 outside_in       complete planner=340.1s calls=19 wall=346.8s conf=False busy_frac=0.0 err=None
+[  11.2 min] main 46 bm04 gnn_survival#s103 complete planner=81.7s calls=11 wall=88.0s conf=False busy_frac=0.0 err=None
+[  11.3 min] main 47 bm05 fewest_contacts@pf complete planner=14.2s calls=16 wall=20.8s conf=False busy_frac=0.0 err=None
+[  11.7 min] main 48 bm03 gnn_survival#s104 complete planner=234.7s calls=16 wall=241.3s conf=False busy_frac=0.0 err=None
+[  11.8 min] main 49 bm04 gnn_survival#s101 complete planner=131.1s calls=13 wall=137.5s conf=False busy_frac=0.0 err=None
+[  13.6 min] main 50 bm03 gnn_survival#s101 complete planner=403.6s calls=21 wall=410.4s conf=False busy_frac=0.0 err=None
+[  14.0 min] main 51 bm05 gnn_survival#s101@pf complete planner=18.2s calls=24 wall=25.0s conf=False busy_frac=0.0 err=None
+[  14.7 min] main 52 bm05 fewest_contacts  complete planner=224.5s calls=16 wall=231.0s conf=False busy_frac=0.0 err=None
+[  15.9 min] main 53 bm05 gnn_survival#s100 complete planner=283.5s calls=18 wall=290.9s conf=False busy_frac=0.0 err=None
+[  17.1 min] main 54 bm06 fewest_contacts  complete planner=64.4s calls=13 wall=70.8s conf=False busy_frac=0.0 err=None
+[  17.3 min] main 55 bm06 fewest_contacts@pf complete planner=3.8s calls=13 wall=10.2s conf=False busy_frac=0.0 err=None
+[  17.4 min] main 56 bm05 gnn_survival#s103 complete planner=334.0s calls=18 wall=340.6s conf=False busy_frac=0.0 err=None
+[  17.4 min] main 57 bm06 gnn_survival#s100 complete planner=2.9s calls=11 wall=9.2s conf=False busy_frac=0.0 err=None
+[  17.6 min] main 58 bm06 gnn_survival#s102 complete planner=3.2s calls=11 wall=9.6s conf=False busy_frac=0.0 err=None
+[  17.6 min] main 59 bm04 outside_in       complete planner=543.7s calls=24 wall=550.6s conf=False busy_frac=0.0 err=None
+[  17.8 min] main 60 bm06 gnn_survival#s103 complete planner=3.2s calls=11 wall=9.6s conf=False busy_frac=0.0 err=None
+[  18.0 min] main 61 bm06 gnn_survival#s101@pf complete planner=7.2s calls=16 wall=13.7s conf=False busy_frac=0.0 err=None
+[  18.0 min] main 62 bm06 random           complete planner=235.8s calls=18 wall=243.2s conf=False busy_frac=0.0 err=None
+[  18.1 min] main 63 bm06 gnn_survival#s104 complete planner=23.2s calls=11 wall=29.7s conf=False busy_frac=0.0 err=None
+[  18.3 min] main 64 bm05 random           complete planner=490.0s calls=24 wall=497.9s conf=False busy_frac=0.0 err=None
+[  18.5 min] main 65 bm07 fewest_contacts@pf complete planner=3.7s calls=14 wall=10.2s conf=False busy_frac=0.0 err=None
+[  18.8 min] main 66 bm05 gnn_survival#s102 complete planner=448.6s calls=21 wall=455.4s conf=False busy_frac=0.0 err=None
+[  19.4 min] main 67 bm05 gnn_survival#s101 complete planner=485.4s calls=24 wall=492.3s conf=False busy_frac=0.0 err=None
+[  19.7 min] main 68 bm05 gnn_survival#s104 complete planner=464.3s calls=23 wall=471.2s conf=False busy_frac=0.0 err=None
+[  20.3 min] main 69 bm06 gnn_survival#s101 complete planner=167.7s calls=16 wall=174.3s conf=False busy_frac=0.0 err=None
+[  20.6 min] main 70 bm07 gnn_survival#s101 complete planner=99.8s calls=11 wall=106.2s conf=False busy_frac=0.0 err=None
+[  20.8 min] main 71 bm07 gnn_survival#s101@pf complete planner=7.5s calls=14 wall=13.9s conf=False busy_frac=0.0 err=None
+[  20.9 min] main 72 bm07 fewest_contacts  complete planner=162.0s calls=14 wall=168.4s conf=False busy_frac=0.0 err=None
+[  21.7 min] main 73 bm05 outside_in       complete planner=685.9s calls=27 wall=692.9s conf=False busy_frac=0.0 err=None
+[  22.1 min] main 74 bm07 gnn_survival#s104 complete planner=102.1s calls=11 wall=108.4s conf=False busy_frac=0.0 err=None
+[  22.7 min] main 75 bm07 gnn_survival#s100 complete planner=243.1s calls=16 wall=249.7s conf=False busy_frac=0.0 err=None
+[  22.7 min] main 76 bm07 gnn_survival#s102 complete planner=190.8s calls=15 wall=197.3s conf=False busy_frac=0.0 err=None
+[  23.0 min] main 77 bm07 random           complete planner=291.9s calls=17 wall=299.0s conf=False busy_frac=0.0 err=None
+[  23.5 min] main 78 bm07 gnn_survival#s103 complete planner=222.4s calls=14 wall=228.9s conf=False busy_frac=0.0 err=None
+[  24.7 min] main 79 bm07 outside_in       complete planner=396.0s calls=20 wall=402.7s conf=False busy_frac=0.0 err=None
+[  27.5 min] main 80 bm06 outside_in       complete planner=758.9s calls=30 wall=766.0s conf=False busy_frac=0.0 err=None
+RERUN round 1: 0 confounded runs
+LIVE EXIT runs=80 wall=1650s

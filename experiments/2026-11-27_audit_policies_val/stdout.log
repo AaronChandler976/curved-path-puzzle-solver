@@ -1,0 +1,17 @@
+{"split": "val", "n_scored_states": 1010, "n_hard_states": 11, "label_mismatch_states": 0}
+random perquery=6059 perquery_b3=1146 pullfirst=595 pullfirst_b3=622 | hard: perquery=307 perquery_b3=333 pullfirst=313 pullfirst_b3=341
+outside_in perquery=2800 perquery_b3=782 pullfirst=615 pullfirst_b3=579 | hard: perquery=404 perquery_b3=365 pullfirst=408 pullfirst_b3=372
+fewest_contacts perquery=2275 perquery_b3=757 pullfirst=594 pullfirst_b3=587 | hard: perquery=372 perquery_b3=362 pullfirst=377 pullfirst_b3=369
+asap_zs perquery=3549 perquery_b3=891 pullfirst=603 pullfirst_b3=604 | hard: perquery=358 perquery_b3=357 pullfirst=363 pullfirst_b3=364
+mlp_bce perquery=2205 perquery_b3=646 pullfirst=404 pullfirst_b3=450 | hard: perquery=214 perquery_b3=258 pullfirst=221 pullfirst_b3=267
+mlp_survival perquery=2026 perquery_b3=609 pullfirst=392 pullfirst_b3=439 | hard: perquery=204 perquery_b3=248 pullfirst=210 pullfirst_b3=256
+gnn_bce perquery=1903 perquery_b3=668 pullfirst=451 pullfirst_b3=488 | hard: perquery=257 perquery_b3=292 pullfirst=263 pullfirst_b3=300
+gnn_survival perquery=1835 perquery_b3=638 pullfirst=452 pullfirst_b3=490 | hard: perquery=273 perquery_b3=308 pullfirst=278 pullfirst_b3=316
+gnn_survival_tail perquery=1637 perquery_b3=576 pullfirst=389 pullfirst_b3=444 | hard: perquery=216 perquery_b3=269 pullfirst=223 pullfirst_b3=278
+pn_gnn_survival perquery=1684 perquery_b3=602 pullfirst=429 pullfirst_b3=473 | hard: perquery=234 perquery_b3=277 pullfirst=240 pullfirst_b3=285
+asap_retrained perquery=3145 perquery_b3=788 pullfirst=469 pullfirst_b3=519 | hard: perquery=253 perquery_b3=303 pullfirst=261 pullfirst_b3=311
+gatv2_survival perquery=2070 perquery_b3=611 pullfirst=417 pullfirst_b3=441 | hard: perquery=224 perquery_b3=246 pullfirst=230 pullfirst_b3=255
+gt_survival perquery=1633 perquery_b3=537 pullfirst=377 pullfirst_b3=409 | hard: perquery=204 perquery_b3=234 pullfirst=210 pullfirst_b3=242
+gnn_survival_listnet perquery=1581 perquery_b3=514 pullfirst=310 pullfirst_b3=370 | hard: perquery=157 perquery_b3=216 pullfirst=164 pullfirst_b3=225
+optimal perquery=115 perquery_b3=115 pullfirst=125 pullfirst_b3=125 | hard: perquery=65 perquery_b3=65 pullfirst=75 pullfirst_b3=75
+reproduce: {'random': [6059.110555813984, 6059.110555813984], 'outside_in': [2799.5347514152527, 2799.5347514152527], 'fewest_contacts': [2275.2250299453735, 2275.2250299453735], 'asap_zs': [3549.0813372135162, 3549.0547728538513], 'mlp_bce': [2204.5530511856077, 2204.5530511856077], 'mlp_survival': [2026.1662971019746, 2026.1662971019746], 'gnn_bce': [1903.1902938365938, 1903.1902938365938], 'gnn_survival': [1835.2928227901461, 1835.2928227901461], 'gnn_survival_tail': [1637.0645696163176, 1637.0645696163176], 'pn_gnn_survival': [1683.9391323089599, 1683.9391323089599], 'asap_retrained': [3145.41595082283, 3180.451126813888], 'optimal': [115.28055024147034, 115.28055024147034]}
