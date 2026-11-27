@@ -3,7 +3,11 @@
 CMPE 258 Deep Learning (Fall 2026, San José State University), Option 1 (train + deploy). Solo project by Aaron Chandler.
 
 **Paper:** [`paper/main.pdf`](paper/main.pdf) · **Talk:** [`talk/main.pdf`](talk/main.pdf) ·
-**Demo video:** VIDEO-LINK (see `reports/campaign/NEEDS_AARON.md`) · **Final results:** [`reports/final_eval/REPORT.md`](reports/final_eval/REPORT.md)
+**Demo video:** VIDEO-LINK (see `reports/campaign/NEEDS_AARON.md`) · **Final results:** [`reports/final_eval/REPORT.md`](reports/final_eval/REPORT.md) ·
+**Final audit:** [`reports/final_audit/REPORT.md`](reports/final_audit/REPORT.md)
+
+(The repository name comes from the proposal-stage topic, curved-path puzzles; the project moved to mechanical CAD
+assemblies after the proposal feedback.)
 
 ## What this is
 Robotic disassembly needs a removal sequence for a real product. Assembly-by-disassembly finds one by asking a
@@ -42,6 +46,18 @@ disassemblies. Trained models are 5-seed means. Full tables, CIs and tests: `rep
   72–79% for every ordering replayed, and about 50% live for the two orderings run with it.
 - **Ranker cost:** about 2.5 ms per state on one CPU thread (32k parameters).
 
+**Final audit (post-hoc, exploratory; [`reports/final_audit/REPORT.md`](reports/final_audit/REPORT.md)).**
+- The strongest baseline the registered comparison left out is non-learned: run the straight-pull check on every part
+  before any CMG-RRT query ("pull-first"). Replayed on test it cuts fewest contacts from 7,202 s to 1,207 s and
+  GNN-Surv from 7,595 s to 1,188 s; only 17 of 2,195 test states need CMG-RRT at all. Live on validation: −54%.
+- The confident timeouts are model errors, not planner luck: re-run with new seeds, 5.6% of them succeed (375 test
+  queries). The model over-predicts success for parts whose pull is blocked, even on its training data.
+- In 5-fold CV on train+val: boosted trees on the same features match the GNN (0.80 vs 0.87 of fewest contacts); a
+  positive control with the pull outcome as input reaches 0.13; when every query runs CMG-RRT, the cost-aware GNN
+  reaches 0.88 vs 0.93 for its BCE twin.
+- A procedural battery-module case study (8 modules, not real CAD): every ordering disassembles all of them;
+  pull-first saves 96%.
+
 ## Repository layout
 ```
 src/disasm/oracle/   CMG-RRT adapter (exact union SDF), straight-pull pre-check, oracle v2, path validation
@@ -54,7 +70,7 @@ configs/             final_frozen.yaml (every test checkpoint + sha256), final_m
 docs/                PLAN.md, PREREG_run05.md (pre-registration), PREREG_addendum.md, course texts
 reports/             per-run reports (run02–run05, explore, final_eval) and campaign logs and audits
 experiments/         one folder per run: cmd.txt, git_hash.txt, logs, small results (large files are not in git)
-paper/ talk/ video/  final report (LaTeX), slides (Beamer), demo video script
+paper/ talk/ video/  final report (LaTeX), slides (Beamer; figures from scripts/talk_figures.py, talk_hero.py), demo video script
 tests/               pytest
 ```
 
@@ -78,7 +94,9 @@ commands with `env -u PYTHONPATH`. Tests: `env -u PYTHONPATH PYTEST_DISABLE_PLUG
 
 ## Data
 Assemblies come from the Assemble Them All / ASAP Fusion 360 dataset (`data/raw/multi_assembly/`, download per the
-ATA repository). Labels (`data/labels/pilot_v2/`, 41,913 queries) and processed graphs are not in git because of their
+[ATA repository](https://github.com/yunshengtian/Assemble-Them-All)). The procedural battery modules of the audit are
+regenerated with `conda run -n battgen python scripts/make_battery_modules.py` (env: `pip install trimesh==4.5.3
+manifold3d==3.0.1`). Labels (`data/labels/pilot_v2/`, 41,913 queries) and processed graphs are not in git because of their
 size. The frozen split `data/splits/v2_split.json` and the test marker are in git. Checkpoints and the split are
 published as the GitHub release v1.1-final (see below).
 
@@ -105,7 +123,14 @@ python scripts/eval_v2.py --split val --methods configs/final_methods.json \
 # 5. live disassembly with any ordering (fresh planner queries)
 python scripts/live_abd.py --assemblies ids.json --outdir experiments/<d>_live --methods fewest_contacts,gnn_survival#s101 \
   --model-spec experiments/2026-11-24_final_eval_live/model_spec.json --oracle v2 --save-paths
-# 6. demo render (from a live run with saved paths)
+# 6. inference: rank the parts of one assembly state with a trained checkpoint (add --plan to also query the oracle)
+python scripts/rank_assembly.py data/raw/multi_assembly/multi_assembly/01310 \
+  --ckpt experiments/2026-11-24_run05_train/gnn_survival/seed101/best.pt --removed 0,1,2,3,4,6
+# 7. final-audit analyses (exploratory): dispatch policies, planner test-retest, CV extras, live pull-first (method@pf)
+python scripts/audit_policies.py --split val --outdir experiments/<d>_policies_val
+python scripts/audit_retest.py prepare --split val --outdir experiments/<d>_retest && python scripts/audit_retest.py run --outdir experiments/<d>_retest
+python scripts/audit_cv_extra.py --outdir experiments/<d>_cv_extra
+# 8. demo render (from a live run with saved paths)
 python scripts/render_demo.py --live-dir experiments/2026-11-26_demo_01310 --aid 01310 --method "gnn_survival#s101" --out demo --hd
 ```
 
