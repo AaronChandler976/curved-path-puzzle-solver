@@ -34,8 +34,10 @@ and live (17{,}697 full disassemblies). The cost-aware ranker is 34--39\% cheape
 replay and 9--21\% cheaper live. It is cheaper than removability-only ordering with the same encoder in the main
 replay analysis (ratio 0.887, Holm $p<10^{-6}$), but not robustly across evaluations. It does not beat a
 fewest-contacts heuristic (replay 1.055 [0.887, 1.257], live 0.915 [0.819, 1.015]). The loss comes from a few
-confident timeouts on larger, unseen assemblies. An untrained two-pass budget policy cuts planner time by 72--79\%
-in replay for every ordering we replayed, and by about 50\% live for the two orderings run with it. The ranker itself costs 2.5\,ms per state.
+confident timeouts; re-running them with new planner seeds shows they are model errors on parts whose straight pull is
+blocked, not bad luck. A post-hoc audit finds that non-learned dispatch matters more than the learned order: checking a
+straight pull on every part before any CMG-RRT query cuts replayed time by 83\% for every ordering (54\% live on
+validation), and a 3\,s first pass by 72--79\%.
 \end{abstract}
 
 \section{Introduction}
@@ -76,6 +78,10 @@ unseen assemblies.
 \item A negative and a practical finding reported as such: validation favoured the most-tuned variants, which the
 out-of-sample checks did not confirm, and an untrained two-pass budget policy cuts replayed planner time by 72--79\% for every ordering replayed
 (about 50\% live for the two orderings run with it).
+\item A post-hoc audit (exploratory, Sec.~\ref{sec:audit}): the strongest baseline we had left out, pull-first
+dispatch, removes 83\% of replayed test cost for every ordering because only 17 of 2{,}195 test states need the curved
+planner; a test-retest of the planner, a gradient-boosted-tree baseline, a positive control, a CMG-RRT-only
+training check and a procedural battery-module case study locate where learning helps and where it does not.
 \end{itemize}
 
 \section{Related Work}
@@ -86,19 +92,28 @@ planner and released a large Fusion~360 benchmark, which our data comes from. Ce
 that a GNN predicting each part's removability can reorder the removal tests of AbD and cut failed attempts. ASAP~\cite{tian2024asap}
 guides a disassembly tree search with a GNN (PointNet~\cite{qi2017pointnet} part features and GATv2~\cite{brody2022gatv2}
 layers) trained on simulator labels, and adds gravitational stability. GRACE~\cite{atad2023} and graph-transformer~\cite{ma2022graphtransformer}
-models predict sequences step by step. These methods learn \emph{whether} a part comes out and count tests. None of
-them models \emph{how long} a test takes or treats a planner timeout as a censored observation, and their testers are
-discretised physics simulators rather than a continuous tight-clearance planner.
+models predict sequences step by step. Non-learned AbD planners speed up search with blocking-graph heuristics that try translations before
+rotations~\cite{lei2025sbdp}, learned geometric relations with a symbolic planner~\cite{harlacher2026glare}, or many
+planners run in parallel over the parts~\cite{bayraktar2026peel}. The learned methods learn \emph{whether} a part comes
+out and count tests. None of them models \emph{how long} a test takes or treats a planner timeout as a censored
+observation, and their testers are physics simulators or sampling planners without a learned cost model.
 
 \textbf{Tight-clearance motion planning.} CMG-RRT~\cite{livnat_cmgrrt} plans the separation of tightly fitting parts by
 following the critical manifold of contact with an SDF-based oracle. It handles motions that need rotation, but a
 query can take from milliseconds to the full budget, which is what makes query ordering matter.
 
-\textbf{Predicting planner cost.} Odense et al.~\cite{odense2022} predict the runtime of sampling-based planners with a
-GNN to pick a planner from a portfolio. Jiang et al.~\cite{jiang2026checkorder} order narrow-phase collision checks by an
+\textbf{Predicting planner cost and feasibility.} Odense et al.~\cite{odense2022} predict the runtime of sampling-based planners with a
+GNN to pick a planner from a portfolio. PIGINet~\cite{yang2023piginet} predicts the feasibility of task plans and
+refines them in that order, which is the removability-only analogue in task and motion planning. In algorithm
+selection, Run2Survive~\cite{tornede2020run2survive} fits survival models to censored solver runtimes, the same
+treatment of timeouts that we use, to choose a solver rather than to order queries. Jiang et al.~\cite{jiang2026checkorder} order narrow-phase collision checks by an
 expected-time criterion with learned priors, one level below our queries. We bring cost prediction to the AbD test
 order. Learned survival models~\cite{gensheimer2019} give both quantities that the classical optimal order for
 sequential tests needs~\cite{simon1975}: the success probability and the expected (censored) cost.
+
+\textbf{Restarts and budgets.} Cutting a randomized algorithm off and restarting it is classical for heavy-tailed
+run times~\cite{luby1993} and was recently shown to speed up RRT and PRM~\cite{amato2025restarts}. Our two-pass budget
+policy (Sec.~\ref{sec:exp}) is an instance of this idea.
 
 \textbf{Learning to rank.} Our tail-aware objective relaxes the order's replay cost with NeuralSort~\cite{grover2019neuralsort};
 a listwise ranking loss~\cite{cao2007listnet} is an exploratory alternative.
@@ -341,6 +356,50 @@ peak GPU memory for a batch of 200 states), plus 2.4\,ms to build the state's fe
 takes 7.07\,ms. One avoided timeout (30\,s) equals about 12{,}000 ranker calls. (By the idle guard's rule the profile run counts as
 confounded, because its load criterion fired; measured outside load stayed $\le0.36$ cores.)
 
+\subsection{Post-hoc audit (exploratory)}
+\label{sec:audit}
+After the single test evaluation we audited the design against the questions a reviewer would ask. Nothing below was
+trained, tuned or selected on test; analyses that replay saved test labels or re-run logged test queries are
+exploratory and do not change the registered verdict (\texttt{reports/final\_audit/REPORT.md}).
+
+\textbf{The strongest baseline we left out: pull-first dispatch.} Oracle~v2 runs the cheap straight-pull check and then
+CMG-RRT on the \emph{same} part before moving on. Since every label logs both stages separately, we can replay a
+dispatcher that first pull-checks every part in the ordering's order and launches CMG-RRT only if no pull is free
+(Fig.~\ref{fig:dispatch}). On test this cuts fewest contacts from 7{,}202\,s to 1{,}207\,s (ratio 0.168 [0.118, 0.226]) and
+GNN-Surv from 7{,}595\,s to 1{,}188\,s; even random ordering (1{,}855\,s) is then cheaper than every registered ordering.
+Only 17 of 2{,}195 scored test states (11 of 1{,}010 on validation) have no free straight pull, and 81 of the 85
+``timeout first'' states of Sec.~\ref{sec:fail} had a free pull on another part. Under pull-first, GNN-Surv and fewest
+contacts still tie (0.984 [0.808, 1.182]). A fresh live run on the 250 validation assemblies confirms the effect:
+pull-first costs 0.458 [0.338, 0.576] of per-query dispatch for fewest contacts and 0.505 for GNN-Surv (seed 101).
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/dispatch.pdf}
+\caption{Exploratory, test replay: total planner time under three dispatch policies for three orderings (95\% CIs).
+Pull-first checks a straight pull on every part before any CMG-RRT query.}
+\label{fig:dispatch}
+\end{figure}
+
+\textbf{Were the confident timeouts bad luck?} We re-ran logged queries whose pull was blocked three times each with
+new planner seeds, under the idle guard. Timeouts for which GNN-Surv (seed 101) had predicted $p\ge0.9$ succeeded in
+5.6\% [3.9, 7.5] of re-runs on test (375 queries; 6.6\% on validation), timeouts it had predicted unlikely in 0.8\%, and
+logged CMG-RRT successes again in 76\%. The confident timeouts are therefore model errors. They are systematic: for
+parts whose pull is blocked, the 5-seed GNN-Surv predicts a mean $p$ of 0.57 while 13\% succeed \emph{on its own training
+assemblies} (0.61 vs 10\% on test), so the features do not see what blocks a pull. The test set exposes this more
+because large assemblies have more blocked parts.
+
+\textbf{Baselines and controls in cross-validation} (the 5-fold group CV of Sec.~\ref{sec:exp} over train+val, pooled
+ratio to fewest contacts, 3 seeds). Gradient-boosted trees on the same per-part features with a $p/c$ order and no
+tuning reach 0.798 ($\pm$0.008), against 0.874 for GNN-Surv: the strongest non-deep baseline is at least as good.
+Their BCE ($p$-only) order reaches 0.835, so modelling cost helps the trees too. As a positive control, GNN-Surv given
+the logged pull outcome as an extra input (a deliberate label leak) reaches 0.130, so the training and replay pipeline
+can exploit a strong signal. When every query runs CMG-RRT (the secondary configuration, where costs vary most),
+GNN-Surv trained on those labels reaches 0.883 ($\pm$0.017) against 0.934 for the same GNN with a BCE head.
+
+\textbf{Battery-module case study.} We generated eight parametric battery-module-like assemblies (8--12 parts: tray,
+cell holders, cylindrical cells, bus bars, lid, bolts; \texttt{scripts/make\_battery\_modules.py}); they are not real
+product CAD. Live, every ordering disassembled all eight. GNN-Surv (5 seeds) cost 0.446 of random and 0.930 [0.535, 1.425]
+of fewest contacts ($n=8$, underpowered); pull-first cut planner time by 96\%.
+
 \section{Failure Analysis, Negative Results and Limitations}
 \label{sec:fail}
 \begin{figure}[t]
@@ -356,8 +415,9 @@ GNN-Surv's. Against fewest contacts, GNN-Surv is cheaper on 436 states (saving 3
 the first success. In each of its ten costliest states, the first part it queried had predicted $p\ge0.90$ and
 $c\le3.7$\,s and then ran unsolved for more than 30\,s. These are confident errors, not ties broken badly.
 
-\textbf{Plausible cause (not tested): shift in size and geometry.} The training set is 89.5\% 3--8-part
-assemblies; the test set is 51\%
+\textbf{Cause (tested post hoc, Sec.~\ref{sec:audit}).} Re-running these queries with new seeds rarely succeeds, so
+they are model errors, and the model over-predicts success for parts whose straight pull is blocked even on its
+training data. Shift amplifies the exposure: the training set is 89.5\% 3--8-part assemblies; the test set is 51\%
 9--12-part and 63\% assemblies whose CAD interpenetrates slightly (tolerated per pair). The 20 largest losses are all
 in the fresh sources, 15 of them with 9--12 parts. Validation (89.6\% 3--8-part assemblies) had fewer than 30 large assemblies in
 every size subset, and the cross-validation was only summarised in aggregate, so neither revealed this. Calibration on the test set is still good on average
@@ -379,7 +439,8 @@ not include. One seed cannot compare success rates.
 (v) Validation optimism: the variant with the largest grid looked best on validation and was not better out of
 sample.
 
-\textbf{Limitations.} The sequences are planner-found, not ground truth, and 156 of 2{,}022 assemblies get stuck
+\textbf{Limitations.} The metric mostly measures avoiding a CMG-RRT launch on a blocked part: under pull-first only
+17 test states (14 assemblies) need the curved planner, too few to evaluate ordering there. The sequences are planner-found, not ground truth, and 156 of 2{,}022 assemblies get stuck
 before full disassembly. 919 interpenetrating assemblies exceed our tolerance caps and are excluded. A query is tested
 against the union of the remaining parts as one static obstacle (no grasping, gravity or fixtures). Results are for one
 planner and one budget ($T=30$\,s). That budget is soft: our adapter checks the time limit once per RRT iteration, so
@@ -392,8 +453,11 @@ On a fresh, pre-registered test set with a tight-clearance SE(3) planner, a lear
 and timeouts was cheaper than ASAP's model in replay and live. It was cheaper than ranking by removability with the
 same encoder in the main replay analysis, but not robustly across evaluations or encoders. It did not beat a simple
 contact heuristic on larger, unseen products; in replay a few confident timeouts account for most of the loss. An
-untrained budget policy saved far more. Next steps are to train and calibrate on large assemblies (or condition on size), and to
-learn per-part budgets from the predicted survival curve instead of a fixed first-pass limit.
+untrained dispatch saved far more: checking straight pulls on every part first removes 83\% of replayed cost, and a short
+first budget 72--79\%. Next steps are to keep pull-first dispatch and apply the learned order only to the rare states
+that need the curved planner, to give the model features that see what blocks a pull (the CMG-RRT-only check suggests
+cost modelling helps where costs vary), to learn per-part budgets from the predicted survival curve, and to evaluate on
+real battery-module CAD.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
