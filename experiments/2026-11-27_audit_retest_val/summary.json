@@ -1,0 +1,44 @@
+{
+ "solved": {
+  "n_queries": 95,
+  "rerun_success_rate": 0.7859649122807018,
+  "ci95": [
+   0.7228070175438597,
+   0.8491228070175437
+  ],
+  "frac_queries_any_success": 0.9263157894736842,
+  "frac_queries_all_success": 0.6105263157894737,
+  "median_success_time_s": 6.4383440017700195,
+  "errors": 0,
+  "still_confounded": 0,
+  "available": 95
+ },
+ "lo_p_unsolved": {
+  "n_queries": 120,
+  "rerun_success_rate": 0.024999999999999998,
+  "ci95": [
+   0.0027777777777777775,
+   0.05277777777777778
+  ],
+  "frac_queries_any_success": 0.041666666666666664,
+  "frac_queries_all_success": 0.016666666666666666,
+  "median_success_time_s": 16.64708924293518,
+  "errors": 0,
+  "still_confounded": 0,
+  "available": 292
+ },
+ "hi_p_unsolved": {
+  "n_queries": 96,
+  "rerun_success_rate": 0.06597222222222222,
+  "ci95": [
+   0.03472222222222222,
+   0.10416666666666667
+  ],
+  "frac_queries_any_success": 0.15625,
+  "frac_queries_all_success": 0.0,
+  "median_success_time_s": 5.460658311843872,
+  "errors": 0,
+  "still_confounded": 0,
+  "available": 96
+ }
+}

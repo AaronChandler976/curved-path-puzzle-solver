@@ -1,0 +1,105 @@
+waiting for 300 s non-busy
+[idle_guard] waiting; idle streak 0/300 s; last={"outside_cores_30s": null, "load1": null, "our_load": null, "busy": null}
+[idle_guard] waiting; idle streak 55/300 s; last={"outside_cores_30s": 0.324, "load1": 0.46, "our_load": 0.001, "busy": false}
+[idle_guard] waiting; idle streak 115/300 s; last={"outside_cores_30s": 0.2064, "load1": 0.29, "our_load": 0.001, "busy": false}
+[idle_guard] waiting; idle streak 175/300 s; last={"outside_cores_30s": 0.2413, "load1": 0.19, "our_load": 0.001, "busy": false}
+[idle_guard] waiting; idle streak 235/300 s; last={"outside_cores_30s": 0.251, "load1": 0.29, "our_load": 0.001, "busy": false}
+[idle_guard] waiting; idle streak 295/300 s; last={"outside_cores_30s": 0.3187, "load1": 0.35, "our_load": 0.001, "busy": false}
+[idle_guard] non-busy for 305 s -> go
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+pybullet build time: Jan 29 2025 23:17:20
+[   2.0 min] attempt 0: 25/933 done
+[   3.3 min] attempt 0: 50/933 done
+[   4.9 min] attempt 0: 75/933 done
+[   6.6 min] attempt 0: 100/933 done
+[   7.9 min] attempt 0: 125/933 done
+[   9.7 min] attempt 0: 150/933 done
+[  11.1 min] attempt 0: 175/933 done
+[  14.2 min] attempt 0: 200/933 done
+[  15.3 min] attempt 0: 225/933 done
+[  16.2 min] attempt 0: 250/933 done
+[  17.1 min] attempt 0: 275/933 done
+[  17.8 min] attempt 0: 300/933 done
+[  19.2 min] attempt 0: 325/933 done
+[  20.7 min] attempt 0: 350/933 done
+[  22.3 min] attempt 0: 375/933 done
+[  23.8 min] attempt 0: 400/933 done
+[  25.5 min] attempt 0: 425/933 done
+[  27.1 min] attempt 0: 450/933 done
+[  28.6 min] attempt 0: 475/933 done
+[  30.2 min] attempt 0: 500/933 done
+[  31.7 min] attempt 0: 525/933 done
+[  32.7 min] attempt 0: 550/933 done
+[  33.5 min] attempt 0: 575/933 done
+[  34.3 min] attempt 0: 600/933 done
+[  35.3 min] attempt 0: 625/933 done
+[  36.8 min] attempt 0: 650/933 done
+[  38.3 min] attempt 0: 675/933 done
+[  39.7 min] attempt 0: 700/933 done
+[  41.4 min] attempt 0: 725/933 done
+[  42.8 min] attempt 0: 750/933 done
+[  44.6 min] attempt 0: 775/933 done
+[  45.9 min] attempt 0: 800/933 done
+[  47.9 min] attempt 0: 825/933 done
+[  49.2 min] attempt 0: 850/933 done
+[  50.2 min] attempt 0: 875/933 done
+[  50.9 min] attempt 0: 900/933 done
+[  51.7 min] attempt 0: 925/933 done
+[  52.3 min] attempt 0: 933/933 done
+RERUN round 1: 56 confounded jobs
+[  54.2 min] attempt 1: 25/56 done
+[  55.6 min] attempt 1: 50/56 done
+[  56.1 min] attempt 1: 56/56 done
+RERUN round 2: 0 confounded jobs
+{
+ "solved": {
+  "n_queries": 95,
+  "rerun_success_rate": 0.7859649122807018,
+  "ci95": [
+   0.7228070175438597,
+   0.8491228070175437
+  ],
+  "frac_queries_any_success": 0.9263157894736842,
+  "frac_queries_all_success": 0.6105263157894737,
+  "median_success_time_s": 6.4383440017700195,
+  "errors": 0,
+  "still_confounded": 0,
+  "available": 95
+ },
+ "lo_p_unsolved": {
+  "n_queries": 120,
+  "rerun_success_rate": 0.024999999999999998,
+  "ci95": [
+   0.0027777777777777775,
+   0.05277777777777778
+  ],
+  "frac_queries_any_success": 0.041666666666666664,
+  "frac_queries_all_success": 0.016666666666666666,
+  "median_success_time_s": 16.64708924293518,
+  "errors": 0,
+  "still_confounded": 0,
+  "available": 292
+ },
+ "hi_p_unsolved": {
+  "n_queries": 96,
+  "rerun_success_rate": 0.06597222222222222,
+  "ci95": [
+   0.03472222222222222,
+   0.10416666666666667
+  ],
+  "frac_queries_any_success": 0.15625,
+  "frac_queries_all_success": 0.0,
+  "median_success_time_s": 5.460658311843872,
+  "errors": 0,
+  "still_confounded": 0,
+  "available": 96
+ }
+}

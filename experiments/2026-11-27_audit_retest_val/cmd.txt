@@ -1,0 +1,3 @@
+env -u PYTHONPATH conda run --no-capture-output -n disasm python scripts/audit_retest.py prepare --split val --outdir experiments/2026-11-27_audit_retest_val
+env -u PYTHONPATH conda run --no-capture-output -n disasm python scripts/audit_retest.py run --outdir experiments/2026-11-27_audit_retest_val
+scripts/audit_retest.py run --outdir experiments/2026-11-27_audit_retest_val

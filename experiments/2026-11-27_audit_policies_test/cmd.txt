@@ -1,0 +1,2 @@
+env -u PYTHONPATH conda run --no-capture-output -n disasm python scripts/audit_policies.py --split test --outdir experiments/2026-11-27_audit_policies_test --check experiments/2026-11-25_final_eval_replay/results.json
+scripts/audit_policies.py --split test --outdir experiments/2026-11-27_audit_policies_test --check experiments/2026-11-25_final_eval_replay/results.json
