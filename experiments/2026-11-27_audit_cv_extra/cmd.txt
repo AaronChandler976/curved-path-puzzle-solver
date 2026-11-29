@@ -1,0 +1,2 @@
+env -u PYTHONPATH conda run --no-capture-output -n disasm python scripts/audit_cv_extra.py --outdir experiments/2026-11-27_audit_cv_extra --parts gbdt,leak,cm --seeds 100,101,102
+scripts/audit_cv_extra.py --outdir experiments/2026-11-27_audit_cv_extra --parts gbdt,leak,cm --seeds 100,101,102

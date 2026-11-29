@@ -1,252 +1,414 @@
-% CMPE 258 talk (10 min, Thu Dec 3). Beamer, compiled with tectonic (conda env `paper`).
-% Every number comes from reports/final_eval/ (test) or an earlier logged run (labelled "development").
+% CMPE 258 talk (10 min, Thu Dec 3). Beamer, compiled with tectonic (conda env `paper`):
+%   cd talk && conda run -n paper tectonic -X compile main.tex
+% Every number comes from reports/final_eval/ (test, pre-registered, evaluated once), an earlier logged run, or the
+% final audit (reports/final_audit/, labelled EXPLORATORY on the slide). Figures: scripts/talk_figures.py,
+% scripts/talk_hero.py.
 \documentclass[aspectratio=169,11pt]{beamer}
-\usetheme{default}
-\usecolortheme{dove}
-\setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}[frame number]
+\usepackage[sfdefault,lining]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{FiraMono}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
-\usepackage{booktabs}
-\definecolor{acc}{HTML}{C44E52}
-\definecolor{blu}{HTML}{4C72B0}
-\definecolor{gr}{HTML}{7F7F7F}
-\setbeamercolor{frametitle}{fg=blu}
-\newcommand{\src}[1]{\vfill{\tiny\color{gr}#1}}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{qrcode}
+
+% ---------------------------------------------------------------- style
+\definecolor{ink}{HTML}{1D1D1B}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{muted}{HTML}{8A8985}
+\definecolor{line}{HTML}{ECEBE7}
+\definecolor{blu}{HTML}{2A78D6}
+\definecolor{blul}{HTML}{DCEAF9}
+\definecolor{org}{HTML}{EB6834}
+\definecolor{orgl}{HTML}{FCE5DB}
+\definecolor{aqu}{HTML}{1BAF7A}
+\definecolor{gry}{HTML}{9A9893}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{structure}{fg=blu}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{blu}\raisebox{0.15ex}{\scriptsize$\blacksquare$}}
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.7em}\begin{minipage}{\textwidth}
+  {\color{blu}\rule{2.2em}{2.5pt}}\\[0.3em]
+  \usebeamerfont{frametitle}\insertframetitle\end{minipage}\vspace*{0.2em}}
+\setbeamertemplate{footline}{%
+  \hfill{\color{muted}\fontsize{7}{8}\selectfont\insertsectionhead\hspace{1.2em}\insertframenumber\,/\,\inserttotalframenumber}\hspace*{1.2em}\vspace*{0.6em}}
+\setbeamersize{text margin left=1.6em,text margin right=1.6em}
+\tikzset{pt/.style={circle,fill=#1,inner sep=3.2pt},
+  c/.style={rounded corners=6pt,fill=#1,text width=6.4cm,minimum height=2.15cm,align=left,inner sep=8pt,font=\small}}
+\newsavebox{\graphicon}
+\sbox{\graphicon}{\begin{tikzpicture}[scale=0.42]
+ \foreach \i/\x/\y in {1/0/0,2/1.2/0.6,3/2.2/0,4/1.1/-0.8,5/0.1/1.2}{\node[circle,fill=ink2,inner sep=1.6pt,minimum size=0pt] (n\i) at (\x,\y){};}
+ \foreach \a/\b in {1/2,2/3,3/4,4/1,1/5,5/2,2/4}{\draw[ink2,line width=0.7pt] (n\a)--(n\b);}
+\end{tikzpicture}}
+\newcommand{\src}[1]{\par\vfill{\color{muted}\fontsize{6.5}{7.5}\selectfont #1\par}\vspace*{0.7em}}
+\newcommand{\bignum}[2]{{\color{#1}\fontsize{30}{32}\selectfont\bfseries #2}}
+\newcommand{\pill}[2]{\tikz[baseline=(t.base)]\node[fill=#1,text=white,rounded corners=2pt,inner sep=3pt,font=\scriptsize\bfseries](t){#2};}
+\newcommand{\expl}{\pill{org}{EXPLORATORY, post-hoc}}
+\newcommand{\verdict}[2]{\begin{tikzpicture}\node[fill=#1,rounded corners=4pt,inner xsep=10pt,inner ysep=6pt,text=ink,font=\normalsize]{#2};\end{tikzpicture}}
 
 \title{Which part should the planner try next?}
-\subtitle{Cost-aware query ordering for assembly-by-disassembly\\with a tight-clearance SE(3) planner}
 \author{Aaron Chandler}
-\institute{CMPE 258 Deep Learning, San Jos\'e State University}
 \date{December 3, 2026}
 
 \begin{document}
 
-\begin{frame}
-\titlepage
+% ================================================================= 1 title
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=east,inner sep=0] at ([xshift=-0.3cm,yshift=-0.3cm]current page.east)
+    {\includegraphics[height=6.0cm]{figures/hero.pdf}};
+  \node[anchor=north west,text width=7.4cm,align=left] at ([xshift=1.1cm,yshift=-1.9cm]current page.north west) {%
+    {\color{blu}\rule{2.6em}{3pt}}\\[0.6em]
+    {\fontsize{26}{30}\selectfont\bfseries Which part should\\ the planner try next?}\\[0.9em]
+    {\large\color{ink2} Cost-aware query ordering for robotic disassembly with a tight-clearance SE(3) planner}\\[2.0em]
+    {\normalsize\bfseries Aaron Chandler}\\[0.2em]
+    {\small\color{muted} CMPE 258 Deep Learning \textperiodcentered{} SJSU \textperiodcentered{} Dec 3, 2026}};
+\end{tikzpicture}
+\end{frame}}
+
+\section{Problem}
+% ================================================================= 2 application
+\begin{frame}{Robotic disassembly keeps asking one question}
+\centering\vspace{0.4em}
+\begin{tikzpicture}[>={Stealth[length=3mm]},
+  card/.style={rounded corners=6pt,draw=line,line width=1pt,fill=white,minimum width=3.4cm,minimum height=3.1cm,align=center}]
+\node[card] (a) at (0,0) {\includegraphics[width=2.5cm]{figures/hero.pdf}\\[2pt]{\small CAD assembly}};
+\node[card,fill=blul,draw=blu] (q) at (4.7,0) {\Large\bfseries\color{blu}``Can part $i$\\[-2pt] come out?''\\[6pt]{\small\mdseries\color{ink2}one planner query}};
+\node[card] (p) at (9.4,0) {{\large\bfseries CMG-RRT}\\[4pt]{\small\color{ink2}SE(3) motion planner}\\{\small\color{ink2}rotations allowed}\\{\small\color{ink2}tight clearance}};
+\draw[->,line width=1.6pt,color=ink2] (a) -- (q);
+\draw[->,line width=1.6pt,color=ink2] (q) -- (p);
+\draw[->,line width=1.6pt,color=aqu] (p.south) -- ++(0,-0.7) -| node[pos=0.25,below,font=\small,color=ink]{yes: remove the part, ask again} (a.south);
+\end{tikzpicture}\\[0.6em]
+{\large Recycling, repair, battery teardown: \textbf{assembly-by-disassembly} asks this at every step.}
+\src{Assembly-by-disassembly: Tian et al., Assemble Them All (2022). CMG-RRT: Livnat et al. (WAFR 2026), open source.}
 \end{frame}
 
-% 1 ------------------------------------------------------------------ application
-\begin{frame}{Automated disassembly asks the same question again and again}
-\begin{columns}
-\column{0.55\textwidth}
-\begin{itemize}
-\item Recycling and teardown need a \textbf{removal sequence} for real CAD products (battery modules are the
-motivation; we evaluate on general mechanical CAD, no battery models).
-\item Assembly-by-disassembly: at each step, ask a motion planner \emph{``can part $i$ come out?''}
-\item Each question is a \textbf{CMG-RRT query} in SE(3): \textcolor{blu}{0.04\,s} if a straight pull works,
-\textcolor{acc}{30\,s} if it times out.
-\item A timeout is \emph{not} a proof that the part is stuck: it is a \textbf{censored} observation.
-\end{itemize}
-\column{0.45\textwidth}
-\centering
-\begin{tikzpicture}[scale=0.9]
-\draw[fill=gr!20] (0,0) rectangle (3,0.5);
-\draw[fill=gr!20] (0,0.5) rectangle (0.6,2.2);
-\draw[fill=gr!20] (2.4,0.5) rectangle (3,2.2);
-\draw[fill=blu!40] (0.65,0.5) rectangle (2.35,1.7);
-\draw[-{Stealth},thick,blu] (1.5,1.8) -- (1.5,2.9) node[above]{\small straight pull: cheap};
-\draw[fill=acc!40] (3.4,0.3) rectangle (4.4,1.8);
-\draw[-{Stealth},thick,acc] (3.9,1.9) to[bend left] (4.7,2.6) node[above]{\small timeout: 30 s};
-\end{tikzpicture}
+% ================================================================= 3 query cost
+\begin{frame}{Most answers are instant. A timeout costs 1,000$\times$ more.}
+\begin{columns}[c]
+\column{0.68\textwidth}
+\includegraphics[width=\linewidth]{figures/query_times.pdf}
+\column{0.30\textwidth}
+\bignum{aqu}{0.03 s}\\{\small\color{ink2}median straight pull}\\[1.0em]
+\bignum{org}{30 s}\\{\small\color{ink2}a timeout --- and it proves nothing: the part may still come out}\\[1.0em]
+{\small A timeout is a \textbf{censored} observation.}
 \end{columns}
-\src{Oracle v2 query costs: run 04 T4 (\texttt{reports/run04/oracle\_v2.md}): median 0.037\,s over its 500 random oracle-validation queries, all outcomes.}
+\src{29,469 logged queries on the train+val assemblies (oracle: straight-pull check, then CMG-RRT). \texttt{data/labels/pilot\_v2}; \texttt{scripts/talk\_figures.py}.}
 \end{frame}
 
-% 2 ------------------------------------------------------------------ problem
-\begin{frame}{The exact problem: order the queries to reach the first success cheaply}
-\[
-C(\pi;S)=\sum_{k} t_{\pi_k}\prod_{j<k}(1-y_{\pi_j})
-\qquad\text{(planner time until the first removable part)}
-\]
-\begin{itemize}
-\item Optimal for independent tests: query in descending $p_i/c_i$ (Simon \& Kadane, 1975).
-\item $p_i$ = P(success within $T$), $c_i$ = expected (censored) query cost $\mathbb{E}[\min(t_i,T)]$.
-\item Constraints: the ranker runs once per state on a CPU and must cost far less than one query.
-\end{itemize}
-\end{frame}
-
-% 3 ------------------------------------------------------------------ landscape
-\begin{frame}{Existing approaches learn \emph{whether} a part comes out, not \emph{what it costs}}
-\begin{center}\footnotesize
-\begin{tabular}{lll}
-\toprule
-& predicts & tester \\
-\midrule
-Cebulla et al.\ (ICRA 2023) & removability & discrete / simulated \\
-ASAP (ICRA 2024), open source & next removable part (GNN) & physics simulator \\
-CMG-RRT (WAFR 2026), open source & --- (planner) & SE(3), tight clearance \\
-\textbf{This project} & \textbf{P(success) and censored cost} & \textbf{CMG-RRT} \\
-\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}
-\item Gap: no model of query \textbf{cost}, or of \textbf{timeouts as censored data}, for a rotational planner.
-\end{itemize}
-\end{frame}
-
-% 4 ------------------------------------------------------------------ pipeline
-\begin{frame}{What we built}
+% ================================================================= 4 exact problem
+\begin{frame}{The exact problem: pay as little as possible before the first ``yes''}
+\begin{columns}[c]
+\column{0.5\textwidth}
 \centering
-\begin{tikzpicture}[node distance=0.55cm and 0.32cm, box/.style={draw,rounded corners,align=center,font=\footnotesize,minimum height=1.0cm,fill=white}]
-\node[box] (cad) {Fusion 360\\CAD assembly};
-\node[box,right=of cad] (g) {contact graph\\18 node / 5 edge feat.};
-\node[box,right=of g,fill=blu!15] (gnn) {GINE GNN\\+ survival head};
-\node[box,right=of gnn] (rank) {order by\\$p/c$};
-\node[box,right=of rank,fill=acc!15] (orc) {oracle: pull check\\$\rightarrow$ CMG-RRT};
-\draw[-{Stealth}] (cad) -- (g); \draw[-{Stealth}] (g) -- (gnn); \draw[-{Stealth}] (gnn) -- (rank); \draw[-{Stealth}] (rank) -- (orc);
-\draw[-{Stealth}] (orc.south) -- ++(0,-0.6) -| node[pos=0.25,below,font=\small]{remove first success, repeat} (g.south);
-\end{tikzpicture}
-\vspace{0.4cm}
-\begin{itemize}\small
-\item Survival head: hazard in 8 log-spaced bins up to $T=30$\,s, censoring-aware likelihood $\Rightarrow$ both $p$ and $c$.
-\item Ablations: MLP (no message passing), BCE head ($p$ only), PointNet features, tail-aware loss.
-\item Baselines: random, outside-in, fewest contacts, ASAP zero-shot, ASAP retrained.
+\begin{tikzpicture}[x=0.3cm,y=0.62cm]
+  \node[anchor=east,font=\small] at (-0.4,2) {order A};
+  \fill[org] (0,1.7) rectangle (15,2.3); \fill[aqu] (15.2,1.7) rectangle (15.8,2.3);
+  \node[anchor=west,font=\small] at (16.2,2) {30.6 s};
+  \node[anchor=east,font=\small] at (-0.4,0.8) {order B};
+  \fill[aqu] (0,0.5) rectangle (0.6,1.1);
+  \node[anchor=west,font=\small] at (1.0,0.8) {0.6 s};
+  \node[font=\scriptsize,color=org] at (7.5,2.75) {query 1: timeout (30 s)};
+  \node[font=\scriptsize,color=aqu] at (4.2,0.12) {query 1: success};
+\end{tikzpicture}\\[1.3em]
+{\large $\displaystyle C(\pi)=\sum_k t_{\pi_k}\prod_{j<k}\bigl(1-y_{\pi_j}\bigr)$}\\[0.3em]
+{\scriptsize\color{ink2}(illustration; planner time until the first success)}
+\column{0.48\textwidth}
+\begin{itemize}\setlength\itemsep{0.9em}
+\item Query parts in descending \textbf{$p_i/c_i$}\\{\small\color{ink2}optimal for independent tests (Simon \& Kadane 1975)}
+\item $p_i$: P(success within $T$)\\$c_i$: expected cost $\mathbb{E}[\min(t_i,T)]$
+\item The ranker must cost $\ll$ one query
 \end{itemize}
+\end{columns}
 \end{frame}
 
-% 4b ----------------------------------------------------------------- demo
-\begin{frame}{A real disassembly with the learned query order (test assembly)}
+% ================================================================= 5 landscape
+\section{Landscape}
+\begin{frame}{Prior work learns \emph{whether} a part comes out, not \emph{what asking costs}}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  lab/.style={font=\footnotesize,align=left,anchor=west}]
+  \fill[blul!55] (6.2,2.2) rectangle (12.8,4.6);
+  \draw[line,line width=1pt] (0,0) rectangle (12.8,4.6);
+  \draw[line,line width=1pt] (6.2,0) -- (6.2,4.6); \draw[line,line width=1pt] (0,2.2) -- (12.8,2.2);
+  \node[font=\small\bfseries,color=ink2] at (3.1,-0.35) {learns feasibility};
+  \node[font=\small\bfseries,color=ink2] at (9.5,-0.35) {learns cost / runtime};
+  \node[font=\small\bfseries,color=ink2,rotate=90] at (-0.35,1.1) {other planning};
+  \node[font=\small\bfseries,color=ink2,rotate=90] at (-0.35,3.4) {disassembly};
+  \node[pt=gry] at (0.35,4.0) {}; \node[lab] at (0.55,4.0) {Cebulla et al.\ '23: GNN removability};
+  \node[pt=org] at (0.35,3.4) {}; \node[lab] at (0.55,3.4) {ASAP '24: GNN + physics sim.};
+  \node[pt=gry] at (0.35,2.8) {}; \node[lab] at (0.55,2.8) {SBDP '25, GLARE '26: search};
+  \node[pt=gry] at (0.35,1.1) {}; \node[lab] at (0.55,1.1) {PIGINet '23: plans in order of $p$};
+  \node[pt=gry] at (6.5,1.7) {}; \node[lab] at (6.7,1.7) {Odense et al.\ '22: planner runtime};
+  \node[pt=gry] at (6.5,1.1) {}; \node[lab] at (6.7,1.1) {Run2Survive '20: censored runtimes};
+  \node[pt=gry] at (6.5,0.5) {}; \node[lab] at (6.7,0.5) {Jiang et al.\ '26: collision checks by $p/c$};
+  \node[pt=blu] at (6.5,3.6) {}; \node[lab,font=\large\bfseries,color=blu] at (6.7,3.6) {this project};
+  \node[lab,font=\small,color=ink2] at (6.7,2.95) {survival $p$ and $c$ \textperiodcentered{} $p/c$ order \textperiodcentered{} CMG-RRT};
+\end{tikzpicture}\\[0.3em]
+{\small The pieces exist separately; their combination for disassembly with a curved planner had not been tested.}
+\src{Literature check (web search, Nov 27 2026): \texttt{reports/final\_audit/REPORT.md} \S1; references verified in \texttt{paper/refs\_check.md}.}
+\end{frame}
+
+% ================================================================= 6 feedback
+\begin{frame}{What changed after the proposal feedback}
+\centering\vspace{0.3em}
+\begin{tikzpicture}[>={Stealth[length=3mm]},
+  old/.style={rounded corners=4pt,fill=line,text width=4.9cm,align=center,minimum height=0.95cm,font=\normalsize,text=ink2},
+  new/.style={rounded corners=4pt,fill=blul,text width=6.9cm,align=center,minimum height=0.95cm,font=\normalsize}]
+\node[font=\small\bfseries,color=muted] at (0,3.7) {PROPOSAL};
+\node[font=\small\bfseries,color=blu] at (8.0,3.7) {FINAL};
+\foreach \y/\a/\b in {3.0/{interlocking puzzles}/{2,022 Fusion 360 mechanical assemblies},
+                      1.75/{DeepCubeA backward rollouts}/{states from planner-verified disassemblies},
+                      0.5/{learned cost-to-go}/{GNN ranks the next expensive query},
+                      -0.75/{one learned baseline}/{random, heuristics, MLP, ASAP --- same planner}} {
+  \node[old] (o) at (0,\y) {\a};
+  \node[new] (n) at (8.0,\y) {\b};
+  \draw[->,line width=1.4pt,color=blu] (o) -- (n);
+}
+\end{tikzpicture}
+\src{Mapping: \texttt{docs/course/professor\_feedback.md}. Battery modules remain the motivation; no battery CAD was evaluated.}
+\end{frame}
+
+% ================================================================= 7 pipeline
+\section{Method}
+\begin{frame}{The system}
+\centering\vspace{0.5em}
+\begin{tikzpicture}[>={Stealth[length=2.6mm]},node distance=0.38cm,
+  b/.style={rounded corners=5pt,minimum height=2.1cm,minimum width=1.95cm,align=center,font=\small,line width=1pt},
+  lb/.style={b,draw=line,fill=white}, mb/.style={b,draw=blu,fill=blul}, ob/.style={b,draw=org,fill=orgl}]
+\node[lb] (cad) {\includegraphics[width=1.6cm]{figures/hero.pdf}\\state $S$};
+\node[lb,right=of cad] (g) {\usebox{\graphicon}\\[2pt]contact graph\\{\scriptsize\color{ink2}18 node / 5 edge feat.}};
+\node[mb,right=of g] (gnn) {\bfseries GINE GNN\\[2pt]{\scriptsize\mdseries 32k parameters}};
+\node[mb,right=of gnn] (head) {\bfseries survival\\\bfseries head\\[2pt]$p_i,\;c_i$};
+\node[mb,right=of head] (ord) {\bfseries order\\by $p_i/c_i$};
+\node[ob,right=of ord] (orc) {\bfseries oracle\\[2pt]{\scriptsize\mdseries straight pull?}\\{\scriptsize\mdseries else CMG-RRT}\\{\scriptsize\mdseries $T=30$ s}};
+\foreach \a/\b in {cad/g,g/gnn,gnn/head,head/ord,ord/orc}{\draw[->,line width=1.3pt,ink2] (\a) -- (\b);}
+\draw[->,line width=1.3pt,aqu] (orc.south) -- ++(0,-0.6) -| node[pos=0.25,below,font=\small,color=ink]{first success: remove the part, next state} (cad.south);
+\end{tikzpicture}\\[2.0em]
+\begin{tikzpicture}
+\node[rounded corners=4pt,fill=line,inner sep=7pt,font=\small] {\textbf{Ablations}\quad MLP (no message passing) \textperiodcentered{} BCE head ($p$ only) \textperiodcentered{} PointNet features \textperiodcentered{} tail-aware loss};
+\end{tikzpicture}
+\end{frame}
+
+% ================================================================= 8 survival head
+\begin{frame}{Survival head: a timeout is censored, not ``stuck''}
+\begin{columns}[c]
+\column{0.62\textwidth}
+\includegraphics[width=\linewidth]{figures/survival_curve.pdf}
+\column{0.36\textwidth}
+\begin{itemize}\setlength\itemsep{0.9em}
+\item Hazard in 8 log-spaced time bins up to $T$
+\item An unsolved query only says ``not by $T$'' --- that is all the loss uses
+\item $p_i = 1-S_i(T)$\\ $c_i=\mathbb{E}[\min(t_i,T)]$\\{\small\color{ink2}= area under the curve}
+\end{itemize}
+\end{columns}
+\src{Real GNN-Surv (seed 101) predictions for two parts of validation assembly 00342. Part B is a confident prediction that timed out --- the failure mode we return to.}
+\end{frame}
+
+% ================================================================= 9 data
+\begin{frame}{Data and protocol}
+\vspace{0.3em}
 \begin{columns}[T]
-\column{0.44\textwidth}
-\vspace{2pt}\centering\includegraphics[height=0.5\textheight,keepaspectratio]{figures/demo_parts.png}
-\column{0.54\textwidth}
-\small
-Test assembly 01310, last state (parts 5--7 present).\\[4pt]
-GNN-Surv order (score $p/c$):
-\begin{enumerate}
-\item part 7: $p=0.97$, $c=1.3$\,s $\to$ \textbf{success}, 18.36\,s
-\item part 5: $p=0.90$, $c=3.3$\,s $\to$ not queried
-\end{enumerate}
-The straight pull fails for part 7; CMG-RRT finds a path with a 102° rotation (frame: 59° into it).\\[6pt]
-\textbf{Play \texttt{talk/demo.mp4} (13 s).}
+\column{0.32\textwidth}\centering
+\bignum{blu}{2,022}\\{\small\color{ink2}Fusion 360 assemblies\\3--12 parts}
+\column{0.32\textwidth}\centering
+\bignum{blu}{41,913}\\{\small\color{ink2}labelled planner queries\\12.6 h on 10 cores}
+\column{0.32\textwidth}\centering
+\bignum{org}{347}\\{\small\color{ink2}fresh test assemblies\\pre-registered, evaluated once}
 \end{columns}
-\src{Re-run of the live test disassembly with saved paths: \texttt{experiments/2026-11-26\_demo\_01310/} (same seeds; 19.3\,s planner time vs 20.5\,s in the live run).}
+\vspace{0.5em}
+\centering\includegraphics[width=0.5\linewidth]{figures/shift.pdf}\\
+{\small The test set is larger than what the model trained on.}
+\src{\texttt{reports/run04/REPORT.md}, \texttt{docs/PREREG\_run05.md}. 41 test assemblies touched an oracle pilot; the pre-registered check without them agrees.}
 \end{frame}
 
-% 5 ------------------------------------------------------------------ data
-\begin{frame}{Data: states reached by verified disassemblies (course feedback)}
-\begin{itemize}\small
-\item Start from the real assembled product; query \textbf{every} part; remove a path-validated success; repeat.
-\item Caveats: the sequences are found by our planner, not given by the dataset; 156 of 2,022 assemblies get stuck;
-63\% of test assemblies have small CAD interpenetrations that we tolerate per pair (valid only up to that allowance).
-\item 2,022 assemblies, 3--12 parts, \textbf{41,913 labelled queries}, 12.6\,h on 10 cores, idle-guarded timing.
-\item Oracle fixed first: the original adapter never tried the straight pull from the start pose (123/124 misses),
-and 18.5\% of its successes dipped below the contact tolerance at fine resolution.
-\item Pre-registered protocol; \textbf{fresh test set} of 347 assemblies (51\% with 9--12 parts), evaluated once.
-\end{itemize}
-\src{\texttt{reports/run04/REPORT.md}, \texttt{docs/PREREG\_run05.md}, \texttt{data/splits/v2\_split.json}.}
-\end{frame}
-
-% 6 ------------------------------------------------------------------ main result
-\begin{frame}{Test result: cheaper than ASAP and random, ties the contact heuristic}
+% ================================================================= 10 demo
+\begin{frame}{Demo: a test assembly, taken apart in the learned order}
 \centering
-\includegraphics[width=0.94\linewidth]{figures/totals_replay_live.pdf}\\[-1pt]
-{\scriptsize\color{gr} blue: ours \quad orange: ASAP \quad gray: untrained; dashed: fewest contacts}\\[3pt]
-\small GNN-Surv / fewest contacts: replay $1.055$ [0.887, 1.257], live $0.915$ [0.819, 1.015] $\Rightarrow$
-\textcolor{acc}{\textbf{does not beat}} (pre-registered rule, both).
-\src{Every ordering uses the same oracle (pull check $\rightarrow$ CMG-RRT) and budget $T=30$\,s. \texttt{reports/final\_eval/replay.md}, \texttt{live.md}; bootstrap over 341/347 assemblies; 5 seeds per model.}
+\includegraphics[width=0.74\linewidth]{figures/demo_strip.pdf}\\[0.1em]
+{\small\color{ink2}Test assembly 01310, last step: parts 5 (gray) and 7 (blue) left. GNN-Surv's order:}\\[0.5em]
+\begin{tikzpicture}[every node/.style={font=\small,rounded corners=3pt,inner sep=5pt}]
+\node[fill=blul] (a) at (0,0) {1.\; part 7:\; $p=0.97$,\; $c=1.3$\,s\; $\rightarrow$\; \textbf{success}};
+\node[fill=line,anchor=west] at ([xshift=0.4cm]a.east) {2.\; part 5:\; $p=0.90$,\; $c=3.3$\,s\; $\rightarrow$\; not needed};
+\end{tikzpicture}\\[0.6em]
+{\small Straight pull blocked; CMG-RRT finds a path that \textbf{rotates part 7 by up to 102\textdegree}.}\\[0.2em]{\small\bfseries\color{blu}$\blacktriangleright$ play talk/demo.mp4 (13 s)}
+\src{Poses from the logged CMG-RRT path (re-run of the live test disassembly, same seeds): \texttt{experiments/2026-11-26\_demo\_01310/}.}
 \end{frame}
 
-% 7 ------------------------------------------------------------------ ablations
-\begin{frame}{Ablations on test: the cost-aware head's edge is not robust}
-\begin{center}\footnotesize
-\begin{tabular}{lcc}
-\toprule
-contrast (test replay; ratio of total time, A/B) & ratio [95\% CI] & Holm $p$\\
-\midrule
-\textbf{survival $p/c$ vs BCE $p$} (GNN) & \textbf{0.887} [0.785, 0.999] & $6\times10^{-7}$\\
-GNN-Surv vs ASAP retrained & 0.660 [0.543, 0.793] & $5\times10^{-7}$\\
-GNN vs MLP (survival) & 0.951 [0.831, 1.084] & 0.55\\
-hand-made features vs + PointNet (GNN-Surv vs PN-GNN-Surv) & 0.977 [0.871, 1.091] & 1\\
-plain vs tail-aware loss (GNN-Surv vs GNN-Surv-Tail) & 1.024 [0.934, 1.112] & 1\\
-\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}\small
-\item Survival vs BCE holds in replay; on the clean subset the CI reaches 1.001, live it is cheaper only per assembly, and the MLP pair goes the other way.
-\item Validation favoured the most-tuned variants; cross-validation and test did not confirm them.
-\end{itemize}
-\src{\texttt{reports/final\_eval/REPORT.md} \S2; \texttt{reports/explore/cv.md}.}
+% ================================================================= 11 main result
+\section{Results}
+\begin{frame}{Test result: beats ASAP and random, ties a simple heuristic}
+\centering
+\includegraphics[width=0.97\linewidth]{figures/totals.pdf}\\[0.1em]
+\verdict{line}{vs fewest contacts:\; replay \textbf{1.055} [0.89, 1.26] \textperiodcentered{} live \textbf{0.915} [0.82, 1.02]\; $\Rightarrow$ \textbf{\color{org}does not beat}}
+\src{Same oracle and budget ($T=30$\,s) for every ordering; 5 seeds per trained model; pre-registered decision rule. Dashed: fewest contacts. \texttt{reports/final\_eval/replay.md}, \texttt{live.md}.}
 \end{frame}
 
-% 8 ------------------------------------------------------------------ live (placeholder)
-\begin{frame}{Live: fresh CMG-RRT queries, 347 full disassemblies per method}
-\begin{itemize}
-\item 17,697 disassembly runs, idle-guarded; every confounded run re-run, none left confounded.
-\item GNN-Surv / fewest contacts $=\mathbf{0.915}$ [0.819, 1.015], Holm $p=0.13$: \textcolor{acc}{\textbf{does not beat}} (same verdict as replay).
-\item Cheaper than ASAP zero-shot (0.789) and ASAP retrained (0.906 [0.827, 0.994]) live, too.
-\item Exploratory: GNN-Surv + ListNet loss 0.797 vs fewest contacts live --- but not in replay, so: a lead, not a result.
-\end{itemize}
-\src{\texttt{reports/final\_eval/live.md}; seed-mean of 5 seeds per trained model (pre-registered).}
-\end{frame}
-
-% 9 ------------------------------------------------------------------ budget policy
-\begin{frame}{The biggest win was not learned: try 3 s first}
-\begin{itemize}\small
-\item Two-pass policy: every part gets 3\,s; only if none comes out, retry at 30\,s.
-\item Replay on test: $-72\%$ to $-79\%$ for every ordering we replayed (all but random); fewest contacts 7,202\,s $\rightarrow$ \textbf{2,008\,s}, GNN-Surv 7,595\,s $\rightarrow$ 1,904\,s.
-\item Under the same policy, learned vs heuristic: 0.948 [0.820, 1.095] --- no detectable difference.
-\item Live (fewest contacts; GNN-Surv at one seed, 101): about $-50\%$. Stuck runs pay the retry, and budgets are soft (the planner checks time per iteration: timeouts ran a median 31\,s).
-\end{itemize}
-\centering\includegraphics[width=0.62\linewidth]{figures/budget_policy.pdf}
-\src{Exploratory (post-registration, chosen on validation): \texttt{reports/final\_eval/replay.md}.}
-\end{frame}
-
-% 10 ----------------------------------------------------------------- latency
-\begin{frame}{Cost of the ranker vs the planner time at stake}
-\begin{center}\small
-\begin{tabular}{lrrr}
-\toprule
-model & parameters & ms / state (1 CPU thread) & GPU peak memory\\
-\midrule
-GNN-Surv (ours) & 32k & 0.12 + 2.4 features & 11\,MB\\
-PN-GNN-Surv & 61k & 1.89 + 2.4 features & 904\,MB\\
-ASAP & 1.7M & 7.0 & 3.8\,GB\\
-\midrule
-one CMG-RRT timeout & \multicolumn{3}{r}{30\,s = about 12,000 GNN-Surv calls}\\
-\bottomrule
-\end{tabular}
-\end{center}
-\src{\texttt{reports/run05/profile.md} (timing flagged confounded by the idle-guard rule; outside load $\le$0.36 cores).}
-\end{frame}
-
-% 11 ----------------------------------------------------------------- failure analysis
-\begin{frame}{Why it fails on test: confident timeouts on big assemblies}
-\begin{columns}
-\column{0.58\textwidth}
-\begin{itemize}\small
-\item 89\% of fewest contacts' total is in its costliest 5\% of states (77\% for GNN-Surv).
-\item GNN-Surv's loss vs fewest contacts: \textbf{85 states where it queried a timeout first} (+3,153\,s).
-\item In its 10 costliest states the first-queried part had $p\ge0.90$, $c\le3.7$\,s and then ran 30\,s (seed 101).
-\item Plausible cause (not tested): shift. Train is 89.5\% 3--8-part; test is 51\% 9--12-part and 63\% interpenetrating CAD.
-\end{itemize}
-\column{0.42\textwidth}
-\includegraphics[width=\linewidth]{figures/failure_scatter.pdf}
+% ================================================================= 12 ablations
+\begin{frame}{Ablations: which design choices mattered on test?}
+\begin{columns}[c]
+\column{0.68\textwidth}
+\includegraphics[width=\linewidth]{figures/forest.pdf}
+\column{0.30\textwidth}
+{\color{blu}\large$\bullet$} {\small CI below 1 and Holm $p<0.05$}\\
+{\color{gry}\large$\bullet$} {\small no detectable difference}\\[1.2em]
+{\small The cost-aware head beats the cost-blind head in replay (0.89) --- \textbf{but not live, and not for the MLP}.}\\[0.8em]
+{\small Validation favoured the most-tuned variants; test did not confirm them.}
 \end{columns}
-\src{\texttt{reports/final\_eval/failure\_analysis.md}.}
+\src{Test replay, ratio of total planner time, bootstrap 95\% CI over assemblies, Holm family of 11. \texttt{reports/final\_eval/REPORT.md} \S2.}
 \end{frame}
 
-% 12 ----------------------------------------------------------------- negative results / insights
-\begin{frame}{Negative results and what we learned}
-\begin{itemize}
-\item The planner adapter was the first bug: start pose never tested, coarse goal check (18.5\% of successes dipped marginally below tolerance).
-\item A learned SDF ``solved'' a bundled tight assembly 3/3 --- every path went through the part (exact check: 0/3).
-\item 95--98\% of successes are straight pulls; CMG-RRT decides the rest, and the timeouts dominate cost.
-\item Validation optimism is real: pick on val, confirm out of sample, pre-register the test.
-\end{itemize}
-\src{\texttt{reports/run04/oracle\_v2.md}, \texttt{sdf\_puzzles.md}, \texttt{labels\_v2.md}; \texttt{reports/run05/REPORT.md}.}
+% ================================================================= 13 failure
+\begin{frame}{Why it ties: a few confident timeouts}
+\begin{columns}[c]
+\column{0.48\textwidth}
+\includegraphics[width=\linewidth]{figures/failure.pdf}
+\column{0.50\textwidth}
+\bignum{blu}{85}\; {\large states}\\[-0.1em]
+{\small\color{ink2}where GNN-Surv queried a timeout first}\\[0.9em]
+\bignum{org}{+3,153 s}\\[-0.1em]
+{\small\color{ink2}almost all of its gap to the heuristic}\\[0.9em]
+{\small The first-queried part had $p\ge0.90$, $c\le3.7$\,s --- then ran 30\,s unsolved. Mostly 9--12-part assemblies.}
+\end{columns}
+\src{Test replay, GNN-Surv seed 101 vs fewest contacts, state by state. \texttt{reports/final\_eval/failure\_analysis.md}.}
 \end{frame}
 
-\begin{frame}{Summary}
-\begin{itemize}
-\item Cost-aware ordering is cheaper than both ASAP baselines on a fresh test set; its edge over removability-only ordering holds in replay but not robustly.
-\item It does not beat a simple contact heuristic on larger, unseen assemblies; in replay (seed 101) a few confident timeouts account for most of the loss.
-\item A 3\,s first-pass budget cuts planner time by 72--79\% in replay (about 50\% live) for every ordering replayed.
-\item Next: calibrate for shift (train on 9--12-part assemblies), learn per-part budgets from the survival curve.
+% ================================================================= 14 retest
+\begin{frame}{Were those timeouts bad luck? Re-run them with new seeds}
+\begin{columns}[c]
+\column{0.62\textwidth}
+\includegraphics[width=\linewidth]{figures/retest.pdf}
+\column{0.36\textwidth}
+\expl\\[0.8em]
+\bignum{blu}{6\%}\\[-0.1em]
+{\small\color{ink2}of confident timeouts ($p\ge0.9$) succeed on re-run (test: 5.6\% [3.9, 7.5], 375 queries)}\\[0.8em]
+{\small Not bad luck: the model is wrong about \textbf{blocked parts} --- even on its training data it gives them $\bar p=0.57$; 13\% succeed.}
+\end{columns}
+\src{Each logged query re-run 3$\times$ with new planner seeds, same oracle, idle-guarded; nothing trained or selected. \texttt{experiments/2026-11-27\_audit\_retest\_\{val,test\}/}, \texttt{\_audit\_size\_shift/}. Blocked = straight pull not free.}
+\end{frame}
+
+% ================================================================= 15 dispatch
+\begin{frame}{The baseline we missed: pull-check every part first}
+\begin{columns}[c]
+\column{0.62\textwidth}
+\includegraphics[width=\linewidth]{figures/dispatch.pdf}
+\column{0.36\textwidth}
+\expl\\[0.8em]
+\bignum{blu}{17}{\large\,/\,2,195}\\[-0.1em]
+{\small\color{ink2}test states that need CMG-RRT at all}\\[0.9em]
+{\small Run the cheap check on every part before any expensive query: \textbf{$-$83\%} for fewest contacts.}\\[0.6em]
+{\small Then GNN-Surv vs fewest contacts: 0.98 [0.81, 1.18].}
+\end{columns}
+\src{Replayed from the logged per-query labels (pre-check outcome and time are logged separately); test split; no training or selection. \texttt{reports/final\_audit/REPORT.md} \S4.}
+\end{frame}
+
+% ================================================================= 15b CV checks
+\begin{frame}{Three more checks (cross-validation on train+val)}
+\expl\\[0.5em]
+\begin{columns}[T]
+\column{0.32\textwidth}\centering
+\pill{gry}{STRONGEST NON-DEEP BASELINE}\\[0.6em]
+\bignum{gry}{0.80}\\{\small\color{ink2}boosted trees, same features, $p/c$, no tuning}\\[0.3em]
+{\small vs GNN-Surv 0.87}\\[0.3em]
+{\scriptsize\color{muted}ratio to fewest contacts}
+\column{0.32\textwidth}\centering
+\pill{aqu}{POSITIVE CONTROL}\\[0.6em]
+\bignum{aqu}{0.13}\\{\small\color{ink2}GNN given the pull outcome as an input}\\[0.3em]
+{\small the pipeline can learn a real signal}\\[0.3em]
+{\scriptsize\color{muted}ratio to fewest contacts}
+\column{0.32\textwidth}\centering
+\pill{blu}{CURVED PLANNER EVERYWHERE}\\[0.6em]
+\bignum{blu}{0.88}\\{\small\color{ink2}GNN-Surv when every query runs CMG-RRT}\\[0.3em]
+{\small cost-blind BCE: 0.93}\\[0.3em]
+{\scriptsize\color{muted}ratio to fewest contacts}
+\end{columns}
+\vspace{1.4em}
+\centering{\small Where costs really vary, modelling cost helps. The learned part is fine --- the inputs miss what blocks a pull.}
+\src{Exploratory. 5-fold group CV over train+val (the folds of \texttt{reports/explore/cv.md}), pooled ratio of total planner time, mean of 3 seeds (sd $\le$ 0.025); GNN-Surv 0.87 is the 5-seed CV of campaign Phase 2. \texttt{experiments/2026-11-27\_audit\_cv\_extra/}.}
+\end{frame}
+
+% ================================================================= 15c battery
+\begin{frame}{Case study: battery-module-like assemblies}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\linewidth,trim={0 0 4.8in 0},clip]{figures/battery.pdf}
+\column{0.48\textwidth}
+\expl\\[0.6em]
+{\small 8 procedural modules, 8--12 parts. Not real product CAD.}\\[0.7em]
+\bignum{aqu}{8 / 8}\; {\small\color{ink2}fully disassembled by every ordering}\\[0.6em]
+{\small GNN-Surv: \textbf{0.45$\times$} random; 0.93 [0.54, 1.43] of fewest contacts ($n=8$, underpowered)}\\[0.5em]
+{\small Pull-check first: \textbf{$-$96\%} planner time}
+\end{columns}
+\src{Live, fresh queries, idle-guarded: \texttt{experiments/2026-11-27\_audit\_battery\_live/}; generator \texttt{scripts/make\_battery\_modules.py} (seed 0). No fixtures or gravity: the tray may be pulled off before the cells.}
+\end{frame}
+
+% ================================================================= 17 insights
+\section{Insights}
+\begin{frame}{What failed, and how we found out}
+\centering\vspace{0.3em}
+\begin{tikzpicture}
+\node[c=line] at (0,2.4) {{\bfseries The planner adapter was the first bug.}\\[2pt]Start pose never pull-tested; 18.5\% of ``successes'' dipped below the contact tolerance. Fixed before any training.};
+\node[c=line] at (7.0,2.4) {{\bfseries A learned SDF ``solved'' a tight puzzle 3/3.}\\[2pt]Every path went through the obstacle (exact check: 0/3). The oracle stays exact.};
+\node[c=line] at (0,0) {{\bfseries Validation optimism.}\\[2pt]The most-tuned variants won on val, shrank in cross-validation, and vanished on test.};
+\node[c=blul] at (7.0,0) {{\bfseries Dispatch beats ordering.}\\[2pt]99\% of states have a free straight pull. Checking all pulls first saves more than any learned order (live on val: $-$54\%).};
+\end{tikzpicture}
+\src{\texttt{reports/run04/oracle\_v2.md}, \texttt{sdf\_puzzles.md}; \texttt{reports/explore/cv.md}; \texttt{reports/final\_audit/REPORT.md}.}
+\end{frame}
+
+% ================================================================= 18 takeaways
+\begin{frame}{Takeaways}
+\begin{columns}[c]
+\column{0.68\textwidth}
+\begin{itemize}\setlength\itemsep{1.1em}
+\item[\color{aqu}\large$\checkmark$] Cost-aware GNN ordering is \textbf{34--39\% cheaper than ASAP} on a fresh, pre-registered test set
+\item[\color{org}\large$\times$] It \textbf{does not beat} ``fewest contacts first'': it is confidently wrong about blocked parts
+\item[\color{blu}\large$\rightarrow$] The biggest savings are not learned: \textbf{pull-check first} ($-$83\%), \textbf{3 s first pass} ($-$72\%)
+\item[\color{ink2}\large$\circ$] Next: pull-first + learned order for the rare hard states; features that see what blocks a pull; real battery CAD
 \end{itemize}
-\vfill
-{\small Code: \texttt{github.com/AaronChandler976/curved-path-puzzle-solver}}
+\column{0.28\textwidth}\centering
+\qrcode[height=2.6cm]{https://github.com/AaronChandler976/curved-path-puzzle-solver}\\[0.4em]
+{\scriptsize\color{ink2}code, checkpoints, logs}
+\end{columns}
+\end{frame}
+
+% ================================================================= backup
+\appendix
+\section{Backup}
+\begin{frame}{Backup: two-pass budget policy (3 s first, then 30 s)}
+\centering\includegraphics[width=0.8\linewidth]{figures/budget_policy.pdf}\\[0.6em]
+{\small Replay: $-72$\% to $-79$\% for every ordering replayed. Live: about $-50$\% (stuck runs pay the retry; budgets are soft).\\Under the same policy, learned vs heuristic: 0.948 [0.820, 1.095].}
+\src{Exploratory (post-registration, chosen on validation): \texttt{reports/final\_eval/replay.md}, \texttt{live.md}.}
+\end{frame}
+
+\begin{frame}{Backup: cost of the learned ranker}
+\centering\vspace{1.0em}
+\begin{columns}[T]
+\column{0.3\textwidth}\centering
+\bignum{blu}{2.5 ms}\\{\small\color{ink2}GNN-Surv per state\\one CPU thread, features included}
+\column{0.3\textwidth}\centering
+\bignum{gry}{32k}\\{\small\color{ink2}parameters\\(ASAP: 1.7M, 7 ms)}
+\column{0.3\textwidth}\centering
+\bignum{org}{12,000}\\{\small\color{ink2}ranker calls =\\one avoided 30 s timeout}
+\end{columns}
+\vspace{2.0em}
+{\large The ranker is essentially free. The question is only whether it orders well.}
+\src{\texttt{reports/run05/profile.md} (median over 200 validation states; flagged confounded by the idle-guard load rule; outside load $\le$0.36 cores).}
+\end{frame}
+
+
+\begin{frame}{Backup: test-set discipline}
+\begin{itemize}\setlength\itemsep{0.8em}
+\item Protocol, metrics and decision rule committed before any v2 model was trained (\texttt{docs/PREREG\_run05.md})
+\item Test marker written before the first read of a test label; the replay ran once
+\item Every trained variant: 5 seeds, all reported; Holm over 11 registered comparisons
+\item Timing: an idle guard pauses dispatch when the desktop is busy; confounded queries re-run (none left)
+\item Disclosed deviation: the 30\,s budget is soft (time checked per planner iteration; timeouts ran a median 31\,s)
+\end{itemize}
+\src{\texttt{reports/final\_eval/REPORT.md} \S1, \S4b; \texttt{reports/campaign/AUDITS/}.}
 \end{frame}
 
 \end{document}

@@ -1,0 +1,211 @@
+fold 0 gbdt_bce s100: total 2955 vs fewest 4098 (ratio 0.721)
+fold 0 gbdt_pc s100: total 3146 vs fewest 4098 (ratio 0.768)
+fold 0 gbdt_bce s101: total 2847 vs fewest 4098 (ratio 0.695)
+fold 0 gbdt_pc s101: total 3013 vs fewest 4098 (ratio 0.735)
+fold 0 gbdt_bce s102: total 3246 vs fewest 4098 (ratio 0.792)
+fold 0 gbdt_pc s102: total 3214 vs fewest 4098 (ratio 0.784)
+fold 0 gbdt_pc_leak s100: total 584 vs fewest 4098 (ratio 0.143)
+fold 0 gbdt_pc_leak s101: total 613 vs fewest 4098 (ratio 0.150)
+fold 0 gbdt_pc_leak s102: total 576 vs fewest 4098 (ratio 0.141)
+fold0_s100: best smoothed val cost 314.4 s at epoch 60 (86 epochs, 23 s)
+fold 0 gnn_survival_leak s100: total 501 vs fewest 4098 (ratio 0.122)
+fold0_s101: best smoothed val cost 375.2 s at epoch 15 (41 epochs, 11 s)
+fold 0 gnn_survival_leak s101: total 583 vs fewest 4098 (ratio 0.142)
+fold0_s102: best smoothed val cost 418.5 s at epoch 21 (47 epochs, 13 s)
+fold 0 gnn_survival_leak s102: total 574 vs fewest 4098 (ratio 0.140)
+fold0_s100: best smoothed val cost 5428.8 s at epoch 12 (38 epochs, 10 s)
+fold 0 cm_gnn_survival s100: total 6243 vs fewest 7190 (ratio 0.868)
+fold0_s101: best smoothed val cost 4845.7 s at epoch 13 (39 epochs, 11 s)
+fold 0 cm_gnn_survival s101: total 5522 vs fewest 7190 (ratio 0.768)
+fold0_s102: best smoothed val cost 5128.0 s at epoch 17 (43 epochs, 11 s)
+fold 0 cm_gnn_survival s102: total 5832 vs fewest 7190 (ratio 0.811)
+fold0_s100: best smoothed val cost 6146.8 s at epoch 6 (32 epochs, 6 s)
+fold 0 cm_gnn_bce s100: total 6630 vs fewest 7190 (ratio 0.922)
+fold0_s101: best smoothed val cost 5998.8 s at epoch 19 (45 epochs, 9 s)
+fold 0 cm_gnn_bce s101: total 7632 vs fewest 7190 (ratio 1.061)
+fold0_s102: best smoothed val cost 6231.2 s at epoch 5 (31 epochs, 6 s)
+fold 0 cm_gnn_bce s102: total 6206 vs fewest 7190 (ratio 0.863)
+fold 0 cm_random sNone: total 12728 vs fewest 7190 (ratio 1.770)
+fold 0 cm_optimal sNone: total 1557 vs fewest 7190 (ratio 0.217)
+fold 1 gbdt_bce s100: total 3181 vs fewest 3492 (ratio 0.911)
+fold 1 gbdt_pc s100: total 2841 vs fewest 3492 (ratio 0.814)
+fold 1 gbdt_bce s101: total 3183 vs fewest 3492 (ratio 0.911)
+fold 1 gbdt_pc s101: total 2682 vs fewest 3492 (ratio 0.768)
+fold 1 gbdt_bce s102: total 2868 vs fewest 3492 (ratio 0.821)
+fold 1 gbdt_pc s102: total 2605 vs fewest 3492 (ratio 0.746)
+fold 1 gbdt_pc_leak s100: total 416 vs fewest 3492 (ratio 0.119)
+fold 1 gbdt_pc_leak s101: total 443 vs fewest 3492 (ratio 0.127)
+fold 1 gbdt_pc_leak s102: total 459 vs fewest 3492 (ratio 0.131)
+fold1_s100: best smoothed val cost 632.1 s at epoch 39 (65 epochs, 18 s)
+fold 1 gnn_survival_leak s100: total 484 vs fewest 3492 (ratio 0.139)
+fold1_s101: best smoothed val cost 675.0 s at epoch 27 (53 epochs, 14 s)
+fold 1 gnn_survival_leak s101: total 343 vs fewest 3492 (ratio 0.098)
+fold1_s102: best smoothed val cost 536.8 s at epoch 102 (128 epochs, 35 s)
+fold 1 gnn_survival_leak s102: total 397 vs fewest 3492 (ratio 0.114)
+fold1_s100: best smoothed val cost 6125.0 s at epoch 11 (37 epochs, 10 s)
+fold 1 cm_gnn_survival s100: total 5549 vs fewest 7036 (ratio 0.789)
+fold1_s101: best smoothed val cost 6270.9 s at epoch 5 (31 epochs, 8 s)
+fold 1 cm_gnn_survival s101: total 5430 vs fewest 7036 (ratio 0.772)
+fold1_s102: best smoothed val cost 6290.2 s at epoch 10 (36 epochs, 10 s)
+fold 1 cm_gnn_survival s102: total 5471 vs fewest 7036 (ratio 0.778)
+fold1_s100: best smoothed val cost 7012.2 s at epoch 5 (31 epochs, 6 s)
+fold 1 cm_gnn_bce s100: total 5519 vs fewest 7036 (ratio 0.784)
+fold1_s101: best smoothed val cost 7494.9 s at epoch 4 (30 epochs, 6 s)
+fold 1 cm_gnn_bce s101: total 6267 vs fewest 7036 (ratio 0.891)
+fold1_s102: best smoothed val cost 7163.1 s at epoch 4 (30 epochs, 6 s)
+fold 1 cm_gnn_bce s102: total 6652 vs fewest 7036 (ratio 0.945)
+fold 1 cm_random sNone: total 11001 vs fewest 7036 (ratio 1.564)
+fold 1 cm_optimal sNone: total 1341 vs fewest 7036 (ratio 0.191)
+fold 2 gbdt_bce s100: total 3409 vs fewest 3858 (ratio 0.883)
+fold 2 gbdt_pc s100: total 3419 vs fewest 3858 (ratio 0.886)
+fold 2 gbdt_bce s101: total 3604 vs fewest 3858 (ratio 0.934)
+fold 2 gbdt_pc s101: total 3689 vs fewest 3858 (ratio 0.956)
+fold 2 gbdt_bce s102: total 3607 vs fewest 3858 (ratio 0.935)
+fold 2 gbdt_pc s102: total 3480 vs fewest 3858 (ratio 0.902)
+fold 2 gbdt_pc_leak s100: total 750 vs fewest 3858 (ratio 0.194)
+fold 2 gbdt_pc_leak s101: total 623 vs fewest 3858 (ratio 0.161)
+fold 2 gbdt_pc_leak s102: total 662 vs fewest 3858 (ratio 0.172)
+fold2_s100: best smoothed val cost 368.5 s at epoch 105 (131 epochs, 35 s)
+fold 2 gnn_survival_leak s100: total 700 vs fewest 3858 (ratio 0.182)
+fold2_s101: best smoothed val cost 528.6 s at epoch 8 (34 epochs, 9 s)
+fold 2 gnn_survival_leak s101: total 742 vs fewest 3858 (ratio 0.192)
+fold2_s102: best smoothed val cost 519.3 s at epoch 19 (45 epochs, 12 s)
+fold 2 gnn_survival_leak s102: total 687 vs fewest 3858 (ratio 0.178)
+fold2_s100: best smoothed val cost 7017.8 s at epoch 24 (50 epochs, 13 s)
+fold 2 cm_gnn_survival s100: total 6815 vs fewest 7031 (ratio 0.969)
+fold2_s101: best smoothed val cost 7124.5 s at epoch 28 (54 epochs, 15 s)
+fold 2 cm_gnn_survival s101: total 8035 vs fewest 7031 (ratio 1.143)
+fold2_s102: best smoothed val cost 7285.2 s at epoch 6 (32 epochs, 8 s)
+fold 2 cm_gnn_survival s102: total 7018 vs fewest 7031 (ratio 0.998)
+fold2_s100: best smoothed val cost 6438.3 s at epoch 27 (53 epochs, 11 s)
+fold 2 cm_gnn_bce s100: total 7888 vs fewest 7031 (ratio 1.122)
+fold2_s101: best smoothed val cost 6894.1 s at epoch 20 (46 epochs, 9 s)
+fold 2 cm_gnn_bce s101: total 7256 vs fewest 7031 (ratio 1.032)
+fold2_s102: best smoothed val cost 6741.9 s at epoch 41 (67 epochs, 13 s)
+fold 2 cm_gnn_bce s102: total 7659 vs fewest 7031 (ratio 1.089)
+fold 2 cm_random sNone: total 13439 vs fewest 7031 (ratio 1.912)
+fold 2 cm_optimal sNone: total 1576 vs fewest 7031 (ratio 0.224)
+fold 3 gbdt_bce s100: total 4216 vs fewest 4612 (ratio 0.914)
+fold 3 gbdt_pc s100: total 3784 vs fewest 4612 (ratio 0.821)
+fold 3 gbdt_bce s101: total 4158 vs fewest 4612 (ratio 0.902)
+fold 3 gbdt_pc s101: total 3685 vs fewest 4612 (ratio 0.799)
+fold 3 gbdt_bce s102: total 3808 vs fewest 4612 (ratio 0.826)
+fold 3 gbdt_pc s102: total 3738 vs fewest 4612 (ratio 0.811)
+fold 3 gbdt_pc_leak s100: total 382 vs fewest 4612 (ratio 0.083)
+fold 3 gbdt_pc_leak s101: total 409 vs fewest 4612 (ratio 0.089)
+fold 3 gbdt_pc_leak s102: total 338 vs fewest 4612 (ratio 0.073)
+fold3_s100: best smoothed val cost 316.5 s at epoch 6 (32 epochs, 8 s)
+fold 3 gnn_survival_leak s100: total 509 vs fewest 4612 (ratio 0.110)
+fold3_s101: best smoothed val cost 376.3 s at epoch 6 (32 epochs, 9 s)
+fold 3 gnn_survival_leak s101: total 698 vs fewest 4612 (ratio 0.151)
+fold3_s102: best smoothed val cost 330.3 s at epoch 8 (34 epochs, 9 s)
+fold 3 gnn_survival_leak s102: total 600 vs fewest 4612 (ratio 0.130)
+fold3_s100: best smoothed val cost 5915.7 s at epoch 26 (52 epochs, 14 s)
+fold 3 cm_gnn_survival s100: total 7477 vs fewest 7601 (ratio 0.984)
+fold3_s101: best smoothed val cost 5738.7 s at epoch 31 (57 epochs, 16 s)
+fold 3 cm_gnn_survival s101: total 7169 vs fewest 7601 (ratio 0.943)
+fold3_s102: best smoothed val cost 5629.5 s at epoch 38 (64 epochs, 17 s)
+fold 3 cm_gnn_survival s102: total 7191 vs fewest 7601 (ratio 0.946)
+fold3_s100: best smoothed val cost 5709.5 s at epoch 16 (42 epochs, 8 s)
+fold 3 cm_gnn_bce s100: total 6808 vs fewest 7601 (ratio 0.896)
+fold3_s101: best smoothed val cost 6015.5 s at epoch 9 (35 epochs, 7 s)
+fold 3 cm_gnn_bce s101: total 7275 vs fewest 7601 (ratio 0.957)
+fold3_s102: best smoothed val cost 5728.1 s at epoch 10 (36 epochs, 7 s)
+fold 3 cm_gnn_bce s102: total 7499 vs fewest 7601 (ratio 0.987)
+fold 3 cm_random sNone: total 13183 vs fewest 7601 (ratio 1.734)
+fold 3 cm_optimal sNone: total 1533 vs fewest 7601 (ratio 0.202)
+fold 4 gbdt_bce s100: total 3281 vs fewest 4360 (ratio 0.752)
+fold 4 gbdt_pc s100: total 3280 vs fewest 4360 (ratio 0.752)
+fold 4 gbdt_bce s101: total 3295 vs fewest 4360 (ratio 0.756)
+fold 4 gbdt_pc s101: total 3161 vs fewest 4360 (ratio 0.725)
+fold 4 gbdt_bce s102: total 3484 vs fewest 4360 (ratio 0.799)
+fold 4 gbdt_pc s102: total 3147 vs fewest 4360 (ratio 0.722)
+fold 4 gbdt_pc_leak s100: total 406 vs fewest 4360 (ratio 0.093)
+fold 4 gbdt_pc_leak s101: total 405 vs fewest 4360 (ratio 0.093)
+fold 4 gbdt_pc_leak s102: total 401 vs fewest 4360 (ratio 0.092)
+fold4_s100: best smoothed val cost 559.6 s at epoch 14 (40 epochs, 11 s)
+fold 4 gnn_survival_leak s100: total 369 vs fewest 4360 (ratio 0.085)
+fold4_s101: best smoothed val cost 470.8 s at epoch 41 (67 epochs, 18 s)
+fold 4 gnn_survival_leak s101: total 362 vs fewest 4360 (ratio 0.083)
+fold4_s102: best smoothed val cost 542.4 s at epoch 38 (64 epochs, 17 s)
+fold 4 gnn_survival_leak s102: total 388 vs fewest 4360 (ratio 0.089)
+fold4_s100: best smoothed val cost 5676.3 s at epoch 5 (31 epochs, 8 s)
+fold 4 cm_gnn_survival s100: total 6126 vs fewest 7532 (ratio 0.813)
+fold4_s101: best smoothed val cost 5580.4 s at epoch 11 (37 epochs, 10 s)
+fold 4 cm_gnn_survival s101: total 6533 vs fewest 7532 (ratio 0.867)
+fold4_s102: best smoothed val cost 5419.9 s at epoch 7 (33 epochs, 9 s)
+fold 4 cm_gnn_survival s102: total 5974 vs fewest 7532 (ratio 0.793)
+fold4_s100: best smoothed val cost 6233.5 s at epoch 7 (33 epochs, 7 s)
+fold 4 cm_gnn_bce s100: total 6153 vs fewest 7532 (ratio 0.817)
+fold4_s101: best smoothed val cost 6384.0 s at epoch 6 (32 epochs, 7 s)
+fold 4 cm_gnn_bce s101: total 6330 vs fewest 7532 (ratio 0.840)
+fold4_s102: best smoothed val cost 5981.8 s at epoch 4 (30 epochs, 6 s)
+fold 4 cm_gnn_bce s102: total 6139 vs fewest 7532 (ratio 0.815)
+fold 4 cm_random sNone: total 10890 vs fewest 7532 (ratio 1.446)
+fold 4 cm_optimal sNone: total 1313 vs fewest 7532 (ratio 0.174)
+{
+ "cm_gnn_bce": {
+  "pooled_ratio_mean": 0.9335242709200967,
+  "pooled_ratio_sd": 0.02462599561176624,
+  "pooled_total_mean": 33970.50390768051,
+  "fewest_total": 36389.52404975891,
+  "n_seeds": 3,
+  "n_folds": 5
+ },
+ "cm_gnn_survival": {
+  "pooled_ratio_mean": 0.8828994418638346,
+  "pooled_ratio_sd": 0.0166291104616944,
+  "pooled_total_mean": 32128.290473222733,
+  "fewest_total": 36389.52404975891,
+  "n_seeds": 3,
+  "n_folds": 5
+ },
+ "cm_optimal": {
+  "pooled_ratio_mean": 0.20114304276955014,
+  "pooled_ratio_sd": 0.0,
+  "pooled_total_mean": 7319.49959230423,
+  "fewest_total": 36389.52404975891,
+  "n_seeds": 1,
+  "n_folds": 5
+ },
+ "cm_random": {
+  "pooled_ratio_mean": 1.6829443966542543,
+  "pooled_ratio_sd": 0.0,
+  "pooled_total_mean": 61241.545596456985,
+  "fewest_total": 36389.52404975891,
+  "n_seeds": 1,
+  "n_folds": 5
+ },
+ "gbdt_bce": {
+  "pooled_ratio_mean": 0.8347515062867842,
+  "pooled_ratio_sd": 0.001783756520802832,
+  "pooled_total_mean": 17046.819800774258,
+  "fewest_total": 20421.430416584015,
+  "n_seeds": 3,
+  "n_folds": 5
+ },
+ "gbdt_pc": {
+  "pooled_ratio_mean": 0.7979262870453137,
+  "pooled_ratio_sd": 0.007531794260950532,
+  "pooled_total_mean": 16294.796148459116,
+  "fewest_total": 20421.430416584015,
+  "n_seeds": 3,
+  "n_folds": 5
+ },
+ "gbdt_pc_leak": {
+  "pooled_ratio_mean": 0.1218743599167124,
+  "pooled_ratio_sd": 0.0024870207297908935,
+  "pooled_total_mean": 2488.8487606048584,
+  "fewest_total": 20421.430416584015,
+  "n_seeds": 3,
+  "n_folds": 5
+ },
+ "gnn_survival_leak": {
+  "pooled_ratio_mean": 0.12957695199732186,
+  "pooled_ratio_sd": 0.003994415906704495,
+  "pooled_total_mean": 2646.146708806356,
+  "fewest_total": 20421.430416584015,
+  "n_seeds": 3,
+  "n_folds": 5
+ }
+}

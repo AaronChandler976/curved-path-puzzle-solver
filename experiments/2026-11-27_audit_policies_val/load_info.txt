@@ -1,0 +1,20 @@
+=== start ===
+time: 2026-11-27T00:09:30-08:00
+uptime: 00:09:30 up  2:12,  1 user,  load average: 0.49, 0.43, 0.28
+nvidia_smi: utilization.gpu [%], memory.used [MiB]
+0 %, 1981 MiB
+power_profile: performance
+git_hash: 1e56ec548f7558922a6697c0d89d62fa32366603
+git_dirty: False
+cmd: scripts/audit_policies.py --split val --outdir experiments/2026-11-27_audit_policies_val --check experiments/2026-11-24_run05_eval_val/results.json
+pid: 35214
+=== end ===
+time: 2026-11-27T00:10:22-08:00
+uptime: 00:10:22 up  2:12,  1 user,  load average: 4.97, 1.74, 0.74
+nvidia_smi: utilization.gpu [%], memory.used [MiB]
+10 %, 2123 MiB
+power_profile: performance
+git_hash: 1e56ec548f7558922a6697c0d89d62fa32366603
+git_dirty: False
+cmd: scripts/audit_policies.py --split val --outdir experiments/2026-11-27_audit_policies_val --check experiments/2026-11-24_run05_eval_val/results.json
+pid: 35214

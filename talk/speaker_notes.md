@@ -1,77 +1,94 @@
-# Speaker notes (10 minutes, times per item below are targets; together they come to about 10 min; 15 slides)
+# Speaker notes (10 min; 19 main slides + 3 backup)
 
-Every number on the slides comes from `reports/final_eval/` (test, evaluated once) or an earlier logged run, which
-the slide footers name. Speak to the picture, not the bullets.
+Every number on the slides comes from `reports/final_eval/` (test, pre-registered, evaluated once), an earlier logged
+run, or the final audit `reports/final_audit/` (marked EXPLORATORY on the slide). Footers name the source. Talk to
+the picture; the slides carry only the numbers. Bracketed times add up to about 9 min 15 s including the 13 s video,
+which leaves some slack for slide changes. Spoken text below is about 1,150 words (about 8 min at 145 wpm).
 
-1. **Title (15 s).** "Robots that take products apart for recycling have to keep asking a motion planner one question:
-   can this part come out? This talk is about which part to ask about next."
-2. **Application (45 s).** Teardown or recycling needs a removal sequence for real CAD. In assembly-by-disassembly we
-   ask CMG-RRT, a tight-clearance SE(3) planner, about one part at a time. A straight pull answers in hundredths of a
-   second; a timeout burns 30 s and proves nothing. The part might still come out, so a timeout is a censored
-   observation.
-3. **Problem (45 s).** The cost of a state is the planner time until the first success. Classic result: for
-   independent tests you query in order of p over c, success probability over expected cost. So we need a model that
-   predicts both, with timeouts handled as censored data. It must also be cheap: it runs once per state on a CPU.
-4. **Landscape (45 s).** Cebulla et al. and ASAP learn removability, i.e. which part comes out, and their testers are
-   simulators. CMG-RRT is the open-source planner we use as the oracle. Nobody models what a query costs. That is our
-   gap and our claim. We don't claim "a GNN predicts the next removable part"; ASAP already does that.
-5. **Pipeline (45 s).** CAD → contact graph → GINE GNN with a survival head over 8 time bins → order by p/c → oracle,
-   which is a straight-pull check, then CMG-RRT if needed. Remove the first success and repeat. Ablations: MLP instead of
-   the GNN, a BCE head instead of survival, PointNet features, a tail-aware loss. Baselines: random, two heuristics,
-   ASAP zero-shot and ASAP retrained on our labels.
-5b. **Demo (20 s).** Play `talk/demo.mp4`: a real test assembly, the learned order with p and c, and part 7
-   leaving with a 102° rotation that only CMG-RRT finds.
-6. **Data (45 s).** This answers the professor's feedback. We use real Fusion 360 products and states that are reached
-   by verified, path-checked removals, so every state is reachable. Caveats I say out loud: the sequences come from
-   our planner, not from the dataset; 156 assemblies get stuck; and most test assemblies have small CAD
-   interpenetrations that we tolerate per pair. That gives 41,913 labelled queries over 2,022 assemblies.
-   We fixed the planner adapter first: it never tried the straight pull from the start, and about a fifth of its
-   successes went through parts. The protocol was pre-registered, and the fresh test set of 347 assemblies, half of
-   them large, was evaluated exactly once.
-7. **Main result (60 s).** Bars are total planner time on the test set. GNN-Surv is far below random and 34–39% below
-   both ASAP models (39% below zero-shot, 34% below retrained). Against the simple heuristic "fewest contacts first" it is a tie: 1.055, with a CI that
-   includes 1. Our pre-registered rule therefore says "does not beat". I report that as is.
-8. **Ablations (45 s).** These are test replay numbers. The cost-aware head helps in replay, but not robustly. Same GNN, survival p/c instead of BCE p: 11%
-   less planner time in the main replay, significant after Holm. On the clean subset the CI just touches 1, live it
-   is cheaper only on the typical assembly, and for the MLP it goes the other way. So it is a modest, encoder-dependent
-   effect. GNN vs MLP, PointNet and the tail loss show no detectable difference on
-   test. Lesson: validation favoured the variants we had tuned most, and cross-validation and the test did not confirm
-   them.
-9. **Live (45 s).** We also ran every method live: fresh planner queries, all 347 assemblies, 17,697 full
-   disassemblies with the idle guard. Same verdict. GNN-Surv is 0.915 of fewest contacts, the CI includes 1, so it does
-   not beat it. It is again cheaper than both ASAP models. A ListNet-trained variant looked best live but not in
-   replay. That is a lead for future work, not a result.
-10. **Budget policy (45 s).** The biggest win was not learned. Give every part 3 s first and retry at 30 s only if
-    nothing comes out. Planner time drops 72–79% in replay for every ordering, and about 50% live for the two orderings we ran with it. Live gains less because stuck
-    disassemblies pay the retry and the planner overruns short budgets. Under that policy, learned and heuristic orderings
-    show no detectable difference.
-11. **Latency (30 s).** The ranker costs about 2.5 ms per state on one CPU thread (features included). One avoided
-    timeout pays for about 12,000 calls. Its cost is negligible next to the planner; the question is only whether it
-    orders well.
-12. **Failure analysis (45 s).** Nearly all of the loss against the heuristic comes from 85 states where the model
-    confidently queried a part that then timed out: for the part queried first it predicted 0.90–1.00
-    success and at most 3.7 s cost. These are large
-    assemblies, and the model was trained mostly on 3–8 parts. A plausible cause, which we did not test, is distribution
-    shift; validation had too few large assemblies to show it. These numbers are for one seed (101).
-13. **Negative results (45 s).** The planner adapter was the first bug. A learned collision model "solved" a puzzle by
-    going through the part. 95–98% of successes are straight pulls, so timeouts dominate the cost. Pre-registration is
-    what kept us honest about all of this.
-14. **Summary (30 s).** Cost-aware ordering is cheaper than both ASAP baselines, and cheaper than removability-only
-    ordering in replay (not robustly). It does not beat
-    a contact heuristic on bigger, unseen products. A 3-second first pass saves 72–79% in replay (about half live). Next steps:
-    train on large assemblies and learn per-part budgets from the survival curve.
+1. **Title [10 s].** "Robots that take products apart for recycling have to keep asking a motion planner one
+   question: can this part come out? This talk is about which part to ask about next."
+2. **One question [25 s].** Assembly-by-disassembly: take the CAD model, ask a planner whether a part can leave,
+   remove it if yes, repeat. The planner is CMG-RRT, an open-source SE(3) planner that can rotate parts through tight
+   clearances. Recycling, repair and battery teardown all run this loop.
+3. **Query cost [30 s].** Every query we logged on the training assemblies. 82% are straight pulls that answer in
+   hundredths of a second. 16% hit the 30-second timeout. And a timeout proves nothing: a sampling planner might
+   still find a path. So a timeout is a *censored* observation, not a "no".
+4. **Exact problem [30 s].** The cost of a step is the planner time until the first "yes". Same parts, two orders:
+   30 seconds versus half a second. Classic result: for independent tests, ask in order of p over c, success
+   probability over expected cost. So we need a model that predicts both, handles censoring, and is cheap.
+5. **Landscape [30 s].** Left column: prior learning predicts feasibility. Cebulla and ASAP learn whether a part is
+   removable; PIGINet orders task plans by feasibility. Right column: others learn runtime, but not for disassembly:
+   Odense picks a planner, Run2Survive fits survival models to solver timeouts, Jiang orders collision checks by p
+   over c. This project sits in the empty corner: the pieces existed, the combination had not been tested. I do not
+   claim "a GNN predicts the next removable part"; ASAP does that.
+6. **Feedback [25 s].** The proposal used puzzles and DeepCubeA-style backward rollouts. Following the feedback we
+   moved to 2,022 real Fusion 360 assemblies, states reached by planner-verified disassemblies, a GNN that ranks the
+   next expensive query, and every baseline on the same planner.
+7. **System [25 s].** State to contact graph, a small GINE GNN with 32 thousand parameters, a survival head that
+   gives p and c, order by p over c, then the oracle: straight pull first, CMG-RRT if blocked. Remove the first
+   success and repeat. Each ablation swaps one box.
+8. **Survival head [30 s].** Real predictions. Part A: almost surely solved, in half a second. Part B: 85% success,
+   about 6 seconds. The head predicts a hazard in 8 time bins; an unsolved query only tells the loss "not by 30 s".
+   p is where the curve ends, c is the area under it. Part B actually timed out. Remember that.
+9. **Data [25 s].** 2,022 assemblies, 41,913 labelled queries, 12.6 hours on 10 cores with an idle guard so the
+   timings are clean. Pre-registered protocol; the 347-assembly test set was evaluated once. And the test set is much
+   bigger than training: half of it has 9 to 12 parts.
+10. **Demo [15 s + 13 s video].** Last step of a test assembly: parts 5 and 7 left. The model puts part 7 first,
+    p 0.97. The straight pull is blocked; CMG-RRT finds a path that rotates it by about 100 degrees. Play
+    `talk/demo.mp4`.
+11. **Main result [40 s].** Total planner time on the test set, replay left, fresh live queries right. GNN-Surv is far
+    below random and 34 to 39% below both ASAP models. Against "fewest contacts first" it ties: 1.055 in replay, 0.915
+    live, both confidence intervals include 1. The pre-registered rule says "does not beat", and I report it that way.
+12. **Ablations [30 s].** Left of the dashed line means GNN-Surv is cheaper; blue is significant. It beats random,
+    both ASAPs, and its own cost-blind BCE head, 0.89. That last one does not hold live or for the MLP, so the
+    cost-aware head is a modest effect. GNN vs MLP, PointNet, tail loss: no detectable difference on test.
+13. **Failure [30 s].** Each dot is a test state where GNN-Surv paid more than the heuristic. The blue ones are 85
+    states where it asked about a part that then timed out: 3,153 seconds, almost its whole gap. It had predicted
+    p of at least 0.9. Confident mistakes, mostly on big assemblies.
+14. **Retest [35 s].** Were those timeouts bad luck? A sampling planner is random, so we re-ran every such query three
+    times with new seeds. Only 6% succeed (1% for the timeouts it had predicted as unlikely). So the model really
+    is wrong.
+    Looking closer, it is wrong about one thing: parts whose straight pull is blocked. Even on its own training data
+    it gives them 57% success on average, and 13% succeed.
+15. **Pull-check first [40 s].** That points to the baseline we had not tried. Run the cheap straight-pull check on
+    every part first, and only then the expensive planner. Replayed from the same logged queries: fewest contacts
+    drops 83%, every ordering drops about as much. Only 17 of 2,195 test states need CMG-RRT at all. After this
+    change, learned and heuristic tie again. This is post-hoc and exploratory, but it changes the story: dispatch
+    matters more than order.
+16. **Three checks [35 s].** Cross-validation on train and val only. One: boosted trees on the same features, with
+    no tuning, are as good as the GNN, 0.80 vs 0.87. Two: a positive control. Give the GNN the pull outcome as an
+    input and it drops to 0.13, so the pipeline can learn a real signal. Three: when every query runs the curved
+    planner, costs really vary, and there the cost-aware GNN is 12% cheaper than the heuristic and beats its
+    cost-blind twin. The learning works; the inputs miss what blocks a pull.
+17. **Battery modules [25 s].** The feedback suggested battery modules. These are 8 procedural modules, not real
+    product CAD: tray, holders, cells, bus bars, lid, bolts. Every ordering takes all of them apart. GNN-Surv is half
+    the cost of random and ties fewest contacts, with only 8 modules. Pull-check first removes 96% of the time.
+18. **What failed [30 s].** The planner adapter was the first bug, fixed before training. A learned collision model
+    "solved" a puzzle by going through it, so the oracle stays exact. Validation optimism: the most-tuned variants did
+    not hold up. And dispatch beats ordering: live on validation, checking pulls first halves the planner time.
+19. **Takeaways [25 s].** Cost-aware ordering beats ASAP by a third on a fresh test set. It ties a simple heuristic
+    because it is confidently wrong about blocked parts. The biggest savings are not learned: check all pulls first,
+    then use a short first budget. Next: keep pull-first and use the learned order for the rare hard states, give the
+    model features that see what blocks a pull, and real battery CAD. The QR code links the repo.
 
-Timing check (measured on this file after the phase 4 fixes): the spoken text is about 950 words. At 130 words per minute
-that is about 7.3 min; at 150 wpm, about 6.4 min, plus 13 s of video. That leaves about 3 min for pauses, pointing at figures and the slide
-changes within the 10-minute slot. Rehearse once with a timer. If it runs long, cut item 4 (landscape) to one sentence.
+Backup slides: the 3-second two-pass budget policy, the ranker's cost (2.5 ms per state, 32k parameters; one avoided
+timeout pays for 12,000 calls), and test-set discipline.
 
 ## Likely questions
-1. **"Why doesn't the GNN beat fewest contacts if its predictions are good?"** Its C-index is only 0.67 within a state,
-   and the total is dominated by rare timeouts. A few confident mistakes on large, unseen assemblies cost more than all
-   its small wins (436 cheaper states saved 3,240 s; 85 timeout-first states lost 3,153 s).
-2. **"Isn't the 3-second policy just tuning?"** It was chosen on validation from three pre-listed values. It helps every
-   ordering by the same mechanism, cutting off timeouts, and it is labelled exploratory because it came after
-   pre-registration. It is a planner-usage policy, not a learning result.
-3. **"How do you know the timings are clean?"** An idle guard pauses dispatch while anything else uses the machine.
-   Every query records how busy the machine was, and confounded runs are re-run with the same seed. Only the first
-   clean attempt is reported.
+1. **"Why doesn't the GNN beat fewest contacts if it ranks better on average?"** The total is dominated by rare
+   timeouts. Its within-state C-index is 0.67; a few confident mistakes cost as much as all its small wins (436
+   cheaper states saved 3,240 s; 85 timeout-first states lost 3,153 s).
+2. **"Isn't pull-first tuned on the test set?"** It has no parameters and was not tuned; it is replayed from the same
+   logged queries, so it is labelled post-hoc exploratory. Validation shows the same effect in replay (−74%) and in a
+   fresh live run (−54%).
+3. **"Isn't the 3-second policy just tuning?"** Chosen on validation from three pre-listed values after the
+   pre-registration, so exploratory. It is a restart policy, a classical idea for randomized algorithms (Luby et al.
+   1993; Amato et al. 2025), not a learning result.
+4. **"How do you know the timings are clean?"** An idle guard pauses dispatch while anything else uses the machine,
+   records how busy it was during every query, and re-runs confounded queries with the same seed.
+5. **"What is censored, exactly?"** An unsolved query ran out of budget: the true solve time is longer than 30 s or
+   infinite. The survival likelihood uses exactly "not by 30 s".
+6. **"Why not real battery CAD?"** No public battery-module CAD that downloads without a login was found. The
+   procedural modules test the structure only; the claim stays limited to general mechanical CAD.
+7. **"If trees match the GNN, why a GNN?"** On this data the message passing did not help detectably (GNN vs MLP
+   0.95, n.s.). That is a reported negative result; the cost-aware head and the evaluation are the contribution.
