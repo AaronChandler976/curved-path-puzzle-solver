@@ -3,7 +3,7 @@
 CMPE 258 Deep Learning (Fall 2026, San José State University), Option 1 (train + deploy). Solo project by Aaron Chandler.
 
 **Paper:** [`paper/main.pdf`](paper/main.pdf) · **Talk:** [`talk/main.pdf`](talk/main.pdf) ·
-**Demo video:** VIDEO-LINK (see `reports/campaign/NEEDS_AARON.md`) · **Final results:** [`reports/final_eval/REPORT.md`](reports/final_eval/REPORT.md) ·
+**Demo video:** [youtu.be/K9GC0Rqp0jA](https://youtu.be/K9GC0Rqp0jA) · **Final results:** [`reports/final_eval/REPORT.md`](reports/final_eval/REPORT.md) ·
 **Final audit:** [`reports/final_audit/REPORT.md`](reports/final_audit/REPORT.md)
 
 (The repository name comes from the proposal-stage topic, curved-path puzzles; the project moved to mechanical CAD
