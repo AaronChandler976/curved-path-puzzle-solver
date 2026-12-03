@@ -1,0 +1,160 @@
+% CMPE 258 talk, 4-MINUTE version (Thu Dec 3, 3:10-3:14 PM PT, Zoom, hard cut-off incl. setup).
+% Cut from main.tex (the full 22-slide deck stays as is). Same figures, same numbers, nothing new.
+% Builds with tectonic or pdflatex (both two passes are fine).
+%   cd talk && conda run -n paper tectonic -X compile main_4min.tex
+% Cue notes: talk/speaker_notes_4min.md. Every number is copied from main.tex, whose sources are
+% reports/final_eval/ (test, pre-registered, evaluated once) and reports/final_audit/ (EXPLORATORY).
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[sfdefault,lining]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{FiraMono}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{qrcode}
+
+% ---------------------------------------------------------------- style (same as main.tex)
+\definecolor{ink}{HTML}{1D1D1B}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{muted}{HTML}{8A8985}
+\definecolor{line}{HTML}{ECEBE7}
+\definecolor{blu}{HTML}{2A78D6}
+\definecolor{blul}{HTML}{DCEAF9}
+\definecolor{org}{HTML}{EB6834}
+\definecolor{orgl}{HTML}{FCE5DB}
+\definecolor{aqu}{HTML}{1BAF7A}
+\definecolor{gry}{HTML}{9A9893}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{structure}{fg=blu}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.7em}\begin{minipage}{\textwidth}
+  {\color{blu}\rule{2.2em}{2.5pt}}\\[0.3em]
+  \usebeamerfont{frametitle}\insertframetitle\end{minipage}\vspace*{0.2em}}
+\setbeamertemplate{footline}{%
+  \hfill{\color{muted}\fontsize{7}{8}\selectfont\insertframenumber\,/\,\inserttotalframenumber}\hspace*{1.2em}\vspace*{0.6em}}
+\setbeamersize{text margin left=1.6em,text margin right=1.6em}
+\tikzset{pt/.style={circle,fill=#1,inner sep=3.2pt}}
+\newsavebox{\graphicon}
+\sbox{\graphicon}{\begin{tikzpicture}[scale=0.42]
+ \foreach \i/\x/\y in {1/0/0,2/1.2/0.6,3/2.2/0,4/1.1/-0.8,5/0.1/1.2}{\node[circle,fill=ink2,inner sep=1.6pt,minimum size=0pt] (n\i) at (\x,\y){};}
+ \foreach \a/\b in {1/2,2/3,3/4,4/1,1/5,5/2,2/4}{\draw[ink2,line width=0.7pt] (n\a)--(n\b);}
+\end{tikzpicture}}
+\newcommand{\src}[1]{\par\vfill{\color{muted}\fontsize{6.5}{7.5}\selectfont #1\par}\vspace*{0.7em}}
+\newcommand{\bignum}[2]{{\color{#1}\fontsize{30}{32}\selectfont\bfseries #2}}
+\newcommand{\pill}[2]{\tikz[baseline=(t.base)]\node[fill=#1,text=white,rounded corners=2pt,inner sep=3pt,font=\scriptsize\bfseries](t){#2};}
+\newcommand{\expl}{\pill{org}{EXPLORATORY, post-hoc}}
+\newcommand{\verdict}[2]{\begin{tikzpicture}\node[fill=#1,rounded corners=4pt,inner xsep=10pt,inner ysep=6pt,text=ink,font=\normalsize]{#2};\end{tikzpicture}}
+
+\title{Which part should the planner try next?}
+\author{Aaron Chandler}
+\date{December 3, 2026}
+
+\begin{document}
+
+% ================================================================= 1 title (full name required)
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=east,inner sep=0] at ([xshift=-0.3cm,yshift=-0.3cm]current page.east)
+    {\includegraphics[height=6.0cm]{figures/hero.pdf}};
+  \node[anchor=north west,text width=7.4cm,align=left] at ([xshift=1.1cm,yshift=-1.9cm]current page.north west) {%
+    {\color{blu}\rule{2.6em}{3pt}}\\[0.6em]
+    {\fontsize{26}{30}\selectfont\bfseries Which part should\\ the planner try next?}\\[0.9em]
+    {\large\color{ink2} Cost-aware query ordering for robotic disassembly}\\[2.0em]
+    {\Large\bfseries Aaron Chandler}\\[0.2em]
+    {\small\color{muted} CMPE 258 Deep Learning \textperiodcentered{} SJSU\\Team T02 \textperiodcentered{} Dec 3, 2026}};
+\end{tikzpicture}
+\end{frame}}
+
+% ================================================================= 2 application + why it is hard
+\begin{frame}{Disassembly asks ``can part $i$ come out?'' at every step}
+\begin{columns}[c]
+\column{0.64\textwidth}
+\includegraphics[width=\linewidth]{figures/query_times.pdf}
+\column{0.33\textwidth}
+\bignum{aqu}{0.03 s}\\{\small\color{ink2}median answer (straight pull)}\\[1.2em]
+\bignum{org}{30 s}\\{\small\color{ink2}a timeout, which proves nothing}
+\end{columns}
+\src{29,469 logged planner queries, train+val (straight-pull check, then CMG-RRT, an SE(3) planner with rotations). Recycling, repair, battery teardown.}
+\end{frame}
+
+% ================================================================= 3 landscape
+\begin{frame}{Prior work learns \emph{whether} a part comes out, not \emph{what asking costs}}
+\centering\vspace{0.3em}
+\begin{tikzpicture}[x=1cm,y=1cm,lab/.style={font=\normalsize,align=left,anchor=west}]
+  \fill[blul!55] (6.2,2.2) rectangle (12.8,4.6);
+  \draw[line,line width=1pt] (0,0) rectangle (12.8,4.6);
+  \draw[line,line width=1pt] (6.2,0) -- (6.2,4.6); \draw[line,line width=1pt] (0,2.2) -- (12.8,2.2);
+  \node[font=\small\bfseries,color=ink2] at (3.1,-0.35) {learns feasibility};
+  \node[font=\small\bfseries,color=ink2] at (9.5,-0.35) {learns cost / runtime};
+  \node[font=\small\bfseries,color=ink2,rotate=90,align=center] at (-0.5,1.1) {other\\[-2pt]planning};
+  \node[font=\small\bfseries,color=ink2,rotate=90] at (-0.35,3.4) {disassembly};
+  \node[pt=gry] at (0.4,3.8) {}; \node[lab] at (0.6,3.8) {Cebulla '23: GNN};
+  \node[pt=org] at (0.4,3.0) {}; \node[lab] at (0.6,3.0) {ASAP '24: GNN};
+  \node[pt=gry] at (6.6,1.5) {}; \node[lab] at (6.8,1.5) {Run2Survive '20: censored};
+  \node[pt=gry] at (6.6,0.7) {}; \node[lab] at (6.8,0.7) {Jiang '26: order by $p/c$};
+  \node[pt=blu] at (6.6,3.4) {}; \node[lab,font=\Large\bfseries,color=blu] at (6.8,3.4) {this project};
+\end{tikzpicture}
+\src{Literature check: \texttt{reports/final\_audit/REPORT.md} \S1; references verified in \texttt{paper/refs\_check.md}.}
+\end{frame}
+
+% ================================================================= 4 what we did
+\begin{frame}{What I built: a GNN that predicts success \emph{and} cost}
+\centering\vspace{1.2em}
+\begin{tikzpicture}[>={Stealth[length=2.6mm]},node distance=0.38cm,
+  b/.style={rounded corners=5pt,minimum height=2.1cm,minimum width=1.95cm,align=center,font=\small,line width=1pt},
+  lb/.style={b,draw=line,fill=white}, mb/.style={b,draw=blu,fill=blul}, ob/.style={b,draw=org,fill=orgl}]
+\node[lb] (cad) {\includegraphics[width=1.6cm]{figures/hero.pdf}\\CAD state};
+\node[lb,right=of cad] (g) {\usebox{\graphicon}\\[2pt]contact\\graph};
+\node[mb,right=of g] (gnn) {\bfseries GNN};
+\node[mb,right=of gnn] (head) {\bfseries survival\\\bfseries head\\[2pt]$p_i,\;c_i$};
+\node[mb,right=of head] (ord) {\bfseries try parts\\\bfseries by $p_i/c_i$};
+\node[ob,right=of ord] (orc) {\bfseries planner\\[2pt]{\scriptsize\mdseries CMG-RRT}\\{\scriptsize\mdseries $T=30$ s}};
+\foreach \a/\b in {cad/g,g/gnn,gnn/head,head/ord,ord/orc}{\draw[->,line width=1.3pt,ink2] (\a) -- (\b);}
+\draw[->,line width=1.3pt,aqu] (orc.south) -- ++(0,-0.6) -| node[pos=0.25,below,font=\small,color=ink]{first success: remove the part, repeat} (cad.south);
+\end{tikzpicture}\\[2.4em]
+\begin{tikzpicture}
+\node[rounded corners=4pt,fill=orgl,inner sep=8pt,font=\normalsize] {A timeout is \textbf{censored}: the loss only uses ``not solved by 30 s''};
+\end{tikzpicture}
+\end{frame}
+
+% ================================================================= 5 main result
+\begin{frame}{Test result: beats ASAP and random, ties a simple heuristic}
+\centering
+\includegraphics[width=0.86\linewidth]{figures/totals.pdf}\\[0.2em]
+\verdict{line}{\small vs fewest contacts:\; replay \textbf{1.055} [0.89, 1.26] \textperiodcentered{} live \textbf{0.915} [0.82, 1.02]\; $\Rightarrow$ \textbf{\color{org}no significant win}}
+\src{347 fresh test assemblies, pre-registered, evaluated once. Same planner and 30 s budget for every ordering; 5 seeds per model. \texttt{reports/final\_eval/}.}
+\end{frame}
+
+% ================================================================= 6 insight
+\begin{frame}{Biggest savings were not learned}
+\begin{columns}[c]
+\column{0.6\textwidth}
+\includegraphics[width=\linewidth]{figures/dispatch.pdf}
+\column{0.37\textwidth}
+\expl\\[0.9em]
+\bignum{blu}{$-$72\%}\\{\small\color{ink2}3 s first pass, then 30 s\\(fewest contacts)}\\[1.0em]
+\bignum{blu}{$-$83\%}\\{\small\color{ink2}straight-pull check on every part first (fewest contacts)}
+\end{columns}
+\src{Test replay from the logged queries, fewest-contacts ordering; nothing trained or selected. \texttt{reports/final\_audit/REPORT.md} \S4, \texttt{reports/final\_eval/replay.md}.}
+\end{frame}
+
+% ================================================================= 7 takeaways
+\begin{frame}{Takeaways}
+\begin{columns}[c]
+\column{0.68\textwidth}
+\begin{itemize}\setlength\itemsep{1.4em}
+\item[\color{aqu}\Large$\checkmark$] {\large \textbf{34--39\% cheaper than ASAP} on a fresh test set}
+\item[\color{org}\Large$\times$] {\large \textbf{Ties} ``fewest contacts'': confident timeouts on blocked parts}
+\item[\color{blu}\Large$\rightarrow$] {\large Next: \textbf{pull-check first}, learned order for the hard states}
+\end{itemize}
+\column{0.28\textwidth}\centering
+\qrcode[height=2.6cm]{https://github.com/AaronChandler976/curved-path-puzzle-solver}\\[0.4em]
+{\scriptsize\color{ink2}code, checkpoints, logs}
+\end{columns}
+\end{frame}
+
+\end{document}
