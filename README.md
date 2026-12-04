@@ -58,6 +58,27 @@ disassemblies. Trained models are 5-seed means. Full tables, CIs and tests: `rep
 - A procedural battery-module case study (8 modules, not real CAD): every ordering disassembles all of them;
   pull-first saves 96%.
 
+## Evidence for each function
+Every major function is evaluated with logged metrics or a demo. The paper's Table "Every intervention evaluated on
+the test set" (Sec. IV) puts all ablations and their effects, null results included, in one place.
+
+| function | evidence | where |
+|---|---|---|
+| Oracle: straight-pull pre-check, then CMG-RRT, with path validation | 123 of 124 earlier misses solved; path-invalid successes of the original adapter found and fixed; elk 4 h negative result | [`reports/run04/oracle_v2.md`](reports/run04/oracle_v2.md), [`reports/run04/REPORT.md`](reports/run04/REPORT.md) |
+| Data: states from verified disassemblies, planner labels | 41,913 labelled queries on 2,022 assemblies; frozen split; pre-registration committed before training | [`reports/run04/labels_v2.md`](reports/run04/labels_v2.md), [`docs/PREREG_run05.md`](docs/PREREG_run05.md) |
+| Ranker: GNN with survival head (p and c) | replay and live totals with 95% CIs and Holm-corrected tests; C-index, ECE | [`reports/final_eval/REPORT.md`](reports/final_eval/REPORT.md), [`reports/final_eval/live.md`](reports/final_eval/live.md) |
+| Ablations: GNN vs MLP, survival vs BCE, PointNet, tail loss | all on test, 5 seeds each | [`reports/final_eval/REPORT.md`](reports/final_eval/REPORT.md) |
+| Baselines: random, outside-in, fewest contacts, ASAP zero-shot and retrained, hindsight-optimal | same tables, replay and live | [`reports/final_eval/`](reports/final_eval/) |
+| Live full disassembly | 17,697 runs on 347 test assemblies, none left confounded | [`reports/final_eval/live.md`](reports/final_eval/live.md) |
+| Budget and pull-first dispatch (exploratory) | replay on test, live on validation | [`reports/final_eval/REPORT.md`](reports/final_eval/REPORT.md) §3, [`reports/final_audit/REPORT.md`](reports/final_audit/REPORT.md) §4.1 |
+| Failure analysis | cost breakdown, planner test-retest with new seeds | [`reports/final_eval/failure_analysis.md`](reports/final_eval/failure_analysis.md), [`reports/final_audit/REPORT.md`](reports/final_audit/REPORT.md) |
+| Latency and memory | forward-pass profile per model (the run is flagged confounded by the idle guard; see the file) | [`reports/run05/profile.md`](reports/run05/profile.md) |
+| Working demo | a curved removal in test assembly 01310, rendered from the logged path; demo video | [`experiments/2026-11-26_demo_01310/`](experiments/2026-11-26_demo_01310/), [video](https://youtu.be/K9GC0Rqp0jA) |
+
+**Open-source methods used.** CMG-RRT (WAFR 2026) is the planner inside every compared method, run unmodified through
+our collision adapter and tested on its own (adapter comparison, elk). ASAP (ICRA 2024) is the learned method compared
+directly, zero-shot and retrained. Assemble Them All supplies the data and is not counted as a method.
+
 ## Repository layout
 ```
 src/disasm/oracle/   CMG-RRT adapter (exact union SDF), straight-pull pre-check, oracle v2, path validation
