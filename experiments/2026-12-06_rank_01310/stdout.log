@@ -1,0 +1,26 @@
+{
+ "assembly": "01310",
+ "variant": "gnn_survival",
+ "present": [
+  5,
+  7
+ ],
+ "order": [
+  7,
+  5
+ ],
+ "parts": [
+  {
+   "part": 7,
+   "p": 0.967,
+   "c_s": 1.33,
+   "rank": 1
+  },
+  {
+   "part": 5,
+   "p": 0.904,
+   "c_s": 3.34,
+   "rank": 2
+  }
+ ]
+}
