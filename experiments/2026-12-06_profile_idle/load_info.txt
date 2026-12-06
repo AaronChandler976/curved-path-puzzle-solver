@@ -1,0 +1,20 @@
+=== start ===
+time: 2026-12-06T12:32:16-08:00
+uptime: 12:32:16 up 5 days, 16:14,  1 user,  load average: 0.83, 0.49, 0.26
+nvidia_smi: utilization.gpu [%], memory.used [MiB]
+0 %, 1872 MiB
+power_profile: performance
+git_hash: 28469067f221fcd1ff24bad50059c34acb0527c6
+git_dirty: False
+cmd: scripts/profile_rankers.py --methods experiments/2026-11-24_run05_eval_val/methods.json --val-results experiments/2026-11-25_run05_eval_val_cpu/a/results.json --redmax experiments/2026-11-24_run05_redmax/asap_graphs.jsonl --outdir experiments/2026-12-06_profile_idle --md reports/run05/profile_idle.md
+pid: 1079422
+=== end ===
+time: 2026-12-06T12:36:59-08:00
+uptime: 12:36:59 up 5 days, 16:19,  1 user,  load average: 8.30, 3.54, 1.53
+nvidia_smi: utilization.gpu [%], memory.used [MiB]
+0 %, 6990 MiB
+power_profile: performance
+git_hash: 28469067f221fcd1ff24bad50059c34acb0527c6
+git_dirty: False
+cmd: scripts/profile_rankers.py --methods experiments/2026-11-24_run05_eval_val/methods.json --val-results experiments/2026-11-25_run05_eval_val_cpu/a/results.json --redmax experiments/2026-11-24_run05_redmax/asap_graphs.jsonl --outdir experiments/2026-12-06_profile_idle --md reports/run05/profile_idle.md
+pid: 1079422
