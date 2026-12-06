@@ -1,0 +1,11 @@
+== START 2026-12-06T12:27:09-08:00
+ 12:27:09 up 5 days, 16:09,  1 user,  load average: 0.55, 0.30, 0.15
+utilization.gpu [%], memory.used [MiB]
+0 %, 2042 MiB
+performance
+== END 2026-12-06T12:37:00-08:00
+ 12:37:00 up 5 days, 16:19,  1 user,  load average: 7.87, 3.54, 1.54
+utilization.gpu [%], memory.used [MiB]
+0 %, 1869 MiB
+performance
+exit=126
