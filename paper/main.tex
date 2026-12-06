@@ -5,6 +5,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
@@ -22,8 +23,8 @@
 \maketitle
 
 \begin{abstract}
-% 150--250 words, with the key test numbers from reports/final_eval/ (filled in Phase 5).
-Robotic disassembly for recycling and repair needs removal sequences for real products, and assembly-by-disassembly
+% 150--250 words (trimmed 2026-12-04), with the key test numbers from reports/final_eval/.
+Robotic disassembly for recycling and repair needs removal sequences, and assembly-by-disassembly
 finds them by asking a motion planner, part by part, whether a part can be removed. With a tight-clearance SE(3)
 planner such as CMG-RRT these queries range from hundredths of a second to a 30\,s timeout, so the query order sets
 the planning cost. Prior learned guidance predicts only removability. We instead predict each query's success
@@ -34,10 +35,10 @@ and live (17{,}697 full disassemblies). The cost-aware ranker is 34--39\% cheape
 replay and 9--21\% cheaper live. It is cheaper than removability-only ordering with the same encoder in the main
 replay analysis (ratio 0.887, Holm $p<10^{-6}$), but not robustly across evaluations. It does not beat a
 fewest-contacts heuristic (replay 1.055 [0.887, 1.257], live 0.915 [0.819, 1.015]). The loss comes from a few
-confident timeouts; re-running them with new planner seeds shows they are model errors on parts whose straight pull is
-blocked, not bad luck. A post-hoc audit finds that non-learned dispatch matters more than the learned order: checking a
-straight pull on every part before any CMG-RRT query cuts replayed time by 83\% for every ordering (54\% live on
-validation), and a 3\,s first pass by 72--79\%.
+confident timeouts, which re-runs with new planner seeds show are model errors, not bad luck, on parts whose straight
+pull is blocked. A post-hoc audit finds that non-learned dispatch matters more than the learned order: pull-checking
+every part before any CMG-RRT query cuts replayed time by 83\% for every ordering (54\% live on validation), and a
+3\,s first pass by 72--79\%.
 \end{abstract}
 
 \section{Introduction}
@@ -238,12 +239,51 @@ part our disassembly removed), trained on our labels. \emph{MLP}: the same per-p
 message passing. \emph{BCE} heads predict only $p$ and order by $p$; survival heads order by $p/c$. \emph{Hindsight
 optimal}: the cheapest successful query, a lower bound.
 
+\textbf{Open-source methods used.} We use two recent open-source methods, in different roles. CMG-RRT~\cite{livnat_cmgrrt}
+(WAFR 2026, MIT licence) is the planner inside every compared method, so it is not a row of Table~\ref{tab:main}. We run
+its public code unmodified and test it on its own terms: our exact-SDF adapter against its original learned-SDF
+detector, and its hardest bundled puzzle (Sec.~\ref{sec:fail}, (i), (ii), (iv)). ASAP~\cite{tian2024asap} (ICRA 2024) is
+the learned method we compare directly, with its released weights and retrained on our labels. Assemble Them
+All~\cite{tian2022ata} supplies the data and is not counted as a method. The newer AbD planners of
+Sec.~\ref{sec:related} (SBDP, GLARE, PEEL) replace the whole planner rather than order the queries of a fixed one, so
+they answer a different question and were not run.
+
 \textbf{Metrics.} Primary: total planner time to disassemble, summed over the test set, in \emph{replay} (re-using the
 logged cost of every query, so every ordering is scored on the same planner outcomes) and \emph{live} (fresh queries).
 Co-reported: the per-assembly Hodges--Lehmann (HL) median difference with wins/ties/losses. CIs are bootstrapped over
 assemblies; tests are two-sided Wilcoxon signed-rank tests, Holm-corrected over 11 registered comparisons. The decision
 rule was fixed in advance: GNN-Surv beats the best heuristic (chosen on validation: fewest contacts) only if the ratio-of-totals
 CI lies below 1 \emph{and} the Holm-adjusted test is significant with a negative HL difference.
+
+\subsection{Interventions at a glance}
+Table~\ref{tab:interventions} lists every intervention we evaluated on test and its measured effect, null results
+included. Each row comes from the sections below; rows 1--6 are registered comparisons, rows 7--8 are post-hoc and
+exploratory.
+\begin{table*}[t]
+\centering
+% Sources: reports/final_eval/REPORT.md (rows 1-6, 8), reports/final_eval/live.md (live ratios),
+% reports/final_audit/REPORT.md (row 7). No new numbers: every value also appears in the Experiments section.
+\caption{Every intervention evaluated on the test set (347 assemblies, evaluated once). Ratio of total planner time,
+A/B, with a bootstrap 95\% CI over assemblies (row 5: point estimates); below 1 means A is cheaper.}
+\label{tab:interventions}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.4cm}ll>{\raggedright\arraybackslash}p{3.0cm}}
+\toprule
+& intervention & A / B & replay & live & outcome\\
+\midrule
+1 & learned cost-aware ranker vs open-source ASAP (released weights) & GNN-Surv / ASAP zero-shot & 0.613 [0.517, 0.726] & 0.789 [0.699, 0.880] & A cheaper (Holm $p<0.05$, HL $<0$)\\
+2 & same, ASAP retrained on our labels & GNN-Surv / ASAP retrained & 0.660 [0.543, 0.793] & 0.906 [0.827, 0.994] & A cheaper (Holm $p<0.05$, HL $<0$)\\
+3 & survival ($p/c$) head vs BCE ($p$) head & GNN-Surv / GNN-BCE & 0.887 [0.785, 0.999] & 1.045 [0.955, 1.150] & main replay only; not robust\\
+4 & message passing & GNN-Surv / MLP-Surv & 0.951 [0.831, 1.084] & 1.010 [0.929, 1.091] & no detectable difference\\
+5 & PointNet features; tail-aware loss & GNN-Surv / PN-GNN-Surv; / GNN-Surv-Tail & 0.977; 1.024 & 1.011; 1.058 & no Holm-significant difference\\
+6 & learned order vs best heuristic & GNN-Surv / fewest contacts & 1.055 [0.887, 1.257] & 0.915 [0.819, 1.015] & does not beat (registered rule)\\
+7 & pull-first dispatch (exploratory) & pull-first / per query, fewest contacts & 0.168 [0.118, 0.226] & 0.458 [0.338, 0.576]$^\dagger$ & $-83\%$ replay, every ordering\\
+8 & 3\,s first pass (exploratory) & two-pass / full budget & $-72$ to $-79\%$ & about $-50\%$ & large saving, every ordering replayed\\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $^\dagger$Live on the 250 validation assemblies (Sec.~\ref{sec:audit}).}
+\end{table*}
 
 \subsection{Main result (test, replay and live)}
 \begin{figure}[t]
