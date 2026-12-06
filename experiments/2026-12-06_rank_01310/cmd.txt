@@ -1,0 +1,1 @@
+env -u PYTHONPATH conda run --no-capture-output -n disasm python scripts/rank_assembly.py data/raw/multi_assembly/multi_assembly/01310 --ckpt experiments/2026-11-24_run05_train/gnn_survival/seed101/best.pt --removed 0,1,2,3,4,6
