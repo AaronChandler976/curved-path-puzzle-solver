@@ -119,8 +119,12 @@ Assemblies come from the Assemble Them All / ASAP Fusion 360 dataset (`data/raw/
 [ATA repository](https://github.com/yunshengtian/Assemble-Them-All)). The procedural battery modules of the audit are
 regenerated with `conda run -n battgen python scripts/make_battery_modules.py` (env: `pip install trimesh==4.5.3
 manifold3d==3.0.1`). Labels (`data/labels/pilot_v2/`, 41,913 queries) and processed graphs are not in git because of their
-size. The frozen split `data/splits/v2_split.json` and the test marker are in git. Checkpoints and the split are
-published as the GitHub release v1.1-final (see below).
+size. The frozen split `data/splits/v2_split.json` and the test marker are in git. Checkpoints, the split and the planner
+labels are published as the GitHub release v1.1-final (see below). To get the labels, download `labels_pilot_v2.tar.gz`
+from the release, check it against `SHA256SUMS`, and extract it into `data/labels/pilot_v2/`:
+`mkdir -p data/labels/pilot_v2 && tar -xzf labels_pilot_v2.tar.gz --strip-components=1 -C data/labels/pilot_v2`.
+The labels are derived from the Fusion 360 Gallery Dataset and may be used only for non-commercial research under its
+licence (see `LABELS_LICENSE.md` in the archive); the repository's MIT licence does not cover them.
 
 ## How to run
 Each step writes `experiments/<date>_<name>/` with the command, git hash, load info and logs. Inputs that are not in
