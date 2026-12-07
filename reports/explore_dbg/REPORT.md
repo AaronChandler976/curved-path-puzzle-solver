@@ -72,7 +72,9 @@ Non-learned orderings replayed on the logged labels (6,772 scored states), total
 
 Under pull-first the leak ordering is cheaper only where a free pull exists; in states with no free pull it falls
 back to fewest contacts for the CMG-RRT pass, while the DBG ordering also reorders that pass. This explains why the
-leak row is not the lowest there; it has not been decomposed by state type yet.
+leak row is not the lowest there. Split by state type (`experiments/2026-12-07_explore_dbg/diag_pullfirst_split.json`):
+in the 6,715 states with a free pull, leak 1,091.8 s vs DBG global 1,106.9 s vs fewest contacts 1,359.3 s; in the 57
+states with none, leak = fewest contacts = 2,187.3 s vs DBG global 1,367.1 s (57 states: underpowered).
 
 ### 5-fold group CV (`summary.json`; per-query cost, pooled ratio vs fewest contacts, mean ± sd over seeds 100–102)
 | variant | ratio | per seed (100 / 101 / 102) | folds better than own baseline |
