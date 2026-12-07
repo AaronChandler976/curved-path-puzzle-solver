@@ -84,6 +84,8 @@ def stage_features(a):
     fpath, tpath = os.path.join(a.outdir, "dbg_features.pt"), os.path.join(a.outdir, "timing.jsonl")
     feats = torch.load(fpath, weights_only=False) if os.path.exists(fpath) else {}
     jobs = [(aid, st) for aid, st in sorted(by.items()) if aid not in feats]
+    if a.limit:
+        jobs = jobs[:a.limit]
     print(f"{len(by)} assemblies, {len(jobs)} to do, procs {a.procs}", flush=True)
     errs = 0
     with mp.get_context("spawn").Pool(a.procs) as pool, open(tpath, "a") as tf:
@@ -345,6 +347,7 @@ def main():
     ap.add_argument("stage", choices=["features", "analyze", "cv"])
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--procs", type=int, default=8)
+    ap.add_argument("--limit", type=int, default=0, help="features: only the first N assemblies (smoke test)")
     ap.add_argument("--seeds", default="100,101,102")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--variants", default="gbdt_pc,gbdt_pc_dbg,gbdt_pc_dbglocal,gnn_survival,gnn_survival_dbg,"
