@@ -1,0 +1,20 @@
+{
+ "n_states": {
+  "free_pull": 6715,
+  "no_free_pull": 57
+ },
+ "totals_s": {
+  "dbg_global/perquery/free_pull": 10052.4,
+  "dbg_global/perquery/no_free_pull": 1333.8,
+  "dbg_global/pullfirst/free_pull": 1106.9,
+  "dbg_global/pullfirst/no_free_pull": 1367.1,
+  "fewest_contacts/perquery/free_pull": 18255.8,
+  "fewest_contacts/perquery/no_free_pull": 2165.7,
+  "fewest_contacts/pullfirst/free_pull": 1359.3,
+  "fewest_contacts/pullfirst/no_free_pull": 2187.3,
+  "leak_pre_free_first/perquery/free_pull": 1091.8,
+  "leak_pre_free_first/perquery/no_free_pull": 2165.7,
+  "leak_pre_free_first/pullfirst/free_pull": 1091.8,
+  "leak_pre_free_first/pullfirst/no_free_pull": 2187.3
+ }
+}
