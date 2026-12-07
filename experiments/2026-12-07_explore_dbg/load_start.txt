@@ -1,0 +1,4 @@
+ 20:29:23 up 6 days, 11 min,  1 user,  load average: 1.36, 0.56, 0.26
+utilization.gpu [%], memory.used [MiB]
+0 %, 721 MiB
+performance
