@@ -1,0 +1,84 @@
+{
+ "n_graphs": 6897,
+ "n_queries": 29469,
+ "free_rate": 0.8188944314364247,
+ "auc": {
+  "any_min": 0.8773364600996436,
+  "near_min": 0.7434079227790964,
+  "any_cn": 0.628881790959168,
+  "near_cn": 0.5643043735378223,
+  "any_+z": 0.6826492802173145,
+  "n_free_dirs": 0.8650021300932436,
+  "hand_ncont (fewest first)": 0.7370051345542804,
+  "hand_contact_frac": 0.6745083432042509
+ },
+ "any_min<=0.0": {
+  "predicted_free": 19338,
+  "precision": 0.9693866997621264,
+  "recall": 0.7768108735289242
+ },
+ "any_min<=0.01": {
+  "predicted_free": 22680,
+  "precision": 0.9431216931216931,
+  "recall": 0.8863749378418697
+ },
+ "any_min<=0.05": {
+  "predicted_free": 25037,
+  "precision": 0.899908135958781,
+  "recall": 0.9336565556108072
+ },
+ "n_scored_states": 6772,
+ "totals_s": {
+  "dbg_global/perquery": 11386.3,
+  "dbg_global/perquery_b3": 4177.2,
+  "dbg_global/pullfirst": 2474.0,
+  "dbg_global/pullfirst_b3": 2792.5,
+  "dbg_local/perquery": 17036.1,
+  "dbg_local/perquery_b3": 5227.9,
+  "dbg_local/pullfirst": 2971.1,
+  "dbg_local/pullfirst_b3": 3168.6,
+  "fewest_contacts/perquery": 20421.4,
+  "fewest_contacts/perquery_b3": 5998.7,
+  "fewest_contacts/pullfirst": 3546.6,
+  "fewest_contacts/pullfirst_b3": 3764.2,
+  "leak_pre_free_first/perquery": 3257.4,
+  "leak_pre_free_first/perquery_b3": 3549.9,
+  "leak_pre_free_first/pullfirst": 3279.1,
+  "leak_pre_free_first/pullfirst_b3": 3496.7,
+  "optimal/perquery": 980.3,
+  "optimal/perquery_b3": 980.3,
+  "optimal/pullfirst": 1018.0,
+  "optimal/pullfirst_b3": 1018.0,
+  "random/perquery": 42701.9,
+  "random/perquery_b3": 8455.3,
+  "random/pullfirst": 4278.3,
+  "random/pullfirst_b3": 4477.1
+ },
+ "ratio_vs_fewest/perquery": {
+  "random": 2.091,
+  "optimal": 0.048,
+  "fewest_contacts": 1.0,
+  "dbg_global": 0.558,
+  "dbg_local": 0.834,
+  "leak_pre_free_first": 0.16
+ },
+ "ratio_vs_fewest/pullfirst": {
+  "random": 1.206,
+  "optimal": 0.287,
+  "fewest_contacts": 1.0,
+  "dbg_global": 0.698,
+  "dbg_local": 0.838,
+  "leak_pre_free_first": 0.925
+ },
+ "timing": {
+  "engine": [
+   "embree"
+  ],
+  "assemblies": 1675,
+  "dbg_build_s_total": 26.7,
+  "dbg_build_s_median": 0.01129620400024578,
+  "dbg_state_ray_s_total": 6.4,
+  "logged_precheck_s_total": 7695.9,
+  "note": "feature times were measured in a pool of --procs workers; pre-check times are the logged label times (10 planner workers, idle-guarded)"
+ }
+}
