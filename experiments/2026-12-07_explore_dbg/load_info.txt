@@ -1,0 +1,20 @@
+=== cv_start ===
+time: 2026-12-06T20:30:56-08:00
+uptime: 20:30:56 up 6 days, 13 min,  1 user,  load average: 1.63, 0.99, 0.46
+nvidia_smi: utilization.gpu [%], memory.used [MiB]
+0 %, 721 MiB
+power_profile: performance
+git_hash: 70fae87ade6535be5180cd6d1cc5fcaf2cc89ec6
+git_dirty: True
+cmd: scripts/explore_dbg.py cv --outdir experiments/2026-12-07_explore_dbg --device cuda
+pid: 1200633
+=== cv_end ===
+time: 2026-12-06T20:42:58-08:00
+uptime: 20:42:58 up 6 days, 25 min,  1 user,  load average: 2.22, 3.52, 2.48
+nvidia_smi: utilization.gpu [%], memory.used [MiB]
+21 %, 890 MiB
+power_profile: performance
+git_hash: 70fae87ade6535be5180cd6d1cc5fcaf2cc89ec6
+git_dirty: True
+cmd: scripts/explore_dbg.py cv --outdir experiments/2026-12-07_explore_dbg --device cuda
+pid: 1200633
