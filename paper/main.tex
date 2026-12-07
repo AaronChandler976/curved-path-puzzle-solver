@@ -435,6 +435,21 @@ the logged pull outcome as an extra input (a deliberate label leak) reaches 0.13
 can exploit a strong signal. When every query runs CMG-RRT (the secondary configuration, where costs vary most),
 GNN-Surv trained on those labels reaches 0.883 ($\pm$0.017) against 0.934 for the same GNN with a BCE head.
 
+\textbf{Closing the blind spot: directional-blocking features} (exploratory, added after the test, train+val CV
+only; \texttt{reports/explore\_dbg/REPORT.md}). Our edge features keep one \emph{mean} away direction per contact, so
+opposing contacts cancel and parts that block without touching are invisible. We added a ray-cast directional
+blocking graph in the spirit of \cite{wilson1994geometric} and the static blocking graph of SBDP \cite{lei2025sbdp}:
+512 surface samples per part are cast along the six axes against every other part once per assembly, and along the
+state's mean contact normal per state; per part we record the fraction of blocked rays per direction for any hit
+(global) and for hits within 0.02 of the surface (local, i.e.\ at a contact). Building it for all 1{,}675 train+val
+assemblies took 33\,s (median 11\,ms per assembly), against 7{,}696\,s of logged pull checks. Without training, the
+fewest-blocked-rays score predicts a free pull with ROC AUC 0.877 (contact count: 0.737), and ordering by it costs
+0.558 of fewest contacts. In the same CV (3 seeds), the features take trees from 0.798 to 0.378 ($\pm$0.011) and
+GNN-Surv from 0.889 to 0.512 ($\pm$0.042; 0.500 with blocking edges), better than each baseline in every seed and fold.
+Local blocking alone gives trees 0.613, so most of the gain needs non-touching blockers. A rule fixed before the run
+allowed one test evaluation only if GNN-Surv with these features reached 0.50; it reached 0.512, so we did not
+evaluate on test.
+
 \textbf{Battery-module case study.} We generated eight parametric battery-module-like assemblies (8--12 parts: tray,
 cell holders, cylindrical cells, bus bars, lid, bolts; \texttt{scripts/make\_battery\_modules.py}); they are not real
 product CAD. Live, every ordering disassembled all eight. GNN-Surv (5 seeds) cost 0.446 of random and 0.930 [0.535, 1.425]
@@ -495,8 +510,8 @@ same encoder in the main replay analysis, but not robustly across evaluations or
 contact heuristic on larger, unseen products; in replay a few confident timeouts account for most of the loss. An
 untrained dispatch saved far more: checking straight pulls on every part first removes 83\% of replayed cost, and a short
 first budget 72--79\%. Next steps are to keep pull-first dispatch and apply the learned order only to the rare states
-that need the curved planner, to give the model features that see what blocks a pull (the CMG-RRT-only check suggests
-cost modelling helps where costs vary), to learn per-part budgets from the predicted survival curve, and to evaluate on
+that need the curved planner, to confirm on fresh assemblies that directional-blocking features, which halved cost in
+cross-validation, close the blind spot (the CMG-RRT-only check suggests cost modelling helps where costs vary), to learn per-part budgets from the predicted survival curve, and to evaluate on
 real battery-module CAD.
 
 \bibliographystyle{IEEEtran}
