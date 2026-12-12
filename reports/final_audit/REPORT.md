@@ -31,7 +31,7 @@ and *what it is used for*.
 | work | learns | used for | models query cost / timeouts? |
 |---|---|---|---|
 | Assemble Them All (Tian et al., SIGGRAPH Asia 2022) | nothing (physics-based AbD) | data source | no |
-| Cebulla et al. (ICRA 2023); Cebulla dissertation (KIT, published 2025-11) | GNN removability | order AbD removal tests | no (counts failed tests) |
+| Cebulla et al. (ICRA 2023); Cebulla dissertation (KIT, published 2025-11) | GNN removability | order AbD removal tests | no (ranks by p only; reports total and failed removal tests and total time; fixed fast-directional-then-RRT test schedule, but no per-test cost model, no timeouts/censoring; dissertation Sec. 3.6 checked 2026-12-12, same results) |
 | ASAP (Tian et al., ICRA 2024) | GNN next removable part | guide AbD tree search | no |
 | SBDP (Lei et al., AAAI 2025) | nothing | translation before rotation, blocking-graph heuristics | no |
 | GLARE (Harlacher & Friedrich, arXiv 2609.17263, Sep 2026) | geometric relations | geometric-symbolic disassembly planning | no (reports planning time) |
