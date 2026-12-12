@@ -1,7 +1,7 @@
-# Cue notes, 3-minute makeup talk (`main_3min.tex`, 5 slides)
+# Cue notes, 3-minute makeup talk (`main_3min.tex`, 7 slides)
 
-Makeup presentation, Team T02, on Zoom with screen share. Assume the 3 minutes include setup and the cut-off is hard,
-so aim for **2:30 of talking**, which leaves about 30 s to share the screen.
+Makeup presentation, Team T02, on Zoom with screen share. Assume the 3 minutes include setup and the cut-off is hard.
+Aim for **about 2:45 of talking**. Seven slides is a lot for 3 minutes, so move on as soon as the one idea is said.
 
 These are cues, not a script (reading is graded). Look at the picture, say the idea in your own words, and point at
 the one number. Every number is already on the slide.
@@ -11,23 +11,30 @@ click away.
 
 | # | Slide | Time | Cues |
 |---|-------|------|------|
-| 1 | Title | 0:10 | Name. Robots taking products apart. One question: which part to ask about next |
-| 2 | Every step asks | 0:30 | Loop: ask planner "can part *i* come out?", remove, repeat. Recycling, repair, batteries. Median answer 0.03 s. Timeout 30 s, ~1,000x more, and proves nothing |
-| 3 | What is new | 0:40 | Left box: Cebulla, ASAP already use a GNN for *whether*, rank by p. New: also predict **cost c**, timeout = **censored** ("not by 30 s"). Try parts by p over c. Ask, remove, repeat |
-| 4 | Test result | 0:40 | Fresh 347-assembly test set, pre-registered, run once. Far below random, well below ASAP. Vs fewest contacts the CIs include 1: **no significant win**. Say it plainly |
-| 5 | Takeaways | 0:30 | Beats ASAP (34-39% replay, 9-21% live). Ties the heuristic: confident timeouts on blocked parts. Biggest saving not learned: 3 s first pass, -72%, exploratory. Next: pull-check first. QR = code. "Thank you" |
+| 1 | Title | 0:08 | Name. Robots taking products apart, e.g. a battery module. Which part do you try next? |
+| 2 | Disassembly | 0:20 | One part at a time: bolts, lid, bus bar. Each step asks "can this part come out?" Cheapest test: **straight pull**, slide along an axis, check collisions. 0.03 s, works 82% of the time |
+| 3 | Blocked | 0:25 | Pull blocked (bus bar on top). Then the **oracle** calls **CMG-RRT**, a motion planner that can rotate the part. Sometimes finds a curved path (2%). Often times out at 30 s (16%), and a timeout proves nothing |
+| 4 | Order matters | 0:25 | Each step stops at the first part that comes out. Bad order: two timeouts first, 60 s. Good order: 0.03 s. Time is spent on the parts you try *before* the right one. Five orderings: random, fewest contacts, ASAP, mine, hindsight best |
+| 5 | What's new | 0:30 | Prior GNNs (Cebulla, ASAP) predict *whether*, rank by p. Mine also predicts **cost** c and ranks by p over c. **Censored**: a timeout only says "not by 30 s", so the loss uses only that, never "impossible" |
+| 6 | Test result | 0:25 | Fresh 347-assembly test set, pre-registered, run once. Beats random and ASAP. Vs fewest contacts the CIs include 1: **no significant win**. Say it plainly |
+| 7 | Pull-first | 0:30 | Exploratory. Try every straight pull before any planner run: -83% for fewest contacts. GNN still ties. Not my idea: Cebulla checks fixed directions first, SBDP tries translations first. Next: blocking-direction features, 0.889 to 0.512, cross-validation only. "Thank you" |
 
-Total: 2:30.
+Total: 2:43.
 
 ## If you run long
-- Slide 3: one sentence ("prior work learns whether a part comes out, I also learn what asking costs").
-- Slide 5: skip the -72% line.
+- Slide 4: skip the list of orderings, just say "I compare five orderings".
+- Slide 7: say only the -83% and "next: blocking features".
 
 ## Numbers to know cold (if asked)
 - Test ratio vs fewest contacts: replay 1.055 [0.89, 1.26], live 0.915 [0.82, 1.02].
-- Vs ASAP live: 0.789 (zero-shot), 0.906 (retrained).
+- Vs ASAP: 34-39% cheaper in replay, 9-21% live (live ratios 0.789 zero-shot, 0.906 retrained).
 - Why it ties: 85 test states where the model queried a timeout first cost +3,153 s, almost its whole gap.
+- Pull-first (test replay, exploratory): fewest contacts 7,202 s to 1,207 s (0.168); GNN 7,595 s to 1,188 s; GNN vs
+  fewest contacts under pull-first 0.984 [0.81, 1.18]. Live on 250 validation assemblies: 0.458 of per-query time.
+  Only 17 of 2,195 test states have no free straight pull.
+- Blocking features (cross-validation on train+val only, no test run): GNN 0.889 to 0.512 of fewest contacts' time;
+  untrained fewest-blocked-rays order 0.558 (0.698 under pull-first).
 - Survival vs BCE head: 0.89 in replay, but not live and not for the MLP, so not robust.
-- Two-pass budget: about -50% live, -72% to -79% replay. Exploratory.
 - Cebulla 2023 counts all removal tests and reports total time, but has no per-test cost model and no timeouts.
 - Ranker: 2.5 ms per state, 32k parameters.
+- The module pictures are a procedural battery module from the repo's generator, not real product CAD.
