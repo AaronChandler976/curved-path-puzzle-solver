@@ -18,8 +18,8 @@ bookkeeping, MLP (same features, no message passing), ASAP's GNN, and our GNN
 with a BCE-only head versus the cost-aware survival head.
 Data: Fusion 360-derived assemblies from Assemble Them All / ASAP.
 Novelty: ASAP and Cebulla 2023 predict removability and rank by it alone (Cebulla
-counts all removal tests and reports total time, but has no per-test cost model
-or timeouts). Never say Cebulla ignores time or counts only failed tests. We model
+counts all removal tests and reports total time; it tests fixed directions before
+RRT, but has no learned per-test cost model or timeouts). Never say Cebulla ignores time or counts only failed tests. We model
 query cost and timeouts. Never describe "a GNN predicts the next removable part"
 as our contribution.
 
