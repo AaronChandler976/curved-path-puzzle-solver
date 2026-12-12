@@ -35,6 +35,9 @@ Total: 2:43.
 - Blocking features (cross-validation on train+val only, no test run): GNN 0.889 to 0.512 of fewest contacts' time;
   untrained fewest-blocked-rays order 0.558 (0.698 under pull-first).
 - Survival vs BCE head: 0.89 in replay, but not live and not for the MLP, so not robust.
+- If asked "is cost-aware ordering new?": not in general. Bradley & Roy (CoRL 2022) order task-and-motion-planning
+  queries by learned success and cost, without censored timeouts; Jiang 2026 orders checks by p/c. New here is doing
+  it for disassembly queries with censored timeouts.
 - Cebulla 2023 counts all removal tests and reports total time, but has no per-test cost model and no timeouts.
 - Ranker: 2.5 ms per state, 32k parameters.
 - The module pictures are a procedural battery module from the repo's generator, not real product CAD.
