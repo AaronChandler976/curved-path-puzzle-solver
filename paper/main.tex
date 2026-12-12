@@ -51,7 +51,7 @@ uneven: on our data the median query of a random validation sample took 0.04\,s 
 and a failure does not prove that the part is stuck. The order in which parts are queried therefore decides most of
 the planning time.
 
-Learned AbD guidance so far predicts \emph{removability} and counts tests~\cite{cebulla2023,tian2024asap}. That is the
+Learned AbD guidance so far predicts \emph{removability} and ranks parts by it alone~\cite{cebulla2023,tian2024asap}; Cebulla et al.\ count all removal tests and also report total planning time, but no ranking weighs a test by its expected cost. That is the
 right target when tests cost the same. They do not here: the expected time to the first success depends on how
 long each query takes and on how often it times out. We therefore predict, for every remaining part, the full
 distribution of the planner's time to success with a censoring-aware survival head on a graph neural network, and
@@ -90,13 +90,13 @@ training check and a procedural battery-module case study locate where learning 
 \textbf{Assembly-by-disassembly and learned part ordering.}
 Assemble Them All~\cite{tian2022ata} plans assembly by disassembling real CAD assemblies with a physics-based
 planner and released a large Fusion~360 benchmark, which our data comes from. Cebulla et al.~\cite{cebulla2023} showed
-that a GNN predicting each part's removability can reorder the removal tests of AbD and cut failed attempts. ASAP~\cite{tian2024asap}
+that a GNN predicting each part's removability can reorder the removal tests of AbD, cutting the total number of tests and the total planning time. ASAP~\cite{tian2024asap}
 guides a disassembly tree search with a GNN (PointNet~\cite{qi2017pointnet} part features and GATv2~\cite{brody2022gatv2}
 layers) trained on simulator labels, and adds gravitational stability. GRACE~\cite{atad2023} and graph-transformer~\cite{ma2022graphtransformer}
 models predict sequences step by step. Non-learned AbD planners speed up search with blocking-graph heuristics that try translations before
 rotations~\cite{lei2025sbdp}, learned geometric relations with a symbolic planner~\cite{harlacher2026glare}, or many
 planners run in parallel over the parts~\cite{bayraktar2026peel}. The learned methods learn \emph{whether} a part comes
-out and count tests. None of them models \emph{how long} a test takes or treats a planner timeout as a censored
+out and rank parts by that probability alone. Cebulla et al.\ do measure total planning time, but none of them models \emph{how long} an individual test takes or treats a planner timeout as a censored
 observation, and their testers are physics simulators or sampling planners without a learned cost model.
 
 \textbf{Tight-clearance motion planning.} CMG-RRT~\cite{livnat_cmgrrt} plans the separation of tightly fitting parts by
