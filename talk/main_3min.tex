@@ -176,11 +176,11 @@ Cheapest check, the \textbf{straight pull}: slide the part along an axis and tes
 \includegraphics[width=\linewidth]{figures/dispatch.pdf}
 \column{0.42\textwidth}
 \expl\\[0.5em]
-\bignum{blu}{$-$83\%}\\{\small\color{ink2}fewest contacts, 7,202 s $\to$ 1,207 s (test replay); GNN still ties it}\\[0.7em]
-{\small\color{ink2}Not new: Cebulla's tester checks fixed directions first; SBDP '25 tries translations before rotations.}\\[0.7em]
+\bignum{blu}{$-$83\%}\\{\small\color{ink2}same fewest-contacts order, pull-first vs per-query dispatch: 7,202 s $\to$ 1,207 s (test replay); GNN still ties it}\\[0.4em]
+{\small\color{ink2}Not new: Cebulla's tester checks fixed directions first; SBDP '25 tries translations before rotations.}\\[0.4em]
 {\small\textbf{Next:} blocking-direction features, GNN 0.889 $\to$ 0.512 of fewest contacts' time}\\[0.2em]\cv
 \end{columns}
-\src{Pull-first, GNN vs fewest contacts: 0.984 [0.81, 1.18]. Live check on 250 validation assemblies: 0.458 of per-query time. \texttt{reports/final\_audit/}, \texttt{reports/explore\_dbg/}.}
+\src{Pull-first, GNN vs fewest contacts: 0.984 [0.81, 1.18]. Live check on 250 validation assemblies: 0.458 of per-query time. $-$83\%: \texttt{reports/final\_audit/REPORT.md} \S4.1. Blocking features: \texttt{reports/explore\_dbg/REPORT.md}.}
 \end{frame}
 
 \end{document}
