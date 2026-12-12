@@ -93,7 +93,7 @@ planner and released a large Fusion~360 benchmark, which our data comes from. Ce
 that a GNN predicting each part's removability can reorder the removal tests of AbD, cutting the total number of tests and the total planning time. Their tester runs a fast check along fixed directions on every part before falling back to RRT, a fixed cheap-first schedule rather than a learned cost per test. ASAP~\cite{tian2024asap}
 guides a disassembly tree search with a GNN (PointNet~\cite{qi2017pointnet} part features and GATv2~\cite{brody2022gatv2}
 layers) trained on simulator labels, and adds gravitational stability. GRACE~\cite{atad2023} and graph-transformer~\cite{ma2022graphtransformer}
-models predict sequences step by step. Non-learned AbD planners speed up search with blocking-graph heuristics that try translations before
+models predict sequences step by step. End-to-end learning without an oracle is not yet a substitute: on 2,789 objects derived from the Assemble Them All data, a model that predicts the order and 6-DoF trajectories from point clouds and manuals succeeds in simulation 13.6\% of the time, even with gravity and friction switched off~\cite{li2026assemblybench}. Non-learned AbD planners speed up search with blocking-graph heuristics that try translations before
 rotations~\cite{lei2025sbdp}, learned geometric relations with a symbolic planner~\cite{harlacher2026glare}, or many
 planners run in parallel over the parts~\cite{bayraktar2026peel}. The learned methods learn \emph{whether} a part comes
 out and rank parts by that probability alone. Cebulla et al.\ do measure total planning time, but none of them models \emph{how long} an individual test takes or treats a planner timeout as a censored
@@ -105,7 +105,7 @@ query can take from milliseconds to the full budget, which is what makes query o
 
 \textbf{Predicting planner cost and feasibility.} Odense et al.~\cite{odense2022} predict the runtime of sampling-based planners with a
 GNN to pick a planner from a portfolio. PIGINet~\cite{yang2023piginet} predicts the feasibility of task plans and
-refines them in that order, which is the removability-only analogue in task and motion planning. In algorithm
+refines them in that order, which is the removability-only analogue in task and motion planning. Closest to our objective, Bradley and Roy~\cite{bradley2022guide} learn each planner stream's success probability and its costs on success and on failure, and guide task and motion planning search by the resulting expected cost; they treat neither timeouts as censored nor assembly queries. In algorithm
 selection, Run2Survive~\cite{tornede2020run2survive} fits survival models to censored solver runtimes, the same
 treatment of timeouts that we use, to choose a solver rather than to order queries. Jiang et al.~\cite{jiang2026checkorder} order narrow-phase collision checks by an
 expected-time criterion with learned priors, one level below our queries. We bring cost prediction to the AbD test
