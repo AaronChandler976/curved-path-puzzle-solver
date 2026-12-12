@@ -1,9 +1,11 @@
-% CMPE 258 talk, 3-MINUTE version (makeup presentation, Zoom).
-% Cut from main_4min.tex (which stays as is): 5 slides, same figures, same numbers, nothing new.
+% CMPE 258 talk, 3-MINUTE version (makeup presentation, Zoom), revised 2026-12-12 to Aaron's outline.
+% The 4-minute deck (main_4min.tex) and the full deck (main.tex) stay as they are. 7 slides, about 2:45 of talking.
+% New illustrations (partial, steps, blocked) come from scripts/talk_3min_figures.py; every number is copied from
+% paper/main.tex, whose sources are reports/final_eval/ (test, pre-registered, evaluated once) and
+% reports/final_audit/ + reports/explore_dbg/ (EXPLORATORY).
 % Builds with tectonic or pdflatex:
 %   cd talk && conda run -n paper tectonic -X compile main_3min.tex
-% Cue notes: talk/speaker_notes_3min.md. Numbers come from main.tex / paper/main.tex, sources
-% reports/final_eval/ (test, pre-registered, evaluated once) and reports/final_audit/ (EXPLORATORY).
+% Cue notes: talk/speaker_notes_3min.md.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage[sfdefault,lining]{FiraSans}
 \renewcommand{\familydefault}{\sfdefault}
@@ -48,9 +50,10 @@
 \newcommand{\expl}{\pill{org}{EXPLORATORY, post-hoc}}
 \newcommand{\verdict}[2]{\begin{tikzpicture}\node[fill=#1,rounded corners=4pt,inner xsep=10pt,inner ysep=6pt,text=ink,font=\normalsize]{#2};\end{tikzpicture}}
 
-\title{Which part should the planner try next?}
+\newcommand{\cv}{\pill{org}{EXPLORATORY, cross-validation only, no test run}}
+\title{Cost-aware query ordering for robotic disassembly}
 \author{Aaron Chandler}
-\date{December 2026}
+\date{}
 
 \begin{document}
 
@@ -58,75 +61,125 @@
 {\setbeamertemplate{footline}{}
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=east,inner sep=0] at ([xshift=-0.3cm,yshift=-0.3cm]current page.east)
-    {\includegraphics[height=6.0cm]{figures/hero.pdf}};
-  \node[anchor=north west,text width=7.4cm,align=left] at ([xshift=1.1cm,yshift=-1.9cm]current page.north west) {%
+  \node[anchor=east,inner sep=0] at ([xshift=-0.6cm,yshift=0cm]current page.east)
+    {\includegraphics[height=6.6cm]{figures/partial.png}};
+  \node[anchor=north west,text width=8.6cm,align=left] at ([xshift=1.1cm,yshift=-2.1cm]current page.north west) {%
     {\color{blu}\rule{2.6em}{3pt}}\\[0.6em]
-    {\fontsize{26}{30}\selectfont\bfseries Which part should\\ the planner try next?}\\[0.9em]
-    {\large\color{ink2} Cost-aware query ordering for robotic disassembly}\\[2.0em]
+    {\raggedright\hyphenpenalty=10000\fontsize{24}{29}\selectfont\bfseries Cost-aware query\\ ordering for robotic\\ disassembly\par}\vspace{2.2em}
     {\Large\bfseries Aaron Chandler}\\[0.2em]
-    {\small\color{muted} CMPE 258 Deep Learning \textperiodcentered{} SJSU\\Team T02 \textperiodcentered{} December 2026}};
+    {\small\color{muted} CMPE 258 Deep Learning \textperiodcentered{} SJSU}};
 \end{tikzpicture}
 \end{frame}}
 
-% ================================================================= 2 problem
-\begin{frame}{Disassembly asks ``can part $i$ come out?'' at every step}
-\begin{columns}[c]
-\column{0.64\textwidth}
-\includegraphics[width=\linewidth]{figures/query_times.pdf}
-\column{0.33\textwidth}
-\bignum{aqu}{0.03 s}\\{\small\color{ink2}median answer (straight pull)}\\[1.2em]
-\bignum{org}{30 s}\\{\small\color{ink2}a timeout, which proves nothing}
+% ================================================================= 2 disassembly + straight pull
+\begin{frame}{Disassembly: take parts out one at a time}
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.6mm]}]
+\foreach \i/\t in {1/pull the bolts,2/pull the lid,3/pull a bus bar}{
+  \node[inner sep=0] (s\i) at (4.3*\i,0) {\includegraphics[height=3.2cm]{figures/steps_\i.png}};
+  \node[below=2pt of s\i,font=\small,color=ink2] {\i.\ \t};}
+\draw[->,line width=1.2pt,gry] ([xshift=2pt]s1.east) -- ([xshift=-2pt]s2.west);
+\draw[->,line width=1.2pt,gry] ([xshift=2pt]s2.east) -- ([xshift=-2pt]s3.west);
+\end{tikzpicture}\\[0.5em]
+\begin{columns}[t]
+\column{0.58\textwidth}
+{\large Each step asks: \textbf{can this part come out?}}\\[0.5em]
+Cheapest check, the \textbf{straight pull}: slide the part along an axis and test for collisions.
+\column{0.36\textwidth}
+\bignum{aqu}{0.03 s}\\{\small\color{ink2}median answer; a straight pull frees the part in 82\% of queries}
 \end{columns}
-\src{29,469 logged planner queries, train+val (straight-pull check, then CMG-RRT, an SE(3) planner with rotations). Recycling, repair, battery teardown.}
+\src{Illustration: a procedural battery module (\texttt{scripts/talk\_3min\_figures.py}), not product CAD. Numbers: 29,469 logged planner queries, train+val.}
 \end{frame}
 
-% ================================================================= 3 what is new + method
-\begin{frame}{New: learn what each question \emph{costs}, not only its answer}
-\centering\vspace{0.6em}
+% ================================================================= 3 blocked -> oracle + CMG-RRT
+\begin{frame}{If the straight pull is blocked, call a motion planner}
+\begin{columns}[c]
+\column{0.30\textwidth}\centering
+\includegraphics[height=3.6cm]{figures/blocked.png}\\
+{\small\color{ink2}bus bar in the way: blocked}
+\column{0.30\textwidth}\centering
+\includegraphics[height=3.6cm]{figures/hero.pdf}\\
+{\small\color{ink2}curved path with rotations}
+\column{0.36\textwidth}
+{\small The \textbf{oracle}: straight pull, then \textbf{CMG-RRT} (an SE(3) motion planner), budget 30 s}\\[1.0em]
+\bignum{blu}{2\%}\\{\small\color{ink2}of queries: CMG-RRT finds a path}\\[0.6em]
+\bignum{org}{16\%}\\{\small\color{ink2}time out at 30 s, which proves nothing}
+\end{columns}
+\src{Right image: a logged CMG-RRT path from test assembly 01310. Fractions from 29,469 logged queries, train+val.}
+\end{frame}
+
+% ================================================================= 4 ordering: why + types
+\begin{frame}{Order matters: each step stops at the first part that comes out}
+\begin{columns}[c]
+\column{0.56\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  q/.style={draw=white,line width=1pt,minimum height=0.75cm,font=\small\bfseries,text=white,inner sep=0}]
+  \node[anchor=west,font=\small\bfseries,color=ink2] at (0,1.55) {bad order};
+  \node[q,fill=org,minimum width=2.6cm,anchor=west] (a) at (0,0.9) {timeout 30 s};
+  \node[q,fill=org,minimum width=2.6cm,anchor=west] (b) at (a.east) {timeout 30 s};
+  \node[q,fill=aqu,minimum width=0.7cm,anchor=west] (c) at (b.east) {\checkmark};
+  \node[anchor=west,font=\small,color=ink] at (c.east) {\;60 s};
+  \node[anchor=west,font=\small\bfseries,color=ink2] at (0,-0.15) {good order};
+  \node[q,fill=aqu,minimum width=0.7cm,anchor=west] (d) at (0,-0.8) {\checkmark};
+  \node[anchor=west,font=\small,color=ink] at (d.east) {\;0.03 s};
+\end{tikzpicture}\\[1.2em]
+{\small Same planner, same answer, \textbf{2,000$\times$ less time}: the cost is in the parts you try \emph{before} the one that works.}
+\column{0.40\textwidth}
+{\large\bfseries Orderings compared}\\[0.5em]
+\begin{itemize}\setlength\itemsep{0.35em}
+\item[\color{gry}$\bullet$] random
+\item[\color{gry}$\bullet$] fewest contacts first (heuristic)
+\item[\color{org}$\bullet$] ASAP: GNN, ranks by $p$ (success)
+\item[\color{blu}$\bullet$] \textbf{mine: GNN, ranks by $p/c$}
+\item[\color{aqu}$\bullet$] hindsight-optimal (lower bound)
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ================================================================= 5 what is new
+\begin{frame}{New: predict what each question \emph{costs}, and learn from timeouts}
+\centering\vspace{0.4em}
 \begin{tikzpicture}[>={Stealth[length=2.6mm]},node distance=0.38cm,
-  b/.style={rounded corners=5pt,minimum height=2.1cm,minimum width=1.95cm,align=center,font=\small,line width=1pt},
+  b/.style={rounded corners=5pt,minimum height=1.9cm,minimum width=1.95cm,align=center,font=\small,line width=1pt},
   lb/.style={b,draw=line,fill=white}, mb/.style={b,draw=blu,fill=blul}, ob/.style={b,draw=org,fill=orgl}]
-\node[lb] (cad) {\includegraphics[width=1.6cm]{figures/hero.pdf}\\CAD state};
+\node[lb] (cad) {\includegraphics[height=1.2cm]{figures/partial.png}\\state};
 \node[lb,right=of cad] (g) {\usebox{\graphicon}\\[2pt]contact\\graph};
 \node[mb,right=of g] (gnn) {\bfseries GNN};
 \node[mb,right=of gnn] (head) {\bfseries survival\\\bfseries head\\[2pt]$p_i,\;c_i$};
 \node[mb,right=of head] (ord) {\bfseries try parts\\\bfseries by $p_i/c_i$};
-\node[ob,right=of ord] (orc) {\bfseries planner\\[2pt]{\scriptsize\mdseries CMG-RRT}\\{\scriptsize\mdseries $T=30$ s}};
+\node[ob,right=of ord] (orc) {\bfseries oracle\\[2pt]{\scriptsize\mdseries pull, CMG-RRT}\\{\scriptsize\mdseries $T=30$ s}};
 \foreach \a/\b in {cad/g,g/gnn,gnn/head,head/ord,ord/orc}{\draw[->,line width=1.3pt,ink2] (\a) -- (\b);}
-\draw[->,line width=1.3pt,aqu] (orc.south) -- ++(0,-0.6) -| node[pos=0.25,below,font=\small,color=ink]{first success: remove the part, repeat} (cad.south);
-\end{tikzpicture}\\[2.0em]
+\end{tikzpicture}\\[1.4em]
 \begin{tikzpicture}
-\node[rounded corners=4pt,fill=line,inner sep=7pt,font=\small,text width=0.42\linewidth,align=left,anchor=north] (a) at (0,0)
+\node[rounded corners=4pt,fill=line,inner sep=7pt,font=\small,text width=0.28\linewidth,align=left,anchor=north] at (0,0)
   {\textbf{Prior work} (Cebulla '23, ASAP '24)\\GNN predicts \emph{whether} a part comes out; ranks by $p$ alone};
-\node[rounded corners=4pt,fill=orgl,inner sep=7pt,font=\small,text width=0.42\linewidth,align=left,anchor=north] (b) at (0.5\linewidth,0)
-  {\textbf{This project}\\predicts success $p$ \emph{and} cost $c$; a timeout is \textbf{censored} (``not solved by 30 s'')};
+\node[rounded corners=4pt,fill=blul,inner sep=7pt,font=\small,text width=0.28\linewidth,align=left,anchor=north] at (0.33\linewidth,0)
+  {\textbf{Cost} $c$\\expected oracle time; a likely part that is slow to check waits its turn};
+\node[rounded corners=4pt,fill=orgl,inner sep=7pt,font=\small,text width=0.28\linewidth,align=left,anchor=north] at (0.66\linewidth,0)
+  {\textbf{Censored timeouts}\\a timeout means ``not solved \emph{by} 30 s'', not ``impossible''; the loss uses only that};
 \end{tikzpicture}
 \end{frame}
 
-% ================================================================= 4 main result
+% ================================================================= 6 test result
 \begin{frame}{Test result: beats ASAP and random, ties a simple heuristic}
 \centering
 \includegraphics[width=0.86\linewidth]{figures/totals.pdf}\\[0.2em]
 \verdict{line}{\small vs fewest contacts:\; replay \textbf{1.055} [0.89, 1.26] \textperiodcentered{} live \textbf{0.915} [0.82, 1.02]\; $\Rightarrow$ \textbf{\color{org}no significant win}}
-\src{347 fresh test assemblies, pre-registered, evaluated once. Same planner and 30 s budget for every ordering; 5 seeds per model. \texttt{reports/final\_eval/}.}
+\src{347 fresh test assemblies, pre-registered, evaluated once. Same oracle and 30 s budget for every ordering; 5 seeds per model. vs ASAP: 34--39\% cheaper in replay, 9--21\% live. \texttt{reports/final\_eval/}.}
 \end{frame}
 
-% ================================================================= 5 takeaways
-\begin{frame}{Takeaways}
+% ================================================================= 7 pull-first + next
+\begin{frame}{Pull-first: try every straight pull before any planner run}
 \begin{columns}[c]
-\column{0.70\textwidth}
-\begin{itemize}\setlength\itemsep{1.1em}
-\item[\color{aqu}\Large$\checkmark$] {\large \textbf{34--39\% cheaper than ASAP} in replay, 9--21\% live}
-\item[\color{org}\Large$\times$] {\large \textbf{Ties} ``fewest contacts'': confident timeouts on blocked parts}
-\item[\color{blu}\Large$\rightarrow$] {\large Biggest saving was \textbf{not learned}: a 3 s first pass, \textbf{$-$72\%} \expl}
-\item[\color{blu}\Large$\rightarrow$] {\large Next: \textbf{pull-check first}, learned order for the hard states}
-\end{itemize}
-\column{0.26\textwidth}\centering
-\qrcode[height=2.6cm]{https://github.com/AaronChandler976/curved-path-puzzle-solver}\\[0.4em]
-{\scriptsize\color{ink2}code, checkpoints, logs}
+\column{0.55\textwidth}
+\includegraphics[width=\linewidth]{figures/dispatch.pdf}
+\column{0.42\textwidth}
+\expl\\[0.5em]
+\bignum{blu}{$-$83\%}\\{\small\color{ink2}fewest contacts, 7,202 s $\to$ 1,207 s (test replay); GNN still ties it}\\[0.7em]
+{\small\color{ink2}Not new: Cebulla's tester checks fixed directions first; SBDP '25 tries translations before rotations.}\\[0.7em]
+{\small\textbf{Next:} blocking-direction features, GNN 0.889 $\to$ 0.512 of fewest contacts' time}\\[0.2em]\cv
 \end{columns}
-\src{Survival vs plain BCE head: not robust. $-$72\%: test replay, fewest-contacts order, nothing trained (\texttt{reports/final\_audit/REPORT.md} \S4).}
+\src{Pull-first, GNN vs fewest contacts: 0.984 [0.81, 1.18]. Live check on 250 validation assemblies: 0.458 of per-query time. \texttt{reports/final\_audit/}, \texttt{reports/explore\_dbg/}.}
 \end{frame}
 
 \end{document}
