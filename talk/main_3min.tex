@@ -137,7 +137,7 @@ Cheapest check, the \textbf{straight pull}: slide the part along an axis and tes
 \end{frame}
 
 % ================================================================= 5 what is new
-\begin{frame}{New: predict what each question \emph{costs}, and learn from timeouts}
+\begin{frame}{New for disassembly: learn what each question \emph{costs}}
 \centering\vspace{0.4em}
 \begin{tikzpicture}[>={Stealth[length=2.6mm]},node distance=0.38cm,
   b/.style={rounded corners=5pt,minimum height=1.9cm,minimum width=1.95cm,align=center,font=\small,line width=1pt},
@@ -158,6 +158,7 @@ Cheapest check, the \textbf{straight pull}: slide the part along an axis and tes
 \node[rounded corners=4pt,fill=orgl,inner sep=7pt,font=\small,text width=0.28\linewidth,align=left,anchor=north] at (0.66\linewidth,0)
   {\textbf{Censored timeouts}\\a timeout means ``not solved \emph{by} 30 s'', not ``impossible''; the loss uses only that};
 \end{tikzpicture}
+\src{Outside disassembly, ordering by success and cost exists: Bradley \& Roy '22 (task and motion planning, no censored timeouts), Jiang '26 (collision checks by $p/c$). See paper, Related Work.}
 \end{frame}
 
 % ================================================================= 6 test result
