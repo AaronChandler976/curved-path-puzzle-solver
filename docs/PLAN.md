@@ -70,7 +70,8 @@ time budget, P(success) calibration, censored time error. Split: rotation-requir
 translation-like. Paired per assembly, bootstrap 95% CIs, fixed seeds.
 
 ## Novelty statement
-ASAP/Cebulla predict removability and count tests. We model query cost and censored timeouts
+ASAP/Cebulla predict removability and rank by it alone (Cebulla counts all removal tests and reports total
+time, with no per-test cost model or timeouts). We model query cost and censored timeouts
 for a continuous tight-clearance SE(3) planner, and order queries by expected cost. Odense et
 al. (IROS 2022) predicted sampling-planner runtime with GNNs, but not for AbD query ordering.
 "A GNN predicts the next removable part" is NOT our contribution.

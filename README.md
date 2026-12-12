@@ -18,7 +18,8 @@ timeout, and a timeout does not prove the part is stuck. The order of queries th
 We train a **graph neural network with a discrete-time survival head** over each state's contact graph. It predicts,
 for every part, the probability that the planner succeeds within T (p) and the expected censored query cost (c), with
 timeouts treated as censored. Parts are queried in descending p/c. Earlier learned guidance (Cebulla et al., ICRA 2023;
-[ASAP](https://github.com/yunshengtian/ASAP), ICRA 2024) predicts removability only.
+[ASAP](https://github.com/yunshengtian/ASAP), ICRA 2024) ranks parts by predicted removability alone. Cebulla et al. count all removal tests and report total
+planning time, but model no per-test cost and no censored timeouts.
 
 ## Results (test set, 347 fresh assemblies, pre-registered, evaluated once)
 Total planner time in seconds. Replay re-uses logged query costs; live runs fresh CMG-RRT queries over full
