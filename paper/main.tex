@@ -90,7 +90,7 @@ training check and a procedural battery-module case study locate where learning 
 \textbf{Assembly-by-disassembly and learned part ordering.}
 Assemble Them All~\cite{tian2022ata} plans assembly by disassembling real CAD assemblies with a physics-based
 planner and released a large Fusion~360 benchmark, which our data comes from. Cebulla et al.~\cite{cebulla2023} showed
-that a GNN predicting each part's removability can reorder the removal tests of AbD, cutting the total number of tests and the total planning time. ASAP~\cite{tian2024asap}
+that a GNN predicting each part's removability can reorder the removal tests of AbD, cutting the total number of tests and the total planning time. Their tester runs a fast check along fixed directions on every part before falling back to RRT, a fixed cheap-first schedule rather than a learned cost per test. ASAP~\cite{tian2024asap}
 guides a disassembly tree search with a GNN (PointNet~\cite{qi2017pointnet} part features and GATv2~\cite{brody2022gatv2}
 layers) trained on simulator labels, and adds gravitational stability. GRACE~\cite{atad2023} and graph-transformer~\cite{ma2022graphtransformer}
 models predict sequences step by step. Non-learned AbD planners speed up search with blocking-graph heuristics that try translations before
