@@ -8,6 +8,13 @@
 | GitHub repo (30 pts) | Dec 15 | https://github.com/AaronChandler976/curved-path-puzzle-solver (branch `main`; release v1.1-final with the 50 checkpoints and the split; v1.0-final has the same assets on an earlier commit) | merged |
 | Demo video ≤ 2 min (20 pts) | Dec 15 | `video/demo.mp4` (112.8 s, 1080p) → upload (YouTube unlisted or Drive) | built; upload needed |
 
+## Working with Aaron (standing preference, 2026-12-12)
+Aaron, in his own words: "always you push! Always you do things that can be automated."
+Claude commits and pushes its own work (including merging its own branches into `main`,
+standing OK since 2026-12-06) and does every step that can be automated, such as rebuilding
+the PDF, copying files or running scripts, instead of handing Aaron commands to run. Hand him
+a step only when it truly needs him (Canvas uploads, a sign-in, a judgement call).
+
 ## Remaining steps for Aaron
 1. Upload `video/demo.mp4` (YouTube unlisted or Google Drive, link viewable by anyone with it).
 2. Put the link in `paper/main.tex` (`\newcommand{\videourl}{...}`) and in `README.md` (VIDEO-LINK), then recompile:

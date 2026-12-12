@@ -3,6 +3,13 @@
 **Also read `docs/PLAN.md`.** It defines the plan, the oracle, the cost
 definition, Tier A/B labels, metrics and novelty.
 
+## Working with Aaron (standing preference, 2026-12-12)
+Aaron, in his own words: "always you push! Always you do things that can be automated."
+Claude commits and pushes its own work (including merging its own branches into `main`,
+standing OK since 2026-12-06) and does every step that can be automated, such as rebuilding
+the PDF, copying files or running scripts, instead of handing Aaron commands to run. Hand him
+a step only when it truly needs him (Canvas uploads, a sign-in, a judgement call).
+
 ## What this project is
 Solo CMPE 258 (Deep Learning, Fall 2026) term project, Option 1 (train + deploy).
 Two-layer disassembly planner for realistic mechanical CAD assemblies:
