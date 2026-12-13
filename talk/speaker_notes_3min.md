@@ -1,46 +1,51 @@
-# Cue notes, 3-minute makeup talk (`main_3min.tex`, 7 slides)
+# Cue notes, 3-minute makeup talk (`main_3min.tex`, 10 slides)
 
-Makeup presentation, Team T02, on Zoom with screen share. Assume the 3 minutes include setup and the cut-off is hard.
-Aim for **about 2:45 of talking**. Seven slides is a lot for 3 minutes, so move on as soon as the one idea is said.
+Makeup presentation, Team T02, on Zoom with screen share. Aim for **about 2:50 of talking**. Ten slides in 3 minutes
+means roughly one idea per slide, 15-20 s each. If the 3 minutes include setup, skip slide 10 (see below).
 
-These are cues, not a script (reading is graded). Look at the picture, say the idea in your own words, and point at
-the one number. Every number is already on the slide.
+Cues, not a script (reading is graded). The slides carry almost no text on purpose: look at the picture and say the
+idea in your own words.
 
 Before your slot: PDF open in full-screen mode, other windows closed, camera and mic on, Zoom "Share screen" one
 click away.
 
 | # | Slide | Time | Cues |
 |---|-------|------|------|
-| 1 | Title | 0:08 | Name. Robots taking products apart, e.g. a battery module. Which part do you try next? |
-| 2 | Disassembly | 0:20 | One part at a time: bolts, lid, bus bar. Each step asks "can this part come out?" Cheapest test: **straight pull**, slide along an axis, check collisions. 0.03 s, works 82% of the time |
-| 3 | Blocked | 0:25 | Pull blocked (bus bar on top). Then the **oracle** calls **CMG-RRT**, a motion planner that can rotate the part. Sometimes finds a curved path (2%). Often times out at 30 s (16%), and a timeout proves nothing |
-| 4 | Order matters | 0:25 | Each step stops at the first part that comes out. Bad order: two timeouts first, 60 s. Good order: 0.03 s. Time is spent on the parts you try *before* the right one. Five orderings: random, fewest contacts, ASAP, mine, hindsight best |
-| 5 | What's new | 0:30 | Prior GNNs (Cebulla, ASAP) predict *whether*, rank by p. Mine also predicts **cost** c and ranks by p over c. **Censored**: a timeout only says "not by 30 s", so the loss uses only that, never "impossible" |
-| 6 | Test result | 0:25 | Fresh 347-assembly test set, pre-registered, run once. Beats random and ASAP. Vs fewest contacts the CIs include 1: **no significant win**. Say it plainly |
-| 7 | Pull-first | 0:30 | Exploratory. Try every straight pull before any planner run: same fewest-contacts order, -83%. GNN still ties. Not my idea: Cebulla checks fixed directions first, SBDP tries translations first. Next: blocking-direction features, 0.889 to 0.512, cross-validation only. "Thank you" |
+| 1 | Title | 0:08 | Name. Robots taking products apart for recycling and repair |
+| 2 | Straight pull | 0:15 | Real CAD assemblies. One part at a time. First try the cheap check: slide it straight out |
+| 3 | Curved path | 0:20 | Blue part runs into the gray one. Then CMG-RRT, a motion planner, searches for a path that also rotates. Up to 30 s, and a timeout tells you nothing |
+| 4 | Order | 0:18 | A and B time out, C comes out. Bad order: 60 s. Good order: almost nothing. Each step stops at the first part that comes out |
+| 5 | Ranking | 0:20 | State becomes a graph of which parts touch. A ranker puts the parts in order. Random, a heuristic (fewest contacts), or a learned GNN that predicts p, the chance a part comes out |
+| 6 | What's new | 0:22 | I also predict the cost c, the planner time. A is likely but slow, C is less likely but instant, so p over c tries C first. A timeout only says "not by 30 s", so the model learns from it as that, not as "never" |
+| 7 | Result | 0:20 | Real planner runs on 347 unseen test assemblies. Beats random and ASAP. Same as fewest contacts within the error bars: no significant win. Say it plainly |
+| 8 | Pull-first | 0:20 | Exploratory. Check every part's straight pull before running any planner. Time drops about 83% for both orders, and they still tie |
+| 9 | Blocking features | 0:20 | Exploratory, cross-validation only. Cast rays from each part, record which directions are blocked, give that to the GNN. Time vs fewest contacts falls from 0.89 to 0.51 |
+| 10 | Next | 0:10 | Easy data. Test the features on the test set. Pull-first plus learned order. Real products. "Thank you" |
 
-Total: 2:43.
+Total: 2:53.
 
 ## If you run long
-- Slide 4: skip the list of orderings, just say "I compare five orderings".
-- Slide 7: say only the -83% and "next: blocking features".
+- Skip slide 10: end on slide 9 with "next step is testing that on the held-out set. Thank you."
+- Slide 5: say only "a ranker orders the parts: a heuristic or a learned GNN".
 
 ## Numbers to know cold (if asked)
-- Test ratio vs fewest contacts: replay 1.055 [0.89, 1.26], live 0.915 [0.82, 1.02].
+- Slide 7 is the **live** run: every ordering actually drove the real planner from scratch on 347 test assemblies
+  (`reports/final_eval/live.md`). Totals (1000 s, 95% CI): mine (GNN-Surv) 21.0 [16.7, 25.8], fewest contacts
+  23.0 [18.6, 27.6], ASAP (retrained on our data) 23.2 [18.5, 28.4], random 26.5 [21.8, 31.2].
+- Ratio vs fewest contacts: live 0.915 [0.82, 1.02]; replay 1.055 [0.89, 1.26]. Both CIs include 1, so no win.
+  Replay = score an ordering by looking up answers the planner already logged for every state and part (cheap,
+  no new planner runs). Live = run the planner fresh (the real test).
 - Vs ASAP: 34-39% cheaper in replay, 9-21% live (live ratios 0.789 zero-shot, 0.906 retrained).
-- Why it ties: 85 test states where the model queried a timeout first cost +3,153 s, almost its whole gap.
-- Pull-first dispatch (test replay, exploratory, `reports/final_audit/REPORT.md` §4.1): same fewest-contacts order,
-  per-query dispatch 7,202 s vs pull-first dispatch 1,207 s (0.168, the -83%); GNN 7,595 s to 1,188 s; GNN vs
-  fewest contacts under pull-first 0.984 [0.81, 1.18]. Live on 250 validation assemblies: 0.458 of per-query time.
-  Only 17 of 2,195 test states have no free straight pull.
-- Blocking features (cross-validation on train+val only, no test run): GNN 0.889 to 0.512 of fewest contacts' time;
-  untrained fewest-blocked-rays ORDER 0.558 of the fewest-contacts order under per-query dispatch, 0.698 when both
-  orders run under pull-first dispatch (`reports/explore_dbg/REPORT.md`). So 0.698 compares two orders with pull-first
-  held fixed; the -83% compares two dispatch policies with the order held fixed. Not the same experiment.
+- Slide 8 (test replay, exploratory, `reports/final_audit/REPORT.md` §4.1): same order, one-at-a-time vs pull-first
+  dispatch: fewest contacts 7,202 s -> 1,207 s (0.168, the -83%); mine 7,595 s -> 1,188 s; mine vs fewest contacts
+  under pull-first 0.984 [0.81, 1.18]. Live on 250 validation assemblies: 0.458 of one-at-a-time time.
+  Only 17 of 2,195 test states have no free straight pull. Not a new idea: Cebulla 2023's tester checks fixed
+  directions first; SBDP 2025 tries translations before rotations.
+- Slide 9 (5-fold CV on train+val only, no test run, `reports/explore_dbg/REPORT.md`): GNN 0.889 -> 0.512 of
+  fewest contacts' time (0.500 with blocking edges). The 0.698 that also appears there is a different comparison:
+  an untrained blocking-feature order vs the fewest-contacts order, both under pull-first.
+- "Is cost-aware ordering new?" Not in general: Bradley & Roy (CoRL 2022) order task-and-motion-planning queries
+  by learned success and cost, without censored timeouts. New here: doing it for disassembly with censored
+  timeouts. Cebulla 2023 and ASAP predict removability and rank by p alone.
 - Survival vs BCE head: 0.89 in replay, but not live and not for the MLP, so not robust.
-- If asked "is cost-aware ordering new?": not in general. Bradley & Roy (CoRL 2022) order task-and-motion-planning
-  queries by learned success and cost, without censored timeouts; Jiang 2026 orders checks by p/c. New here is doing
-  it for disassembly queries with censored timeouts.
-- Cebulla 2023 counts all removal tests and reports total time, but has no per-test cost model and no timeouts.
 - Ranker: 2.5 ms per state, 32k parameters.
-- The module pictures are a procedural battery module from the repo's generator, not real product CAD.

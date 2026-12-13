@@ -1,10 +1,12 @@
-% CMPE 258 talk, 3-MINUTE version (makeup presentation, Zoom), revised 2026-12-12 to Aaron's outline.
-% The 4-minute deck (main_4min.tex) and the full deck (main.tex) stay as they are. 7 slides, about 2:45 of talking.
-% New illustrations (partial, steps, blocked) come from scripts/talk_3min_figures.py; every number is copied from
-% paper/main.tex, whose sources are reports/final_eval/ (test, pre-registered, evaluated once) and
-% reports/final_audit/ + reports/explore_dbg/ (EXPLORATORY).
-% Builds with tectonic or pdflatex:
-%   cd talk && conda run -n paper tectonic -X compile main_3min.tex
+% CMPE 258 talk, 3-MINUTE version (makeup presentation, Zoom), rebuilt 2026-12-12 to Aaron's second round of
+% feedback: image- and diagram-first, almost no text, numbers only where they are the point.
+% The 4-minute deck (main_4min.tex) and the full deck (main.tex) stay as they are. 10 slides, about 2:50 of talking.
+% CAD renders (talk/figures/cad/) come from scripts/talk_cad_figures.py on real Assemble Them All meshes.
+% Numbers (copied from paper/main.tex):
+%   slide 7  live test totals, reports/final_eval/live.md (test, pre-registered, evaluated once)
+%   slide 8  pull-first vs per-query dispatch, test replay, reports/final_audit/REPORT.md sec 4.1 (EXPLORATORY)
+%   slide 9  blocking features, 5-fold CV on train+val, reports/explore_dbg/REPORT.md (EXPLORATORY, no test run)
+% Builds with tectonic or pdflatex:   cd talk && conda run -n paper tectonic -X compile main_3min.tex
 % Cue notes: talk/speaker_notes_3min.md.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage[sfdefault,lining]{FiraSans}
@@ -13,6 +15,9 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{qrcode}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{rectlegend/.style={legend image code/.code={\fill[#1] (0cm,-0.1cm) rectangle (0.3cm,0.15cm);}}}
 
 % ---------------------------------------------------------------- style (same as main.tex)
 \definecolor{ink}{HTML}{1D1D1B}
@@ -50,137 +55,220 @@
 \newcommand{\expl}{\pill{org}{EXPLORATORY, post-hoc}}
 \newcommand{\verdict}[2]{\begin{tikzpicture}\node[fill=#1,rounded corners=4pt,inner xsep=10pt,inner ysep=6pt,text=ink,font=\normalsize]{#2};\end{tikzpicture}}
 
-\newcommand{\cv}{\pill{org}{EXPLORATORY, cross-validation only, no test run}}
+\newcommand{\cv}{\pill{org}{EXPLORATORY \textperiodcentered{} cross-validation only}}
+\newcommand{\cad}[2]{\IfFileExists{figures/cad/#2}{\includegraphics[#1]{figures/cad/#2}}{\fbox{\parbox{3cm}{\centering\tiny missing \detokenize{#2}}}}}
+\definecolor{pa}{HTML}{8FA3B8}
+\definecolor{pb}{HTML}{C9B79C}
+\definecolor{pc}{HTML}{2A78D6}
+\definecolor{bad}{HTML}{C0392B}
+% part chip: \chip{color}{letter}
+\newcommand{\chip}[2]{\tikz[baseline=-0.6ex]\node[fill=#1,rounded corners=3pt,minimum size=0.62cm,inner sep=0,text=white,font=\normalsize\bfseries]{#2};}
+\tikzset{chipn/.style={fill=#1,rounded corners=3pt,minimum size=0.62cm,inner sep=0,text=white,font=\normalsize\bfseries},
+  bar/.style={minimum height=0.42cm,inner sep=0,font=\scriptsize\bfseries,text=white,anchor=west}}
+
+\tikzset{card/.style={rounded corners=4pt,fill=#1,inner sep=8pt,text width=3.6cm,align=center,font=\normalsize,minimum height=1.5cm}}
 \title{Cost-aware query ordering for robotic disassembly}
 \author{Aaron Chandler}
 \date{}
 
 \begin{document}
 
-% ================================================================= 1 title (full name required)
+% ================================================================= 1 title
 {\setbeamertemplate{footline}{}
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=east,inner sep=0] at ([xshift=-0.6cm,yshift=0cm]current page.east)
-    {\includegraphics[height=6.6cm]{figures/partial.png}};
-  \node[anchor=north west,text width=8.6cm,align=left] at ([xshift=1.1cm,yshift=-2.1cm]current page.north west) {%
+  \node[anchor=east,inner sep=0] at ([xshift=-0.5cm]current page.east) {\cad{height=7.4cm,width=6.6cm,keepaspectratio}{title_exploded.png}};
+  \node[anchor=west,text width=7.6cm,align=left] at ([xshift=1.1cm]current page.west) {%
     {\color{blu}\rule{2.6em}{3pt}}\\[0.6em]
-    {\raggedright\hyphenpenalty=10000\fontsize{24}{29}\selectfont\bfseries Cost-aware query\\ ordering for robotic\\ disassembly\par}\vspace{2.2em}
+    {\raggedright\hyphenpenalty=10000\fontsize{24}{29}\selectfont\bfseries Cost-aware query\\ ordering for robotic\\ disassembly\par}\vspace{2.0em}
     {\Large\bfseries Aaron Chandler}\\[0.2em]
     {\small\color{muted} CMPE 258 Deep Learning \textperiodcentered{} SJSU}};
 \end{tikzpicture}
 \end{frame}}
 
 % ================================================================= 2 disassembly + straight pull
-\begin{frame}{Disassembly: take parts out one at a time}
-\centering
-\begin{tikzpicture}[>={Stealth[length=2.6mm]}]
-\foreach \i/\t in {1/pull the bolts,2/pull the lid,3/pull a bus bar}{
-  \node[inner sep=0] (s\i) at (4.3*\i,0) {\includegraphics[height=3.2cm]{figures/steps_\i.png}};
-  \node[below=2pt of s\i,font=\small,color=ink2] {\i.\ \t};}
-\draw[->,line width=1.2pt,gry] ([xshift=2pt]s1.east) -- ([xshift=-2pt]s2.west);
-\draw[->,line width=1.2pt,gry] ([xshift=2pt]s2.east) -- ([xshift=-2pt]s3.west);
-\end{tikzpicture}\\[0.5em]
-\begin{columns}[t]
-\column{0.58\textwidth}
-{\large Each step asks: \textbf{can this part come out?}}\\[0.5em]
-Cheapest check, the \textbf{straight pull}: slide the part along an axis and test for collisions.
-\column{0.36\textwidth}
-\bignum{aqu}{0.03 s}\\{\small\color{ink2}median answer; a straight pull frees the part in 82\% of queries}
-\end{columns}
-\src{Illustration: a procedural battery module (\texttt{scripts/talk\_3min\_figures.py}), not product CAD. Numbers: 29,469 logged planner queries, train+val.}
+\begin{frame}{Disassembly: take the parts out one at a time}
+\centering\vfill
+\cad{height=5.4cm,width=0.9\linewidth,keepaspectratio}{pull_free.png}\\[0.8em]
+{\large First try a \textbf{straight pull}: slide the part out in one direction}
+\vfill
 \end{frame}
 
-% ================================================================= 3 blocked -> oracle + CMG-RRT
-\begin{frame}{If the straight pull is blocked, call a motion planner}
-\begin{columns}[c]
-\column{0.30\textwidth}\centering
-\includegraphics[height=3.6cm]{figures/blocked.png}\\
-{\small\color{ink2}bus bar in the way: blocked}
-\column{0.30\textwidth}\centering
-\includegraphics[height=3.6cm]{figures/hero.pdf}\\
-{\small\color{ink2}curved path with rotations}
-\column{0.36\textwidth}
-{\small The \textbf{oracle}: straight pull, then \textbf{CMG-RRT} (an SE(3) motion planner), budget 30 s}\\[1.0em]
-\bignum{blu}{2\%}\\{\small\color{ink2}of queries: CMG-RRT finds a path}\\[0.6em]
-\bignum{org}{16\%}\\{\small\color{ink2}time out at 30 s, which proves nothing}
-\end{columns}
-\src{Right image: a logged CMG-RRT path from test assembly 01310. Fractions from 29,469 logged queries, train+val.}
-\end{frame}
-
-% ================================================================= 4 ordering: why + types
-\begin{frame}{Order matters: each step stops at the first part that comes out}
-\begin{columns}[c]
-\column{0.56\textwidth}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  q/.style={draw=white,line width=1pt,minimum height=0.75cm,font=\small\bfseries,text=white,inner sep=0}]
-  \node[anchor=west,font=\small\bfseries,color=ink2] at (0,1.55) {bad order};
-  \node[q,fill=org,minimum width=2.6cm,anchor=west] (a) at (0,0.9) {timeout 30 s};
-  \node[q,fill=org,minimum width=2.6cm,anchor=west] (b) at (a.east) {timeout 30 s};
-  \node[q,fill=aqu,minimum width=0.7cm,anchor=west] (c) at (b.east) {\checkmark};
-  \node[anchor=west,font=\small,color=ink] at (c.east) {\;60 s};
-  \node[anchor=west,font=\small\bfseries,color=ink2] at (0,-0.15) {good order};
-  \node[q,fill=aqu,minimum width=0.7cm,anchor=west] (d) at (0,-0.8) {\checkmark};
-  \node[anchor=west,font=\small,color=ink] at (d.east) {\;0.03 s};
-\end{tikzpicture}\\[1.2em]
-{\small Same planner, same answer, \textbf{2,000$\times$ less time}: the cost is in the parts you try \emph{before} the one that works.}
-\column{0.40\textwidth}
-{\large\bfseries Orderings compared}\\[0.5em]
-\begin{itemize}\setlength\itemsep{0.35em}
-\item[\color{gry}$\bullet$] random
-\item[\color{gry}$\bullet$] fewest contacts first (heuristic)
-\item[\color{org}$\bullet$] ASAP: GNN, ranks by $p$ (success)
-\item[\color{blu}$\bullet$] \textbf{mine: GNN, ranks by $p/c$}
-\item[\color{aqu}$\bullet$] hindsight-optimal (lower bound)
-\end{itemize}
-\end{columns}
-\end{frame}
-
-% ================================================================= 5 what is new
-\begin{frame}{New for disassembly: learn what each question \emph{costs}}
-\centering\vspace{0.4em}
-\begin{tikzpicture}[>={Stealth[length=2.6mm]},node distance=0.38cm,
-  b/.style={rounded corners=5pt,minimum height=1.9cm,minimum width=1.95cm,align=center,font=\small,line width=1pt},
-  lb/.style={b,draw=line,fill=white}, mb/.style={b,draw=blu,fill=blul}, ob/.style={b,draw=org,fill=orgl}]
-\node[lb] (cad) {\includegraphics[height=1.2cm]{figures/partial.png}\\state};
-\node[lb,right=of cad] (g) {\usebox{\graphicon}\\[2pt]contact\\graph};
-\node[mb,right=of g] (gnn) {\bfseries GNN};
-\node[mb,right=of gnn] (head) {\bfseries survival\\\bfseries head\\[2pt]$p_i,\;c_i$};
-\node[mb,right=of head] (ord) {\bfseries try parts\\\bfseries by $p_i/c_i$};
-\node[ob,right=of ord] (orc) {\bfseries oracle\\[2pt]{\scriptsize\mdseries pull, CMG-RRT}\\{\scriptsize\mdseries $T=30$ s}};
-\foreach \a/\b in {cad/g,g/gnn,gnn/head,head/ord,ord/orc}{\draw[->,line width=1.3pt,ink2] (\a) -- (\b);}
-\end{tikzpicture}\\[1.4em]
+% ================================================================= 3 blocked -> CMG-RRT
+\begin{frame}{Blocked? Search for a curved path}
+\centering\vfill
 \begin{tikzpicture}
-\node[rounded corners=4pt,fill=line,inner sep=7pt,font=\small,text width=0.28\linewidth,align=left,anchor=north] at (0,0)
-  {\textbf{Prior work} (Cebulla '23, ASAP '24)\\GNN predicts \emph{whether} a part comes out; ranks by $p$ alone};
-\node[rounded corners=4pt,fill=blul,inner sep=7pt,font=\small,text width=0.28\linewidth,align=left,anchor=north] at (0.33\linewidth,0)
-  {\textbf{Cost} $c$\\expected oracle time; a likely part that is slow to check waits its turn};
-\node[rounded corners=4pt,fill=orgl,inner sep=7pt,font=\small,text width=0.28\linewidth,align=left,anchor=north] at (0.66\linewidth,0)
-  {\textbf{Censored timeouts}\\a timeout means ``not solved \emph{by} 30 s'', not ``impossible''; the loss uses only that};
+\node (a) {\cad{height=5.4cm,width=0.44\linewidth,keepaspectratio}{pull_blocked.png}};
+\node[right=1.0cm of a] (b) {\cad{height=5.4cm,width=0.44\linewidth,keepaspectratio}{curved_path.png}};
+\draw[-{Stealth[length=3mm]},line width=2pt,gry] ([xshift=0.2cm]a.east) -- ([xshift=-0.2cm]b.west);
+\end{tikzpicture}\\[1.0em]
+\makebox[\linewidth][c]{\large The \textbf{CMG-RRT} motion planner searches for a path with rotations, for up to 30 s}
+\vfill
+\end{frame}
+
+% ================================================================= 4 why order matters
+\begin{frame}{The order you try parts in sets the time}
+\centering\vfill
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=east,font=\large\bfseries,color=ink2] at (-0.4,1.6) {bad order};
+  \node[chipn=pa] at (0.3,1.6) {A}; \node[bar,fill=org,minimum width=3.6cm] at (0.75,1.6) {timeout 30 s};
+  \node[chipn=pb] at (5.0,1.6) {B}; \node[bar,fill=org,minimum width=3.6cm] at (5.45,1.6) {timeout 30 s};
+  \node[chipn=pc] at (9.7,1.6) {C}; \node[bar,fill=aqu,minimum width=0.5cm] at (10.15,1.6) {\,\checkmark};
+  \node[anchor=west,font=\large\bfseries] at (10.9,1.6) {60 s};
+  \node[anchor=east,font=\large\bfseries,color=ink2] at (-0.4,0) {good order};
+  \node[chipn=pc] at (0.3,0) {C}; \node[bar,fill=aqu,minimum width=0.5cm] at (0.75,0) {\,\checkmark};
+  \node[anchor=west,font=\large\bfseries] at (1.5,0) {0.03 s};
+\end{tikzpicture}\\[2.2em]
+{\large Each step ends at the first part that comes out}
+\vfill
+\end{frame}
+
+% ================================================================= 5 ordering solutions + ML
+\begin{frame}{Ordering: rank the parts, try the top one first}
+\centering\vfill
+\begin{tikzpicture}[>={Stealth[length=2.8mm]},node distance=0.7cm,
+  b/.style={rounded corners=5pt,minimum height=2.3cm,minimum width=2.3cm,align=center,font=\normalsize,line width=1pt}]
+\node[b,draw=line] (s) {\cad{height=1.7cm,width=2.0cm,keepaspectratio}{title_exploded.png}\\[-2pt]state};
+\node[b,draw=line,right=of s] (g) {\scalebox{1.5}{\usebox{\graphicon}}\\[4pt]part-contact\\graph};
+\node[b,draw=blu,fill=blul,right=of g] (m) {\bfseries ranker};
+\node[right=of m,align=center] (r) {\chip{pc}{C}\\[4pt]\chip{pa}{A}\\[4pt]\chip{pb}{B}};
+\foreach \x/\y in {s/g,g/m,m/r}{\draw[->,line width=1.4pt,ink2] (\x) -- (\y);}
+\end{tikzpicture}\\[2.0em]
+\begin{tikzpicture}
+\node[card=line] (a) {\textbf{random}};
+\node[card=line,right=0.4cm of a] (b) {\textbf{heuristic}\\fewest contacts first};
+\node[card=blul,right=0.4cm of b] (c) {\textbf{learned}\\a GNN predicts the chance $p$ that each part comes out};
 \end{tikzpicture}
-\src{Outside disassembly, ordering by success and cost exists: Bradley \& Roy '22 (task and motion planning, no censored timeouts), Jiang '26 (collision checks by $p/c$). See paper, Related Work.}
+\vfill
 \end{frame}
 
-% ================================================================= 6 test result
-\begin{frame}{Test result: beats ASAP and random, ties a simple heuristic}
-\centering
-\includegraphics[width=0.86\linewidth]{figures/totals.pdf}\\[0.2em]
-\verdict{line}{\small vs fewest contacts:\; replay \textbf{1.055} [0.89, 1.26] \textperiodcentered{} live \textbf{0.915} [0.82, 1.02]\; $\Rightarrow$ \textbf{\color{org}no significant win}}
-\src{347 fresh test assemblies, pre-registered, evaluated once. Same oracle and 30 s budget for every ordering; 5 seeds per model. vs ASAP: 34--39\% cheaper in replay, 9--21\% live. \texttt{reports/final\_eval/}.}
-\end{frame}
-
-% ================================================================= 7 pull-first + next
-\begin{frame}{Pull-first: try every straight pull before any planner run}
+% ================================================================= 6 what is new
+\begin{frame}{My model also predicts the \emph{cost} of asking}
 \begin{columns}[c]
-\column{0.55\textwidth}
-\includegraphics[width=\linewidth]{figures/dispatch.pdf}
-\column{0.42\textwidth}
-\expl\\[0.5em]
-\bignum{blu}{$-$83\%}\\{\small\color{ink2}same fewest-contacts order, pull-first vs per-query dispatch: 7,202 s $\to$ 1,207 s (test replay); GNN still ties it}\\[0.4em]
-{\small\color{ink2}Not new: Cebulla's tester checks fixed directions first; SBDP '25 tries translations before rotations.}\\[0.4em]
-{\small\textbf{Next:} blocking-direction features, GNN 0.889 $\to$ 0.512 of fewest contacts' time}\\[0.2em]\cv
+\column{0.52\textwidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[line,line width=1pt] (-0.3,0) -- (4.6,0);
+  % part A
+  \fill[blu] (0,0) rectangle (0.7,2.6); \fill[org] (0.85,0) rectangle (1.55,2.9);
+  \node[chipn=pa] at (0.78,-0.6) {A};
+  % part C
+  \fill[blu] (2.7,0) rectangle (3.4,1.8); \fill[org] (3.55,0) rectangle (4.25,0.12);
+  \node[chipn=pc] at (3.48,-0.6) {C};
+  \node[font=\small\bfseries,color=blu] at (0.35,2.85) {$p$}; \node[font=\small\bfseries,color=org] at (1.2,3.15) {$c$};
+  \node[font=\small\bfseries,color=blu] at (3.05,2.05) {$p$}; \node[font=\small\bfseries,color=org] at (3.9,0.37) {$c$};
+\end{tikzpicture}\\[0.8em]
+{\large rank by $p\,/\,c$ \;$\Rightarrow$\; \chip{pc}{C} first}
+\column{0.46\textwidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[-{Stealth},line width=1pt,ink2] (0,0) -- (5.2,0) node[right,font=\small,color=ink2] {time};
+  \draw[line width=1pt,ink2] (4,0.1) -- (4,-0.1) node[below,font=\small] {30 s};
+  \draw[line width=3pt,aqu] (0,0.7) -- (0.6,0.7); \node[circle,fill=aqu,inner sep=2.5pt] at (0.6,0.7) {}; \node[right,font=\small] at (0.7,0.7) {solved};
+  \draw[line width=3pt,org] (0,1.5) -- (4,1.5); \draw[line width=2pt,org,dashed] (4,1.5) -- (5.0,1.5);
+  \node[font=\Large\bfseries,color=org] at (5.25,1.5) {?};
+\end{tikzpicture}\\[1.0em]
+{\large a timeout means ``not by 30 s'', not ``never''}
 \end{columns}
-\src{Pull-first, GNN vs fewest contacts: 0.984 [0.81, 1.18]. Live check on 250 validation assemblies: 0.458 of per-query time. $-$83\%: \texttt{reports/final\_audit/REPORT.md} \S4.1. Blocking features: \texttt{reports/explore\_dbg/REPORT.md}.}
+\end{frame}
+
+% ================================================================= 7 test result
+\begin{frame}{Test result}
+\centering\vfill
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.78\linewidth, height=5.0cm, bar width=0.55cm,
+  xmin=0, xmax=33, xlabel={total planner time on 347 test assemblies (1000 s)}, xlabel style={font=\small,color=ink2},
+  symbolic y coords={mine,fewest,asap,random}, ytick={mine,fewest,asap,random},
+  yticklabels={\textbf{mine},fewest contacts,ASAP,random}, yticklabel style={font=\normalsize},
+  axis line style={line}, tick style={draw=none}, xticklabel style={font=\small,color=ink2},
+  axis x line*=bottom, axis y line*=left, enlarge y limits=0.18,
+  nodes near coords, nodes near coords style={font=\small,color=ink,anchor=south west,yshift=4pt,xshift=-12pt},
+  point meta=explicit symbolic]
+\addplot[fill=blu,draw=none,bar shift=0pt,error bars/.cd,x dir=both,x explicit,error bar style={ink2,line width=0.8pt}]
+  coordinates {(21.0,mine) += (4.7,0) -= (4.3,0) [21.0]};
+\addplot[fill=gry,draw=none,bar shift=0pt,error bars/.cd,x dir=both,x explicit,error bar style={ink2,line width=0.8pt}]
+  coordinates {(23.0,fewest) += (4.6,0) -= (4.4,0) [23.0] (26.5,random) += (4.7,0) -= (4.7,0) [26.5]};
+\addplot[fill=org,draw=none,bar shift=0pt,error bars/.cd,x dir=both,x explicit,error bar style={ink2,line width=0.8pt}]
+  coordinates {(23.2,asap) += (5.2,0) -= (4.7,0) [23.2]};
+\end{axis}
+\end{tikzpicture}\\[0.8em]
+\verdict{line}{\large beats random and ASAP \;\textperiodcentered\; \textbf{\color{org}ties} fewest contacts (no significant difference)}
+\vfill
+\end{frame}
+
+% ================================================================= 8 pull-first
+\begin{frame}{Pull-first: try every straight pull before any planner}
+\begin{columns}[c]
+\column{0.50\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west,font=\normalsize\bfseries,color=ink2] at (0,2.75) {one part at a time};
+  \node[chipn=pa] at (0.3,2.0) {A}; \node[bar,fill=gry,minimum width=0.9cm] at (0.75,2.0) {pull\,$\times$};
+  \node[bar,fill=org,minimum width=3.0cm] at (1.7,2.0) {CMG-RRT 30 s};
+  \node[chipn=pc] at (5.1,2.0) {C}; \node[bar,fill=aqu,minimum width=0.9cm] at (5.55,2.0) {pull\,\checkmark};
+  \node[anchor=west,font=\normalsize\bfseries,color=ink2] at (0,0.95) {pull-first};
+  \node[chipn=pa] at (0.3,0.2) {A}; \node[bar,fill=gry,minimum width=0.9cm] at (0.75,0.2) {pull\,$\times$};
+  \node[chipn=pc] at (2.1,0.2) {C}; \node[bar,fill=aqu,minimum width=0.9cm] at (2.55,0.2) {pull\,\checkmark};
+\end{tikzpicture}
+\column{0.48\textwidth}\centering
+\expl\\[0.3em]
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.6cm, bar width=0.55cm, ymin=0, ymax=9,
+  symbolic x coords={fewest,mine}, xtick=data, xticklabels={fewest contacts,\textbf{mine}},
+  ylabel={test time (1000 s)}, ylabel style={font=\small,color=ink2}, yticklabel style={font=\small,color=ink2},
+  axis line style={line}, tick style={draw=none}, axis x line*=bottom, axis y line*=left, enlarge x limits=0.45,
+  legend style={draw=none,font=\small,at={(0.5,1.02)},anchor=south,legend columns=2,/tikz/every even column/.append style={column sep=8pt}}, rectlegend,
+  nodes near coords, nodes near coords style={font=\scriptsize}]
+\addplot[fill=gry,draw=none] coordinates {(fewest,7.2) (mine,7.6)};
+\addplot[fill=aqu,draw=none] coordinates {(fewest,1.2) (mine,1.2)};
+\legend{one at a time, pull-first}
+\end{axis}
+\end{tikzpicture}\\
+\bignum{aqu}{$-$83\%}
+\end{columns}
+\end{frame}
+
+% ================================================================= 9 blocking features
+\begin{frame}{Exploration: tell the GNN which directions are blocked}
+\begin{columns}[c]
+\column{0.48\textwidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=2.4mm]}]
+  \fill[pa!70] (2.2,-1.2) rectangle (3.2,1.6);   % neighbour right
+  \fill[pb!80] (-1.0,1.6) rectangle (3.2,2.3);   % neighbour on top
+  \fill[blu] (0,0) rectangle (2,1.2);
+  \foreach \y in {0.25,0.6,0.95}{\draw[->,line width=1.2pt,bad] (2,\y) -- (2.18,\y);}
+  \foreach \x in {0.4,1.0,1.6}{\draw[->,line width=1.2pt,bad] (\x,1.2) -- (\x,1.58);}
+  \foreach \y in {0.25,0.6,0.95}{\draw[->,line width=1.2pt,aqu] (0,\y) -- (-1.1,\y);}
+  \foreach \x in {0.4,1.0,1.6}{\draw[->,line width=1.2pt,aqu] (\x,0) -- (\x,-1.1);}
+\end{tikzpicture}\\[0.8em]
+{\large cast rays from each part:\\ blocked fraction per direction}
+\column{0.50\textwidth}\centering
+\cv\\[0.3em]
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=5.0cm, bar width=0.7cm, ymin=0, ymax=1.15,
+  symbolic x coords={fc,gnn,dbg}, xtick={fc,gnn,dbg}, xticklabels={fewest\\contacts,GNN,\textbf{GNN +}\\\textbf{blocking}},
+  xticklabel style={align=center,font=\small},
+  ylabel={time vs fewest contacts}, ylabel style={font=\small,color=ink2}, yticklabel style={font=\small,color=ink2},
+  axis line style={line}, tick style={draw=none}, axis x line*=bottom, axis y line*=left, enlarge x limits=0.25,
+  nodes near coords, nodes near coords style={font=\small}, point meta=explicit symbolic]
+\addplot[fill=gry,draw=none,bar shift=0pt] coordinates {(fc,1.0)[1.00] (gnn,0.889)[0.89]};
+\addplot[fill=blu,draw=none,bar shift=0pt] coordinates {(dbg,0.512)[0.51]};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+% ================================================================= 10 limits + next
+\begin{frame}{Limitations and next steps}
+\begin{columns}[c]
+\column{0.68\textwidth}
+\begin{itemize}\setlength\itemsep{1.3em}
+\item[\color{org}\Large$\times$] {\large Easy data: almost every state has a free straight pull}
+\item[\color{blu}\Large$\rightarrow$] {\large Test the blocking features on the held-out test set}
+\item[\color{blu}\Large$\rightarrow$] {\large Pull-first, then the learned order only for hard states}
+\item[\color{blu}\Large$\rightarrow$] {\large Real products, e.g.\ battery packs}
+\end{itemize}
+\column{0.28\textwidth}\centering
+\qrcode[height=2.6cm]{https://github.com/AaronChandler976/curved-path-puzzle-solver}\\[0.4em]
+{\large Thank you}
+\end{columns}
 \end{frame}
 
 \end{document}
