@@ -1,0 +1,81 @@
+{
+ "title_exploded": {
+  "assembly": "01254",
+  "highlight_part": 3,
+  "elev": 32.0,
+  "n_parts": 12,
+  "sequence": [
+   5,
+   11,
+   4,
+   6,
+   10,
+   1,
+   9,
+   0,
+   7,
+   3,
+   2
+  ]
+ },
+ "pull_free": {
+  "assembly": "01310",
+  "part": 2,
+  "precheck_vec": [
+   0.0,
+   -0.8411784753765535,
+   0.5407575913134989
+  ],
+  "precheck_dir": "contact_normal",
+  "label_row_state": "0-1-2-3-4-5-6-7"
+ },
+ "pull_blocked": {
+  "assembly": "01310",
+  "state": [
+   5,
+   7
+  ],
+  "planner_moving_part": 7,
+  "drawn_moving_part": 5,
+  "drawn_in_frame_of": 7,
+  "direction_name": "contact_normal",
+  "direction_part7": [
+   0.11365868188675943,
+   -0.993519652528335,
+   0.0006356663757340552
+  ],
+  "shift": 0.19566080082057388,
+  "shift_frac_diag": 0.0625,
+  "max_penetration_frac_diag": 0.024202057345598698,
+  "cam": [
+   55,
+   -75
+  ]
+ },
+ "curved_path": {
+  "assembly": "01310",
+  "state": [
+   5,
+   7
+  ],
+  "planner_moving_part": 7,
+  "drawn_moving_part": 5,
+  "drawn_in_frame_of": 7,
+  "path_file": "experiments/2026-11-26_demo_01310/work/gnn_survival#s101/path_01310_5__7_s4284044549.json",
+  "poses": [
+   0,
+   989,
+   1174,
+   1218,
+   1262,
+   1278
+  ],
+  "n_path_nodes": 1279,
+  "path_max_rot_deg": 102.21023269810748,
+  "cam": [
+   55,
+   -75
+  ],
+  "note": "path nodes 0..n-2 as logged, then the logged final straight edge clipped once part 5 clears"
+ }
+}
