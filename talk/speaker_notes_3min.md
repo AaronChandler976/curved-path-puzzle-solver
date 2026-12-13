@@ -18,7 +18,7 @@ click away.
 | 5 | Ranking | 0:20 | State becomes a graph of which parts touch. A ranker puts the parts in order. Random, a heuristic (fewest contacts), or a learned GNN that predicts p, the chance a part comes out |
 | 6 | What's new | 0:22 | I also predict the cost c, the planner time. A is likely but slow, C is less likely but instant, so p over c tries C first. A timeout only says "not by 30 s", so the model learns from it as that, not as "never" |
 | 7 | Result | 0:20 | Real planner runs on 347 unseen test assemblies. Beats random and ASAP. Same as fewest contacts within the error bars: no significant win. Say it plainly |
-| 8 | Pull-first | 0:20 | Exploratory. Check every part's straight pull before running any planner. Time drops about 83% for both orders, and they still tie |
+| 8 | Pull-first | 0:20 | Exploratory. Check every part's straight pull before running any planner. Each order drops to about a sixth of its own time (-83%), and they still tie |
 | 9 | Blocking features | 0:20 | Exploratory, cross-validation only. Cast rays from each part, record which directions are blocked, give that to the GNN. Time vs fewest contacts falls from 0.89 to 0.51 |
 | 10 | Next | 0:10 | Easy data. Test the features on the test set. Pull-first plus learned order. Real products. "Thank you" |
 
@@ -29,6 +29,9 @@ Total: 2:53.
 - Slide 5: say only "a ranker orders the parts: a heuristic or a learned GNN".
 
 ## Numbers to know cold (if asked)
+- Slide 7 is live (fresh planner runs, whole disassemblies); slide 8 is replay (logged answers on 2,195 fixed test
+  states), so their seconds differ; slide 8 is shown as % of each order's own one-at-a-time time. Mine vs fewest
+  contacts is a tie in both: live 0.915 [0.82, 1.02], replay 1.055 [0.89, 1.26].
 - Slide 7 is the **live** run: every ordering actually drove the real planner from scratch on 347 test assemblies
   (`reports/final_eval/live.md`). Totals (1000 s, 95% CI): mine (GNN-Surv) 21.0 [16.7, 25.8], fewest contacts
   23.0 [18.6, 27.6], ASAP (retrained on our data) 23.2 [18.5, 28.4], random 26.5 [21.8, 31.2].
