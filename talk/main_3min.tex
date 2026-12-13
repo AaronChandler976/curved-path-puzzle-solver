@@ -4,7 +4,8 @@
 % CAD renders (talk/figures/cad/) come from scripts/talk_cad_figures.py on real Assemble Them All meshes.
 % Numbers (copied from paper/main.tex):
 %   slide 7  live test totals, reports/final_eval/live.md (test, pre-registered, evaluated once)
-%   slide 8  pull-first vs per-query dispatch, test replay, reports/final_audit/REPORT.md sec 4.1 (EXPLORATORY)
+%   slide 8  pull-first vs per-query dispatch as % of each order's own per-query time (fewest 1,207/7,202 = 17%,
+%            mine 1,188/7,595 = 16%), test replay, reports/final_audit/REPORT.md sec 4.1 (EXPLORATORY)
 %   slide 9  blocking features, 5-fold CV on train+val, reports/explore_dbg/REPORT.md (EXPLORATORY, no test run)
 % Builds with tectonic or pdflatex:   cd talk && conda run -n paper tectonic -X compile main_3min.tex
 % Cue notes: talk/speaker_notes_3min.md.
@@ -210,14 +211,14 @@
 \column{0.48\textwidth}\centering
 \expl\\[0.3em]
 \begin{tikzpicture}
-\begin{axis}[ybar, width=\linewidth, height=4.6cm, bar width=0.55cm, ymin=0, ymax=9,
+\begin{axis}[ybar, width=\linewidth, height=4.6cm, bar width=0.55cm, ymin=0, ymax=118,
   symbolic x coords={fewest,mine}, xtick=data, xticklabels={fewest contacts,\textbf{mine}},
-  ylabel={test time (1000 s)}, ylabel style={font=\small,color=ink2}, yticklabel style={font=\small,color=ink2},
+  ylabel={\% of one-at-a-time time}, ylabel style={font=\small,color=ink2}, yticklabel style={font=\small,color=ink2},
   axis line style={line}, tick style={draw=none}, axis x line*=bottom, axis y line*=left, enlarge x limits=0.45,
   legend style={draw=none,font=\small,at={(0.5,1.02)},anchor=south,legend columns=2,/tikz/every even column/.append style={column sep=8pt}}, rectlegend,
   nodes near coords, nodes near coords style={font=\scriptsize}]
-\addplot[fill=gry,draw=none] coordinates {(fewest,7.2) (mine,7.6)};
-\addplot[fill=aqu,draw=none] coordinates {(fewest,1.2) (mine,1.2)};
+\addplot[fill=gry,draw=none] coordinates {(fewest,100) (mine,100)};
+\addplot[fill=aqu,draw=none] coordinates {(fewest,17) (mine,16)};
 \legend{one at a time, pull-first}
 \end{axis}
 \end{tikzpicture}\\
