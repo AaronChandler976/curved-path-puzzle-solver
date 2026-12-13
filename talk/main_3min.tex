@@ -53,10 +53,8 @@
 \newcommand{\src}[1]{\par\vfill{\color{muted}\fontsize{6.5}{7.5}\selectfont #1\par}\vspace*{0.7em}}
 \newcommand{\bignum}[2]{{\color{#1}\fontsize{30}{32}\selectfont\bfseries #2}}
 \newcommand{\pill}[2]{\tikz[baseline=(t.base)]\node[fill=#1,text=white,rounded corners=2pt,inner sep=3pt,font=\scriptsize\bfseries](t){#2};}
-\newcommand{\expl}{\pill{org}{EXPLORATORY, post-hoc}}
 \newcommand{\verdict}[2]{\begin{tikzpicture}\node[fill=#1,rounded corners=4pt,inner xsep=10pt,inner ysep=6pt,text=ink,font=\normalsize]{#2};\end{tikzpicture}}
 
-\newcommand{\cv}{\pill{org}{EXPLORATORY \textperiodcentered{} cross-validation only}}
 \newcommand{\cad}[2]{\IfFileExists{figures/cad/#2}{\includegraphics[#1]{figures/cad/#2}}{\fbox{\parbox{3cm}{\centering\tiny missing \detokenize{#2}}}}}
 \definecolor{pa}{HTML}{8FA3B8}
 \definecolor{pb}{HTML}{C9B79C}
@@ -226,7 +224,7 @@
 \end{frame}
 
 % ================================================================= 9 blocking features
-\begin{frame}{Exploration: tell the GNN which directions are blocked}
+\begin{frame}{Tell the GNN which directions are blocked}
 \begin{columns}[c]
 \column{0.48\textwidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=2.4mm]}]
