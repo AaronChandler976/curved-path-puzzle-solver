@@ -224,7 +224,7 @@
 \end{frame}
 
 % ================================================================= 9 blocking features
-\begin{frame}{Tell the GNN which directions are blocked}
+\begin{frame}{New graph features: the blocked directions of each part}
 \begin{columns}[c]
 \column{0.48\textwidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=2.4mm]}]
@@ -236,7 +236,7 @@
   \foreach \y in {0.25,0.6,0.95}{\draw[->,line width=1.2pt,aqu] (0,\y) -- (-1.1,\y);}
   \foreach \x in {0.4,1.0,1.6}{\draw[->,line width=1.2pt,aqu] (\x,0) -- (\x,-1.1);}
 \end{tikzpicture}\\[0.8em]
-{\large cast rays from each part:\\ blocked fraction per direction}
+{\large cast rays from each part,\\ add blocked directions to the graph}
 \column{0.50\textwidth}\centering
 \begin{tikzpicture}
 \begin{axis}[ybar, width=\linewidth, height=5.0cm, bar width=0.7cm, ymin=0, ymax=1.15,
