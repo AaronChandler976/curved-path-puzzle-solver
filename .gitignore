@@ -25,3 +25,11 @@ __pycache__/
 build/
 talk/demo.gif
 video/build/
+talk/*.aux
+talk/*.log
+talk/*.nav
+talk/*.out
+talk/*.snm
+talk/*.toc
+talk/video/build/
+talk/video/clips/
