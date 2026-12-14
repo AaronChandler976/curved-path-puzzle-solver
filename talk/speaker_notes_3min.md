@@ -16,7 +16,7 @@ click away.
 | 3 | Curved path | 0:20 | Blue part runs into the gray one. Then CMG-RRT, a motion planner, searches for a path that also rotates. Up to 30 s, and a timeout tells you nothing |
 | 4 | Order | 0:18 | A and B time out, C comes out. Bad order: 60 s. Good order: almost nothing. Each step stops at the first part that comes out |
 | 5 | Ranking | 0:20 | State becomes a graph of which parts touch. A ranker puts the parts in order. Random, a heuristic (fewest contacts), or a learned GNN that predicts p, the chance a part comes out |
-| 6 | What's new | 0:22 | I also predict the cost c, the planner time. A is likely but slow, C is less likely but instant, so p over c tries C first. A timeout only says "not by 30 s", so the model learns from it as that, not as "never" |
+| 6 | What's new | 0:22 | I also predict c, how long the planner will take. It learns from when each part came out, and a timeout counts as the full 30 s. A is likely but slow, C is less likely but instant, so p over c tries C first |
 | 7 | Result | 0:20 | Real planner runs on 347 unseen test assemblies. Beats random and ASAP. Same as fewest contacts within the error bars: no significant win. Say it plainly |
 | 8 | Pull-first | 0:20 | Check every part's straight pull before running any planner. Each order drops to about a sixth of its own time (-83%), and they still tie |
 | 9 | New graph features | 0:20 | We added new graph features: cast rays from each part, record which directions are blocked, give that to the GNN. Time vs fewest contacts falls from 0.89 to 0.51 |
@@ -48,7 +48,9 @@ Total: 2:53.
   fewest contacts' time (0.500 with blocking edges). The 0.698 that also appears there is a different comparison:
   an untrained blocking-feature order vs the fewest-contacts order, both under pull-first.
 - "Is cost-aware ordering new?" Not in general: Bradley & Roy (CoRL 2022) order task-and-motion-planning queries
-  by learned success and cost, without censored timeouts. New here: doing it for disassembly with censored
-  timeouts. Cebulla 2023 and ASAP predict removability and rank by p alone.
+  by learned success and cost. New here: a learned per-query time cost c for disassembly removal queries, ranked
+  by p/c. The censored survival head is how c and p are trained; with the fixed 30 s budget its timeout term
+  equals BCE's, so "timeout is not never" is not a contribution by itself. Cebulla 2023 and ASAP predict
+  removability and rank by p alone.
 - Survival vs BCE head: 0.89 in replay, but not live and not for the MLP, so not robust.
 - Ranker: 2.5 ms per state, 32k parameters.
