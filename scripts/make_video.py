@@ -3,10 +3,14 @@
 
     python3 scripts/make_video.py                 # talk/video/clips/clip01.* ... -> talk/video/Aaron_Chandler_T02_makeup.mp4
     python3 scripts/make_video.py --clips DIR --out FILE --max-seconds 179
+    python3 scripts/make_video.py --single talk/video/narration.m4a   # one take, ~2 s pause between slides
+    python3 scripts/make_video.py --single FILE --cuts 14.2,29.8,...  # override the slide cut times (s)
 
 Steps:
  1. Build talk/main_3min.pdf (tectonic, else pdflatex) unless it is newer than its sources (skip with --pdf).
  2. Render each page to a 1920x1080 PNG (pdftoppm).
+ 2b. With --single, split one continuous recording into per-slide clips at its N-1 longest pauses
+    (ffmpeg silencedetect), unless --cuts gives the cut times; the chosen pauses are printed.
  3. Clean each clip: trim leading/trailing silence, high-pass at 80 Hz, loudness-normalise to -16 LUFS, 48 kHz.
     Clips may be any format ffmpeg reads (wav, m4a, mp3, ogg, webm, ...), named clip1.* or clip01.*.
  4. Each slide lasts as long as its clip plus a short lead-in and tail. If the total runs over --max-seconds,
@@ -70,6 +74,36 @@ def find_clips(clip_dir, n):
     return [clips[i] for i in range(1, n + 1)]
 
 
+def split_single(src, n, out_dir, cuts=None):
+    """Cut one recording into n clips at its n-1 longest internal pauses (or at the given cut times)."""
+    total = duration(src)
+    if cuts is None:
+        r = subprocess.run(["ffmpeg", "-v", "info", "-nostats", "-i", str(src), "-af",
+                            "highpass=f=80,dynaudnorm,silencedetect=noise=-38dB:d=0.6", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", r.stderr)]
+        ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
+        gaps = [(a, b) for a, b in zip(starts, ends) if a > 0.5 and b < total - 0.5]
+        if len(gaps) < n - 1:
+            sys.exit(f"found only {len(gaps)} pauses in {src.name}, need {n - 1}; pass --cuts t1,t2,... (seconds)")
+        ranked = sorted(gaps, key=lambda g: -(g[1] - g[0]))
+        chosen = sorted(ranked[:n - 1])
+        print("pauses used as slide cuts (start-end s): " + ", ".join(f"{a:.1f}-{b:.1f}" for a, b in chosen))
+        if len(ranked) >= n:
+            nxt = ranked[n - 1]
+            print(f"shortest pause used {min(b - a for a, b in chosen):.2f} s; longest pause NOT used "
+                  f"{nxt[1] - nxt[0]:.2f} s at {nxt[0]:.1f} s")
+        cuts = [(a + b) / 2 for a, b in chosen]
+    if len(cuts) != n - 1:
+        sys.exit(f"need {n - 1} cut times, got {len(cuts)}")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    edges = [0.0, *cuts, total]
+    for i in range(n):
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-ss", f"{edges[i]:.3f}", "-to", f"{edges[i + 1]:.3f}",
+             "-ac", "1", "-ar", "48000", str(out_dir / f"clip{i + 1:02d}.wav")])
+    return out_dir
+
+
 def clean_clip(src, dst):
     trim = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08"
     af = f"{trim},areverse,{trim},areverse,highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000"
@@ -80,6 +114,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--clips", type=Path, default=TALK / "video" / "clips")
     ap.add_argument("--pdf", type=Path, default=None)
+    ap.add_argument("--single", type=Path, default=None, help="one continuous recording to split at pauses")
+    ap.add_argument("--cuts", type=str, default=None, help="comma-separated cut times (s) for --single")
     ap.add_argument("--out", type=Path, default=TALK / "video" / "Aaron_Chandler_T02_makeup.mp4")
     ap.add_argument("--max-seconds", type=float, default=179.0)
     args = ap.parse_args()
@@ -96,6 +132,9 @@ def main():
         build_pdf(pdf)
     run(["pdftoppm", "-png", "-r", "300", "-scale-to-x", "1920", "-scale-to-y", "1080", str(pdf), str(build / "slide")])
     slides = sorted(build.glob("slide-*.png"))
+    if args.single:
+        cuts = [float(x) for x in args.cuts.split(",")] if args.cuts else None
+        args.clips = split_single(args.single, len(slides), build / "split", cuts)
     clips = find_clips(args.clips, len(slides))
 
     speech = []
