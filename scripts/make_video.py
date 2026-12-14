@@ -104,9 +104,13 @@ def split_single(src, n, out_dir, cuts=None):
     return out_dir
 
 
-def clean_clip(src, dst):
+def clean_clip(src, dst, max_pause=None):
     trim = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08"
-    af = f"{trim},areverse,{trim},areverse,highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000"
+    af = f"{trim},areverse,{trim},areverse"
+    if max_pause:  # shorten long pauses inside a clip to max_pause seconds (speech itself is untouched)
+        af += (f",silenceremove=stop_periods=-1:stop_duration={max_pause}:stop_threshold=-45dB:"
+               f"stop_silence={max_pause}:detection=rms")
+    af += ",highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000"
     run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af", af, "-ac", "1", "-ar", "48000", str(dst)])
 
 
@@ -118,6 +122,8 @@ def main():
     ap.add_argument("--cuts", type=str, default=None, help="comma-separated cut times (s) for --single")
     ap.add_argument("--out", type=Path, default=TALK / "video" / "Aaron_Chandler_T02_makeup.mp4")
     ap.add_argument("--max-seconds", type=float, default=179.0)
+    ap.add_argument("--max-pause", type=float, default=None,
+                    help="shorten pauses inside each clip to at most this many seconds (e.g. 0.6)")
     args = ap.parse_args()
 
     for tool in ("ffmpeg", "ffprobe", "pdftoppm"):
@@ -140,7 +146,7 @@ def main():
     speech = []
     for i, c in enumerate(clips, 1):
         dst = build / f"voice{i:02d}.wav"
-        clean_clip(c, dst)
+        clean_clip(c, dst, args.max_pause)
         speech.append(duration(dst))
     pad = len(slides) * (LEAD + TAIL)
     total = sum(speech) + pad
