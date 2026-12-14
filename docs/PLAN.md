@@ -71,8 +71,8 @@ translation-like. Paired per assembly, bootstrap 95% CIs, fixed seeds.
 
 ## Novelty statement
 ASAP/Cebulla predict removability and rank by it alone (Cebulla counts all removal tests and reports total
-time, with no per-test cost model or timeouts). We model query cost and censored timeouts
-for a continuous tight-clearance SE(3) planner, and order queries by expected cost. Odense et
+time, with no per-test cost model or timeouts). We model query cost (censored survival is only the training method; with a fixed budget it
+equals BCE for p) for a continuous tight-clearance SE(3) planner, and order queries by expected cost. Odense et
 al. (IROS 2022) predicted sampling-planner runtime with GNNs, but not for AbD query ordering.
 "A GNN predicts the next removable part" is NOT our contribution.
 
