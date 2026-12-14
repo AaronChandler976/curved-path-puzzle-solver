@@ -113,16 +113,22 @@ def main():
             top = baseline - ASCENT * size
             centre = (x0 + x1) / 2
             centred = n != 1 and abs(centre - page.rect.width / 2) < 6
-            pad = 2
+            # Boxes get some slack so a renderer with slightly wider metrics does not wrap the line.
+            # Titles, bullets and the title card stay left-aligned; other lines are centred on where they were.
+            pad = 30
+            keep_left = n == 1 or n == 11 or ln["bbox"][1] < 45
             if centred:
                 left, width = 0, page.rect.width
-            else:
+            elif keep_left:
                 left, width = x0, x1 - x0 + pad
+            else:
+                left, width = x0 - pad, x1 - x0 + 2 * pad
+                centred = True
             box = slide.shapes.add_textbox(Emu(int(left * k)), Emu(int(top * k)), Emu(int(width * k)),
                                            Emu(int(size * 1.3 * k)))
             tf = box.text_frame
             tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
-            tf.word_wrap = False
+            tf.word_wrap = True
             tf.auto_size = MSO_AUTO_SIZE.NONE
             tf.vertical_anchor = MSO_ANCHOR.TOP
             p = tf.paragraphs[0]
