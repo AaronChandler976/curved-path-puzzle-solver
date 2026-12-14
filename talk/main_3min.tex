@@ -161,11 +161,12 @@
 \begin{tikzpicture}[x=1cm,y=1cm]
   \draw[-{Stealth},line width=1pt,ink2] (0,0) -- (5.2,0) node[right,font=\small,color=ink2] {time};
   \draw[line width=1pt,ink2] (4,0.1) -- (4,-0.1) node[below,font=\small] {30 s};
-  \draw[line width=3pt,aqu] (0,0.7) -- (0.6,0.7); \node[circle,fill=aqu,inner sep=2.5pt] at (0.6,0.7) {}; \node[right,font=\small] at (0.7,0.7) {solved};
-  \draw[line width=3pt,org] (0,1.5) -- (4,1.5); \draw[line width=2pt,org,dashed] (4,1.5) -- (5.0,1.5);
-  \node[font=\Large\bfseries,color=org] at (5.25,1.5) {?};
+  \node[chipn=pc] at (-0.55,0.7) {C};
+  \draw[line width=3pt,aqu] (0,0.7) -- (0.6,0.7); \node[circle,fill=aqu,inner sep=2.5pt] at (0.6,0.7) {}; \node[right,font=\small] at (0.7,0.7) {out};
+  \node[chipn=pa] at (-0.55,1.5) {A};
+  \draw[line width=3pt,org] (0,1.5) -- (4,1.5); \draw[line width=2pt,org] (4,1.25) -- (4,1.75); \node[right,font=\small] at (4.1,1.5) {timeout};
 \end{tikzpicture}\\[1.0em]
-{\large a timeout means ``not by 30 s'', not ``never''}
+{\large $c$ = how long the planner takes}
 \end{columns}
 \end{frame}
 

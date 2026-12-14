@@ -24,7 +24,7 @@ Lines starting with `>` are what you say (the recorder reads them from this file
 > To choose the order, we turn the assembly into a graph of which parts touch, and a ranker puts the parts in order. It can be random, a heuristic like fewest contacts first, or a learned GNN that predicts the chance p that each part comes out.
 
 ## 6. What is new
-> What's new is that my model also predicts c, the cost of asking the planner. Part A is likely but slow, part C is less likely but instant, so ranking by p over c tries C first. And a timeout only means "not within thirty seconds", so the model learns from it as exactly that, not as "never".
+> What's new is that my model also predicts c, how long the planner will take. It learns from when each part came out, and a timeout counts as the full thirty seconds. Part A is likely but slow, part C is less likely but instant, so ranking by p over c tries C first.
 
 ## 7. Test result
 > We ran the real planner on 347 unseen test assemblies. My ordering beats random and ASAP, but it ties fewest contacts: the difference is within the error bars, so there's no significant win.
