@@ -28,8 +28,8 @@ Robotic disassembly for recycling and repair needs removal sequences, and assemb
 finds them by asking a motion planner, part by part, whether a part can be removed. With a tight-clearance SE(3)
 planner such as CMG-RRT these queries range from hundredths of a second to a 30\,s timeout, so the query order sets
 the planning cost. Prior learned guidance predicts only removability. We instead predict each query's success
-probability and censored cost with a graph neural network and a discrete-time survival head, and query parts in
-order of probability over cost. We built 41{,}913 planner-labelled queries on 2{,}022 Fusion~360 assemblies
+probability and its expected time cost with a graph neural network and a discrete-time survival head, and query
+parts in order of probability over cost. We built 41{,}913 planner-labelled queries on 2{,}022 Fusion~360 assemblies
 reached by verified disassemblies, pre-registered the evaluation, and tested once on 347 fresh assemblies, in replay
 and live (17{,}697 full disassemblies). The cost-aware ranker is 34--39\% cheaper than the open-source ASAP model in
 replay and 9--21\% cheaper live. It is cheaper than removability-only ordering with the same encoder in the main
@@ -54,7 +54,8 @@ the planning time.
 Learned AbD guidance so far predicts \emph{removability} and ranks parts by it alone~\cite{cebulla2023,tian2024asap}; Cebulla et al.\ count all removal tests and also report total planning time, but no ranking weighs a test by its expected cost. That is the
 right target when tests cost the same. They do not here: the expected time to the first success depends on how
 long each query takes and on how often it times out. We therefore predict, for every remaining part, the full
-distribution of the planner's time to success with a censoring-aware survival head on a graph neural network, and
+distribution of the planner's time to success with a discrete-time survival head on a graph neural network, which
+gives each query's expected time cost as well as its success probability, and
 query in the order that minimises expected cost. We evaluate it on real CAD assemblies with a pre-registered protocol
 and a fresh test set, against heuristics, an MLP and the open-source ASAP model, all with the same planner.
 
@@ -66,8 +67,9 @@ battery CAD.
 
 \noindent\textbf{Contributions.}
 \begin{itemize}
-\item A cost-aware ranker for AbD: a GNN over the contact graph with a discrete-time survival head that treats planner
-timeouts as censored, giving both $p$ and the expected cost $c$ for the $p/c$ order.
+\item A cost-aware ranker for AbD: a GNN over the contact graph that predicts each query's expected time cost $c$
+as well as its success probability $p$, and queries parts in $p/c$ order. Both come from a discrete-time survival
+head; the new quantity is $c$, which it learns from the times of successful queries.
 \item An oracle and dataset for the question: an exact-SDF CMG-RRT adapter with a certified straight-pull stage (fixing a
 start-pose bug and 18.5\% path-invalid successes of the original adapter), and 41{,}913 labelled queries on 2{,}022 real
 assemblies whose states come from verified disassemblies.
@@ -96,8 +98,7 @@ layers) trained on simulator labels, and adds gravitational stability. GRACE~\ci
 models predict sequences step by step. End-to-end learning without an oracle is not yet a substitute: on 2,789 objects derived from the Assemble Them All data, a model that predicts the order and 6-DoF trajectories from point clouds and manuals succeeds in simulation 13.6\% of the time, even with gravity and friction switched off~\cite{li2026assemblybench}. Non-learned AbD planners speed up search with blocking-graph heuristics that try translations before
 rotations~\cite{lei2025sbdp}, learned geometric relations with a symbolic planner~\cite{harlacher2026glare}, or many
 planners run in parallel over the parts~\cite{bayraktar2026peel}. The learned methods learn \emph{whether} a part comes
-out and rank parts by that probability alone. Cebulla et al.\ do measure total planning time, but none of them models \emph{how long} an individual test takes or treats a planner timeout as a censored
-observation, and their testers are physics simulators or sampling planners without a learned cost model.
+out and rank parts by that probability alone. Cebulla et al.\ do measure total planning time, but none of them models \emph{how long} an individual test takes, and their testers are physics simulators or sampling planners without a learned cost model.
 
 \textbf{Tight-clearance motion planning.} CMG-RRT~\cite{livnat_cmgrrt} plans the separation of tightly fitting parts by
 following the critical manifold of contact with an SDF-based oracle. It handles motions that need rotation, but a
@@ -105,12 +106,12 @@ query can take from milliseconds to the full budget, which is what makes query o
 
 \textbf{Predicting planner cost and feasibility.} Odense et al.~\cite{odense2022} predict the runtime of sampling-based planners with a
 GNN to pick a planner from a portfolio. PIGINet~\cite{yang2023piginet} predicts the feasibility of task plans and
-refines them in that order, which is the removability-only analogue in task and motion planning. Closest to our objective, Bradley and Roy~\cite{bradley2022guide} learn each planner stream's success probability and its costs on success and on failure, and guide task and motion planning search by the resulting expected cost; they treat neither timeouts as censored nor assembly queries. In algorithm
+refines them in that order, which is the removability-only analogue in task and motion planning. Closest to our objective, Bradley and Roy~\cite{bradley2022guide} learn each planner stream's success probability and its costs on success and on failure, and guide task and motion planning search by the resulting expected cost; they do not address assembly-by-disassembly queries. In algorithm
 selection, Run2Survive~\cite{tornede2020run2survive} fits survival models to censored solver runtimes, the same
 treatment of timeouts that we use, to choose a solver rather than to order queries. Jiang et al.~\cite{jiang2026checkorder} order narrow-phase collision checks by an
 expected-time criterion with learned priors, one level below our queries. We bring cost prediction to the AbD test
 order. Learned survival models~\cite{gensheimer2019} give both quantities that the classical optimal order for
-sequential tests needs~\cite{simon1975}: the success probability and the expected (censored) cost.
+sequential tests needs~\cite{simon1975}: the success probability and the expected cost.
 
 \textbf{Restarts and budgets.} Cutting a randomized algorithm off and restarting it is classical for heavy-tailed
 run times~\cite{luby1993} and was recently shown to speed up RRT and PRM~\cite{amato2025restarts}. Our two-pass budget
@@ -166,14 +167,14 @@ cost is the planner wall-clock time of both stages; the budget is $T=30$\,s.
 \draw[->] (rrt) -- node[above,font=\scriptsize]{success} (rem);
 \draw[->] (pre.south) -- ++(0,-0.35) -| node[pos=0.25,below,font=\scriptsize]{free pull} (rem.south);
 \draw[->] (rem.west) -| node[pos=0.75,left,font=\scriptsize]{} (cad.south);
-\node[font=\scriptsize,align=left,anchor=north west] at ([yshift=-0.15cm,xshift=-1.2cm]feat.south west) {training: censoring-aware survival NLL\\on every labelled query};
+\node[font=\scriptsize,align=left,anchor=north west] at ([yshift=-0.15cm,xshift=-1.2cm]feat.south west) {training: survival NLL (unsolved censored at $T$)\\on every labelled query};
 \end{tikzpicture}
 \caption{Architecture and pipeline. Blue: learned ranker. Orange: oracle v2 (an unsolved CMG-RRT query is censored at
 $T$, never ``infeasible''). Each state's parts are queried in descending $p/c$ until one comes out.}
 \label{fig:arch}
 \end{figure*}
 
-\subsection{Ranker: GNN with a censoring-aware survival head}
+\subsection{Ranker: GNN with a survival head for query cost}
 Each state is a contact graph: nodes are present parts, directed edges join parts in contact. Node features (18) are
 log volume, area, bounding-box extents, position relative to the sub-assembly centre and its norm, contact count and
 fraction, a 6-bin contact-normal histogram and the number of present parts; edge features (5) are the mean
@@ -190,6 +191,10 @@ success and $\kappa_i$ the censoring time of an unsolved query, the loss is
 From the survival curve $S_{ik}=\prod_{j\le k}(1-h_{ij})$ we read $p_i=1-S_{iK}$ (success within $T$) and the expected
 query cost $c_i=\mathbb{E}[\min(t_i,T)]=\sum_k w_k (S_{i,k-1}+S_{ik})/2$. Parts are queried in descending $p_i/c_i$,
 which minimises the expected cost of finding the first success among independent tests~\cite{simon1975}.
+Because every query has the same budget and every unsolved query runs past $e_K=T$, an unsolved query's loss term is
+$-\log S_{iK}=-\log(1-p_i)$, exactly the timeout term of binary cross-entropy. Censoring therefore gives the same
+training signal for $p$ as a BCE head; it would differ only if budgets differed between queries. What the survival
+head adds is the time to success learned from solved queries, and with it $c$, in which a timeout costs the full $T$.
 
 \subsection{Tail-aware objective}
 Replay totals are dominated by a few states in which unsolved queries are tried before the first success. The
@@ -506,7 +511,7 @@ the 3\,s first pass live (median 4.2\,s for failed queries). Every ordering face
 \section{Conclusion and Future Work}
 \label{sec:concl}
 On a fresh, pre-registered test set with a tight-clearance SE(3) planner, a learned ranker that models query cost
-and timeouts was cheaper than ASAP's model in replay and live. It was cheaper than ranking by removability with the
+was cheaper than ASAP's model in replay and live. It was cheaper than ranking by removability with the
 same encoder in the main replay analysis, but not robustly across evaluations or encoders. It did not beat a simple
 contact heuristic on larger, unseen products; in replay a few confident timeouts account for most of the loss. An
 untrained dispatch saved far more: checking straight pulls on every part first removes 83\% of replayed cost, and a short

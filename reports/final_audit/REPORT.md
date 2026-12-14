@@ -43,10 +43,12 @@ and *what it is used for*.
 | Amato, Ashur, Har-Peled (arXiv 2506.19016, 2025); Luby et al. (IPL 1993) | nothing | restart / time-to-live policies for randomized planners | budgets, not learned |
 | **this project** | GNN + discrete-time survival head | order AbD queries by p/c for a tight-clearance SE(3) planner | **yes** |
 
-**Verdict.** No paper found combines a censoring-aware cost model with the p/c test order inside assembly-by-
+**Verdict.** No paper found combines a learned per-query cost model with the p/c test order inside assembly-by-
 disassembly with a curved tight-clearance planner. The closest are Jiang et al. (same expected-cost ordering, one
 level down: collision checks inside a planner) and Run2Survive (same censored survival treatment, used to select
-solvers). The contribution is therefore an integration and a careful evaluation, not a new learning method; the
+solvers). Censoring itself is not a contribution here: with one fixed 30 s budget, the censored loss term of an
+unsolved query is −log(1−p), the same as the BCE timeout term, so it changes nothing for p (correction 2026-12-14).
+The new part is the learned query time cost c and the p/c order. The contribution is therefore an integration and a careful evaluation, not a new learning method; the
 paper now says so and cites all of the above (`paper/main.tex` §2, `paper/refs_check.md`).
 **Scope.** Option 1 asks for trained models, two recent open-source methods (CMG-RRT, ASAP) and two interventions
 (GNN vs MLP, survival vs BCE, plus PointNet and tail loss): all present.
@@ -212,7 +214,7 @@ to fewest contacts (lower is better), mean ± sd over seeds. Point estimates (th
   so the main null result is not a pipeline that cannot learn.
 - *Cost modelling where costs vary:* with CMG-RRT on every query, survival p/c beats BCE p by about 5% and fewest
   contacts by about 12% in CV; the trees show the same p/c > p ordering. The cost-aware idea holds up where the
-  premise (uneven, censored query costs) holds; on the main configuration the premise rarely bites (§4.1).
+  premise (uneven query costs) holds; on the main configuration the premise rarely bites (§4.1).
 
 ### 4.4 Size shift vs a systematic blind spot
 Script `scripts/audit_size_shift.py`; run `experiments/2026-11-27_audit_size_shift/` (frozen 5-seed GNN-Surv

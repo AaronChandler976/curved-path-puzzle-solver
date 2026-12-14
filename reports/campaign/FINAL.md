@@ -15,6 +15,12 @@ standing OK since 2026-12-06) and does every step that can be automated, such as
 the PDF, copying files or running scripts, instead of handing Aaron commands to run. Hand him
 a step only when it truly needs him (Canvas uploads, a sign-in, a judgement call).
 
+## Framing of the contribution (corrected 2026-12-14)
+The new part is the learned query time cost c and the p/c order. The censored survival head is only how c is
+trained: with one fixed 30 s budget, an unsolved query's loss term is -log(1-p), identical to BCE's timeout term,
+so censoring changes nothing for p. Do not present "timeout means not within T, not never" as a contribution in the
+paper, README or talk.
+
 ## Remaining steps for Aaron
 1. Upload `video/demo.mp4` (YouTube unlisted or Google Drive, link viewable by anyone with it).
 2. Put the link in `paper/main.tex` (`\newcommand{\videourl}{...}`) and in `README.md` (VIDEO-LINK), then recompile:

@@ -16,6 +16,10 @@ Two-layer disassembly planner for realistic mechanical CAD assemblies:
 1. **Ranker (learned):** a GNN over the part-contact graph scores every remaining part.
    It predicts P(planner succeeds) and expected query cost, with timeouts treated
    as right-censored labels. Parts are queried in descending p/c order.
+   **The contribution is the learned query cost c (and the p/c order), not censoring.**
+   With one fixed budget T for every query, the censored loss term is -log(1-p),
+   identical to BCE's timeout term, so censoring changes nothing for p. Never sell
+   "a timeout means not within T, not never" as a benefit (Aaron, 2026-12-14).
 2. **Oracle (classical):** CMG-RRT (github.com/TAU-CGL/cmg-rrt, MIT), a
    tight-clearance SE(3) planner that handles curved/rotational motion. It tests
    one part at a time against the remaining parts merged into one static obstacle.
@@ -27,7 +31,7 @@ Data: Fusion 360-derived assemblies from Assemble Them All / ASAP.
 Novelty: ASAP and Cebulla 2023 predict removability and rank by it alone (Cebulla
 counts all removal tests and reports total time; it tests fixed directions before
 RRT, but has no learned per-test cost model or timeouts). Never say Cebulla ignores time or counts only failed tests. We model
-query cost and timeouts. Never describe "a GNN predicts the next removable part"
+query cost. Never describe "a GNN predicts the next removable part"
 as our contribution.
 
 ## Hard rules (breaking any of these ruins the project)

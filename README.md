@@ -16,10 +16,12 @@ motion planner, one part at a time, *"can this part come out?"*. With the tight-
 timeout, and a timeout does not prove the part is stuck. The order of queries therefore decides the planning cost.
 
 We train a **graph neural network with a discrete-time survival head** over each state's contact graph. It predicts,
-for every part, the probability that the planner succeeds within T (p) and the expected censored query cost (c), with
-timeouts treated as censored. Parts are queried in descending p/c. Earlier learned guidance (Cebulla et al., ICRA 2023;
+for every part, the probability that the planner succeeds within T (p) and the expected query time cost (c, where a
+timeout costs the full T). Parts are queried in descending p/c. The new quantity is c, learned from the times of
+successful queries. Unsolved queries enter training as censored at T, but with one fixed budget for every query that
+term equals the timeout term of binary cross-entropy, so it changes nothing for p. Earlier learned guidance (Cebulla et al., ICRA 2023;
 [ASAP](https://github.com/yunshengtian/ASAP), ICRA 2024) ranks parts by predicted removability alone. Cebulla et al. count all removal tests and report total
-planning time, but model no per-test cost and no censored timeouts.
+planning time, but model no per-test cost.
 
 ## Results (test set, 347 fresh assemblies, pre-registered, evaluated once)
 Total planner time in seconds. Replay re-uses logged query costs; live runs fresh CMG-RRT queries over full
