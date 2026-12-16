@@ -79,7 +79,7 @@ the test set" (Sec. IV) puts all ablations and their effects, null results inclu
 | Inference on one assembly | `scripts/rank_assembly.py` on test assembly 01310 (GNN-Surv seed 101, parts 0–4 and 6 removed): part 7 p=0.967, c=1.33 s; part 5 p=0.904, c=3.34 s, matching the logged live run | [`experiments/2026-12-06_rank_01310/`](experiments/2026-12-06_rank_01310/) |
 | Working demo | a curved removal in test assembly 01310, rendered from the logged path; demo video | [`experiments/2026-11-26_demo_01310/`](experiments/2026-11-26_demo_01310/), [video](https://youtu.be/K9GC0Rqp0jA) |
 
-**Open-source methods used.** CMG-RRT (WAFR 2026) is the planner inside every compared method, run unmodified through
+**Open-source methods used.** CMG-RRT (arXiv 2026) is the planner inside every compared method, run unmodified through
 our collision adapter and tested on its own (adapter comparison, elk). ASAP (ICRA 2024) is the learned method compared
 directly, zero-shot and retrained. Assemble Them All supplies the data and is not counted as a method.
 
